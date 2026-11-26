@@ -1,55 +1,66 @@
 /* Innéair : une feuille de styles sur du HTML sémantique.
-   Aucun JavaScript, une police hébergée avec le site.
-   Palette chaude tirée du site en ligne (dégradé corail vers violet), sur un fond crème. */
+   Aucun JavaScript, des polices hébergées avec le site. */
 
 @font-face {
-	font-family: "Archivo";
-	src: url("/assets/fonts/archivo-latin.woff2") format("woff2");
+	font-family: "Hanken Grotesk";
+	src: url("/assets/fonts/hanken-grotesk-latin.woff2") format("woff2");
 	font-weight: 100 900;
-	font-stretch: 62% 125%;
+	font-display: swap;
+}
+
+/* Le logo et les chiffres. */
+@font-face {
+	font-family: "Playfair Display";
+	src: url("/assets/fonts/playfair-display-latin-italic.woff2") format("woff2");
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: "Fleche Inter";
+	src: url("/assets/fonts/inter-fleche.woff2") format("woff2");
+	font-weight: 100 900;
+	unicode-range: U+2192, U+202F;
 	font-display: swap;
 }
 
 :root {
 	/* Couleurs */
-	--color-bg: #fbf7f3;
-	--color-bg-alt: #f5ece6;
-	--color-surface: #ffffff;
-	--color-line: #eadcd4;
-	--color-lilac: #d4c2d9;
-	--color-ink: #2a1d35; /* aubergine : texte et bandes sombres */
-	--color-violet: #5f4d93;
-	--color-plum: #935d8c;
-	--color-ink-hover: #4b3c7a;
-	--color-ink-soft: #5e5066;
-	--color-coral-deep: #b03f53; /* texte corail sur fond clair : contraste 4,9 sur le rose pâle, 5,3 sur le crème */
-	--color-ink-light: #33213f; /* fin du dégradé des bandes sombres */
-	--color-ink-deep: #1f1528; /* fond du pied de page */
-	--color-on-ink: #d9cde0;
-	--color-on-ink-strong: #f3edf7;
-	--color-on-ink-muted: #bcaec6;
-	--color-accent: #e37682;
-	--color-coral-pale: #f2b0b8; /* corail pâle, lisible sur fond sombre */
-	--color-accent-light: #ec95a0; /* survol du bouton corail */
-	--gradient-brand: linear-gradient(120deg, var(--color-accent) 0%, var(--color-plum) 52%, var(--color-violet) 100%);
+	--color-bg: #f9f6f0; /* fond des pages */
+	--color-bg-alt: #f2eee6; /* bandes et zones légèrement teintées */
+	--color-surface: #ffffff; /* cartes, pastilles et boutons clairs */
+	--color-line: #ddd6c9; /* filets et contours */
+	--color-ink: #2a2825; /* texte, bouton principal et bandes sombres */
+	--color-ink-hover: #000000; /* survol des liens et du bouton principal */
+	--color-ink-soft: #6b6862; /* texte secondaire : contraste 5,1 sur le fond */
+	--color-ink-light: #36332f; /* fin du dégradé des bandes sombres */
+	--color-ink-deep: #1f1d1a; /* fond du pied de page */
+	--color-on-ink: #e6e1d8;
+	--color-on-ink-strong: #f9f6f0;
+	--color-on-ink-muted: #b5b0a6;
+	--color-accent: #f5b52a; /* le jaune : repères et état actif, jamais du texte sur fond clair */
+	--color-accent-light: #f8c75a; /* survol du bouton jaune */
+	--color-accent-deep: #e39a00; /* flèches */
+	--color-accent-pale: #fbe9be; /* remplissages */
+	--color-halo-lilac: rgb(196 184 212 / 18%);
+	--color-halo-sand: rgb(232 201 160 / 16%);
 
-	--font: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font: "Fleche Inter", "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--font-display: "Playfair Display", Georgia, serif;
 
 	/* Échelle typographique : chaque taille du site passe par l'un de ces paliers. */
-	--text-s: 0.9375rem;
-	--text-base: 1.0625rem;
-	--text-m: 1.1875rem;
-	--text-l: 1.5rem;
-	--text-xl: 2rem;
-	--text-display: clamp(2.2rem, 1.5rem + 2.3vw, 3.15rem);
-	--text-h2: clamp(1.8rem, 1.2rem + 2vw, 2.65rem);
-	--text-h1: clamp(2.2rem, 1.2rem + 3.3vw, 3.7rem);
-	--weight-medium: 500;
-	--weight-semibold: 600;
-	--weight-bold: 650;
-	--stretch-figure: 72%;
-	--stretch-title: 106%;
-	--stretch-display: 110%;
+	--text-xs: 0.9375rem; /* libellés en capitales */
+	--text-s: 1.125rem;
+	--text-base: 1.3125rem;
+	--text-m: clamp(1.25rem, 1.05rem + 0.8vw, 1.5rem);
+	--text-l: clamp(1.625rem, 1.05rem + 1.9vw, 2.5rem);
+	--text-xl: clamp(2.5rem, 1.5rem + 3.2vw, 3.875rem);
+	--text-display: clamp(2.75rem, 1.2rem + 5vw, 5.75rem);
+	--text-h2: clamp(2.25rem, 1.15rem + 3.6vw, 4.25rem);
+	--text-h1: clamp(2.5rem, 1.1rem + 4.6vw, 5.25rem);
+	--weight-light: 300; /* titres */
+	--weight-medium: 500; /* mises en avant, boutons et libellés */
 	--width-page: 74rem;
 	--gutter: clamp(1.25rem, 4vw, 2.5rem);
 	--space-band: clamp(4.5rem, 9vw, 7.5rem);
@@ -72,11 +83,15 @@ html {
 
 body {
 	margin: 0;
-	background: var(--color-bg);
+	background:
+		radial-gradient(62rem 48rem at 16% 31rem, var(--color-halo-lilac), transparent 62%),
+		radial-gradient(62rem 48rem at 86% 94rem, var(--color-halo-sand), transparent 62%),
+		var(--color-bg);
+	background-size: 100% 125rem;
 	color: var(--color-ink);
 	font-family: var(--font);
 	font-size: var(--text-base);
-	line-height: 1.55;
+	line-height: 1.6;
 }
 
 h1,
@@ -115,8 +130,12 @@ address {
 }
 
 :focus-visible {
-	outline: 3px solid var(--color-accent);
+	outline: 3px solid var(--color-ink);
 	outline-offset: 3px;
+}
+
+:where(.band--ink, .band--gradient, .card--ink, .card--cta, .site-footer) :focus-visible {
+	outline-color: var(--color-accent);
 }
 
 .wrap {
@@ -126,13 +145,10 @@ address {
 	padding-inline: var(--gutter);
 }
 
-/* Titres : la police s'élargit pour les affirmations et se resserre pour les chiffres. */
-
 h1,
 h2 {
-	font-stretch: var(--stretch-display);
-	font-weight: var(--weight-bold);
-	letter-spacing: -0.015em;
+	font-weight: var(--weight-light);
+	letter-spacing: -0.025em;
 	text-wrap: balance;
 }
 
@@ -149,7 +165,7 @@ h2 {
 
 h3 {
 	font-size: var(--text-m);
-	font-weight: var(--weight-bold);
+	font-weight: var(--weight-medium);
 	line-height: 1.25;
 }
 
@@ -198,21 +214,15 @@ h3 {
 }
 
 .logo__word {
-	font-size: 1.7rem;
+	font-family: var(--font-display);
+	font-size: 2rem;
+	font-style: italic;
+	font-weight: 400;
 	line-height: 1;
-	letter-spacing: 0.015em;
 }
 
-.logo__inne {
-	font-weight: 580;
-	color: var(--color-violet);
-}
-
-.logo__air {
-	margin-left: 0.06em;
-	font-weight: 280;
-	letter-spacing: 0.06em;
-	color: var(--color-plum);
+.logo__word::first-letter {
+	text-transform: uppercase;
 }
 
 .site-header nav {
@@ -261,18 +271,17 @@ h3 {
 	border-bottom-color: var(--color-accent);
 }
 
-/* Boutons et liens d'action : des pilules, le violet pour l'action principale. */
+/* Boutons et liens d'action : des pilules, l'encre pour l'action principale, le jaune en second. */
 
 .button {
 	display: inline-block;
-	padding: 0.95rem 1.6rem;
-	background: var(--color-violet);
+	padding: 1.2rem 2.25rem;
+	background: var(--color-ink);
 	color: var(--color-surface);
 	border-radius: var(--radius-small);
-	font-weight: var(--weight-semibold);
+	font-weight: var(--weight-medium);
 	line-height: 1.2;
 	text-decoration: none;
-	box-shadow: 0 0.6rem 1.4rem -0.7rem color-mix(in srgb, var(--color-violet) 70%, transparent);
 	transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
@@ -303,7 +312,7 @@ h3 {
 
 .button--light {
 	background: var(--color-surface);
-	color: var(--color-ink-hover);
+	color: var(--color-ink);
 	box-shadow: none;
 }
 
@@ -312,7 +321,7 @@ h3 {
 }
 
 .text-link {
-	font-weight: var(--weight-semibold);
+	font-weight: var(--weight-medium);
 	text-decoration-line: underline;
 	text-decoration-thickness: 2px;
 	text-underline-offset: 0.32em;
@@ -327,21 +336,27 @@ h3 {
 	color: var(--color-surface);
 }
 
-/* Libellé : une ligne courte en corail foncé, au-dessus d'un titre ou d'un texte. */
+/* Libellé : une ligne courte en capitales grises, au-dessus d'un titre ou d'un texte. */
 
 .eyebrow {
-	font-size: var(--text-s);
-	font-weight: var(--weight-semibold);
-	color: var(--color-coral-deep);
+	font-size: var(--text-xs);
+	font-weight: var(--weight-medium);
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--color-ink-soft);
 }
 
+/* Petit libellé : une ligne en casse normale, comme le sous-titre d'une carte. */
 .eyebrow--small {
 	font-size: var(--text-s);
+	font-weight: 400;
+	letter-spacing: 0;
+	text-transform: none;
 	line-height: 1.4;
 }
 
 .eyebrow--on-dark {
-	color: var(--color-coral-pale);
+	color: var(--color-accent);
 }
 
 /* Pastille : une étiquette arrondie, sur fond clair par défaut. */
@@ -350,11 +365,10 @@ h3 {
 	padding: 0.25rem 0.75rem;
 	background: var(--color-surface);
 	border-radius: var(--radius-small);
-	font-size: var(--text-s);
-	font-stretch: 100%;
-	font-weight: var(--weight-semibold);
+	font-size: var(--text-xs);
+	font-weight: var(--weight-medium);
 	line-height: 1.4;
-	color: var(--color-coral-deep);
+	color: var(--color-ink-soft);
 }
 
 .pill--mist {
@@ -382,7 +396,7 @@ h3 {
 }
 
 .rule--lilac {
-	border-top: 2px solid var(--color-lilac);
+	border-top: 2px solid var(--color-line);
 }
 
 .rule--dark {
@@ -405,12 +419,15 @@ h3 {
 .measure strong,
 .measure dt {
 	display: block;
-	font-size: var(--text-xl);
-	font-stretch: var(--stretch-figure);
-	font-weight: var(--weight-bold);
-	line-height: 1;
-	white-space: nowrap;
-	color: var(--color-violet);
+	font-family: var(--font-display);
+	font-size: var(--text-l);
+	font-style: italic;
+	font-weight: 400;
+	font-variant-numeric: lining-nums;
+	line-height: 1.05;
+	text-wrap: balance;
+	hyphens: auto;
+	color: var(--color-ink);
 }
 
 .measure strong {
@@ -425,10 +442,7 @@ h3 {
 /* Grand chiffre : les chiffres clés de l'accueil. */
 .measure--big dt {
 	font-size: var(--text-display);
-	background: linear-gradient(120deg, var(--color-coral-deep) 0%, var(--color-violet) 100%); /* version foncée : contraste suffisant sur le crème */
-	-webkit-background-clip: text;
-	background-clip: text;
-	color: transparent;
+	white-space: nowrap;
 }
 
 .measure--dark {
@@ -448,6 +462,7 @@ h3 {
 .measures .measure {
 	padding-block: 0.55rem;
 }
+
 
 /* Liste : un marqueur devant chaque élément, la puce ou la coche. */
 
@@ -496,8 +511,8 @@ h3 {
 	top: 0.95rem;
 	width: 0.7rem;
 	height: 0.38rem;
-	border-left: 2.5px solid var(--color-violet);
-	border-bottom: 2.5px solid var(--color-violet);
+	border-left: 2.5px solid var(--color-ink);
+	border-bottom: 2.5px solid var(--color-ink);
 	transform: rotate(-45deg);
 }
 
@@ -563,9 +578,6 @@ h3 {
 /* Carte d'appel à l'action, sur une bande sombre. */
 .card--cta {
 	justify-content: center;
-	background:
-		radial-gradient(20rem 16rem at 100% 100%, color-mix(in srgb, var(--color-accent) 45%, transparent), transparent 70%),
-		var(--color-violet);
 }
 
 .card__figure {
@@ -579,7 +591,7 @@ h3 {
 .card__title {
 	margin-top: 0.4rem;
 	font-size: var(--text-l);
-	font-stretch: var(--stretch-title);
+	font-weight: var(--weight-light);
 }
 
 .card__title:first-child {
@@ -640,7 +652,7 @@ h3 {
 }
 
 .card:has(.card__more a:focus-visible) {
-	outline: 2px solid var(--color-accent);
+	outline: 2px solid var(--color-ink);
 	outline-offset: 3px;
 }
 
@@ -648,16 +660,12 @@ h3 {
 	outline: none;
 }
 
-/* Accueil : fond crème, deux halos aux couleurs de la marque, et la preuve la plus récente à droite. */
+/* Accueil : la preuve la plus récente à droite. */
 
 .hero {
 	position: relative;
 	overflow-x: clip;
 	padding-block: clamp(3.5rem, 7vw, 5.5rem) clamp(3rem, 6vw, 4.5rem);
-	background:
-		radial-gradient(40rem 30rem at 92% 8%, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 65%),
-		radial-gradient(36rem 28rem at 70% 95%, color-mix(in srgb, var(--color-violet) 16%, transparent), transparent 65%),
-		var(--color-bg);
 }
 
 .hero__grid {
@@ -679,7 +687,7 @@ h3 {
 	width: 2.25rem;
 	height: 3px;
 	border-radius: 2px;
-	background: var(--gradient-brand);
+	background: var(--color-accent);
 }
 
 .hero h1 {
@@ -709,7 +717,7 @@ h3 {
 	position: absolute;
 	inset: 0 0 auto;
 	height: 6px;
-	background: var(--gradient-brand);
+	background: var(--color-accent);
 }
 
 .proof__title {
@@ -755,14 +763,12 @@ h3 {
 }
 
 .band--ink {
-	background:
-		radial-gradient(44rem 30rem at 100% 0%, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 65%),
-		linear-gradient(180deg, var(--color-ink) 0%, var(--color-ink-light) 100%);
+	background: linear-gradient(180deg, var(--color-ink) 0%, var(--color-ink-light) 100%);
 	color: var(--color-surface);
 }
 
 .band--gradient {
-	background: linear-gradient(125deg, var(--color-plum) 0%, var(--color-violet) 100%);
+	background: var(--color-ink);
 	color: var(--color-surface);
 }
 
@@ -787,7 +793,7 @@ h3 {
 
 .refs__title {
 	font-size: var(--text-m);
-	font-weight: var(--weight-bold);
+	font-weight: var(--weight-medium);
 }
 
 .refs__note {
@@ -815,8 +821,7 @@ h3 {
 	border-radius: var(--radius-s);
 	text-align: center;
 	font-size: var(--text-base);
-	font-stretch: var(--stretch-title);
-	font-weight: var(--weight-bold);
+	font-weight: var(--weight-medium);
 	line-height: 1.2;
 	color: var(--color-ink-soft);
 }
@@ -950,10 +955,12 @@ h3 {
 	content: counter(step);
 	grid-column: 1;
 	font-size: 3.5rem;
-	font-stretch: var(--stretch-figure);
-	font-weight: var(--weight-bold);
+	font-family: var(--font-display);
+	font-style: italic;
+	font-weight: 400;
+	font-variant-numeric: lining-nums;
 	line-height: 1;
-	color: var(--color-violet);
+	color: var(--color-ink);
 }
 
 .step__duration {
@@ -979,8 +986,8 @@ h3 {
 .step__deliverable strong {
 	display: block;
 	margin-bottom: 0.35rem;
-	font-size: var(--text-s);
-	font-weight: var(--weight-semibold);
+	font-size: var(--text-xs);
+	font-weight: var(--weight-medium);
 	letter-spacing: 0.06em;
 	text-transform: uppercase;
 	color: var(--color-ink-soft);
@@ -989,8 +996,8 @@ h3 {
 .step__price {
 	margin-top: 0.9rem;
 	font-size: var(--text-s);
-	font-weight: var(--weight-semibold);
-	color: var(--color-violet);
+	font-weight: var(--weight-medium);
+	color: var(--color-ink);
 }
 
 /* L'interlocuteur et les engagements */
@@ -1025,7 +1032,7 @@ h3 {
 	padding-left: 5rem;
 }
 
-/* Un anneau violet coiffé de corail, en écho au symbole. */
+/* Un anneau d'encre coiffé de jaune. */
 .commitment::before {
 	content: "";
 	position: absolute;
@@ -1033,7 +1040,7 @@ h3 {
 	top: 2.05rem;
 	width: 1.75rem;
 	height: 1.75rem;
-	border: 0.4rem solid var(--color-violet);
+	border: 0.4rem solid var(--color-ink);
 	border-top-color: var(--color-accent);
 	border-radius: 50%;
 	transform: rotate(20deg);
@@ -1137,7 +1144,7 @@ h3 {
 .lab__title {
 	margin-top: 3.5rem;
 	font-size: var(--text-l);
-	font-stretch: var(--stretch-title);
+	font-weight: var(--weight-light);
 }
 
 .lab__intro {
@@ -1165,7 +1172,7 @@ h3 {
 	width: 2.5rem;
 	height: 4px;
 	border-radius: 2px;
-	background: var(--gradient-brand);
+	background: var(--color-accent);
 }
 
 .quote blockquote {
@@ -1207,7 +1214,7 @@ h3 {
 	width: 1.1rem;
 	height: 1.1rem;
 	background: var(--color-bg);
-	border: 3px solid var(--color-violet);
+	border: 3px solid var(--color-ink);
 	border-radius: 50%;
 }
 
@@ -1218,10 +1225,12 @@ h3 {
 
 .history__year {
 	font-size: var(--text-xl);
-	font-stretch: var(--stretch-figure);
-	font-weight: var(--weight-bold);
+	font-family: var(--font-display);
+	font-style: italic;
+	font-weight: 400;
+	font-variant-numeric: lining-nums;
 	line-height: 1;
-	color: var(--color-violet);
+	color: var(--color-ink);
 }
 
 .history h3 {
@@ -1252,8 +1261,8 @@ h3 {
 }
 
 .faq__aside a {
-	font-weight: var(--weight-semibold);
-	color: var(--color-violet);
+	font-weight: var(--weight-medium);
+	color: var(--color-ink);
 	overflow-wrap: anywhere;
 }
 
@@ -1271,7 +1280,7 @@ h3 {
 .faq summary {
 	position: relative;
 	padding: 1.15rem 3.5rem 1.15rem 1.5rem;
-	font-weight: var(--weight-bold);
+	font-weight: var(--weight-medium);
 	line-height: 1.4;
 	list-style: none;
 	cursor: pointer;
@@ -1288,8 +1297,8 @@ h3 {
 	top: 50%;
 	width: 0.6rem;
 	height: 0.6rem;
-	border-right: 2.5px solid var(--color-violet);
-	border-bottom: 2.5px solid var(--color-violet);
+	border-right: 2.5px solid var(--color-ink);
+	border-bottom: 2.5px solid var(--color-ink);
 	transform: translateY(-70%) rotate(45deg);
 	transition: transform 0.15s ease;
 }
@@ -1334,8 +1343,8 @@ h3 {
 }
 
 .contact__card a {
-	font-weight: var(--weight-semibold);
-	color: var(--color-violet);
+	font-weight: var(--weight-medium);
+	color: var(--color-ink);
 	overflow-wrap: anywhere;
 }
 
@@ -1363,8 +1372,7 @@ h3 {
 .site-footer h2 {
 	max-width: none;
 	font-size: var(--text-s);
-	font-stretch: 100%;
-	font-weight: var(--weight-bold);
+	font-weight: var(--weight-medium);
 	letter-spacing: 0;
 	line-height: 1.4;
 	color: var(--color-surface);
@@ -1389,12 +1397,8 @@ h3 {
 	margin-top: 1rem;
 }
 
-.logo--footer .logo__inne {
+.logo--footer .logo__word {
 	color: var(--color-surface);
-}
-
-.logo--footer .logo__air {
-	color: var(--color-on-ink-muted);
 }
 
 .site-footer__legal {
@@ -1420,9 +1424,6 @@ h3 {
 
 .page-title {
 	padding-block: clamp(3rem, 6vw, 4.5rem);
-	background:
-		radial-gradient(40rem 26rem at 95% 0%, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 65%),
-		var(--color-bg-alt);
 }
 
 .page-title h1 {
@@ -1453,7 +1454,7 @@ h3 {
 }
 
 .prose a {
-	color: var(--color-violet);
+	color: var(--color-ink);
 }
 
 /* Page de réalisation : fil d'Ariane, fiche du projet, puis une étape par section, chacune avec son encart. */
@@ -1469,7 +1470,7 @@ h3 {
 .ariane li + li::before {
 	content: "›";
 	margin-right: 0.4rem;
-	color: var(--color-coral-deep);
+	color: var(--color-ink-soft);
 }
 
 .ariane a {
@@ -1505,8 +1506,8 @@ h3 {
 
 .fiche dt {
 	font-size: var(--text-s);
-	font-weight: var(--weight-bold);
-	color: var(--color-violet);
+	font-weight: var(--weight-medium);
+	color: var(--color-ink);
 }
 
 .fiche dd {
@@ -1516,8 +1517,8 @@ h3 {
 }
 
 .fiche a {
-	font-weight: var(--weight-semibold);
-	color: var(--color-violet);
+	font-weight: var(--weight-medium);
+	color: var(--color-ink);
 }
 
 .fiche__large {
@@ -1554,7 +1555,7 @@ h3 {
 
 .technos span {
 	margin-right: 0.3rem;
-	font-weight: var(--weight-bold);
+	font-weight: var(--weight-medium);
 	color: var(--color-ink-soft);
 }
 
@@ -1594,7 +1595,7 @@ h3 {
 }
 
 .etape__texte strong {
-	font-weight: var(--weight-bold);
+	font-weight: var(--weight-medium);
 }
 
 .encart {
@@ -1656,7 +1657,7 @@ h3 {
 		grid-template-columns: 1fr;
 		margin-left: 0.5rem;
 		border-top: 0;
-		border-left: 2px solid var(--color-lilac);
+		border-left: 2px solid var(--color-line);
 	}
 
 	.history li {
@@ -1691,7 +1692,7 @@ h3 {
 		border-radius: var(--radius-small);
 		font: inherit;
 		font-size: var(--text-s);
-		font-weight: var(--weight-semibold);
+		font-weight: var(--weight-medium);
 		color: var(--color-ink);
 		cursor: pointer;
 	}
