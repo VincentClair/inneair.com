@@ -88,36 +88,18 @@
 <body>
 	<a class="skip-link" href="#contenu">Aller au contenu</a>
 
-	<header class="site-header">
-		<div class="menu-etat" id="menu-etat" popover aria-hidden="true"></div>
-		<div class="wrap site-header__row">
-			<a class="logo" href="/" aria-label="Innéair, retour à l'accueil">
-				<img src="/images/inneair-icone.svg" alt="Logo d'Innéair" width="36" height="36">
-				<span class="logo__word"><span class="logo__inne">inné</span><span class="logo__air">air</span></span>
-			</a>
-			<button class="menu-toggle" type="button" popovertarget="menu-etat" aria-controls="navigation">Menu</button>
-			<nav id="navigation" aria-label="Navigation principale">
-				<ul class="site-nav">
-					<li><a href="/services/">Services</a></li>
-					<li><a href="/realisations/">Réalisations</a></li>
-					<li><a href="/entreprise/">L'entreprise</a></li>
-					<li class="site-nav__action"><a class="button" href="/#contact">Parler de votre projet</a></li>
-				</ul>
-			</nav>
-			<a class="button button--small site-header__action" href="/#contact"><span class="libelle-long">Parler de votre projet</span><span class="libelle-court">Contact</span></a>
-		</div>
+	<div class="float-top">
+		<button class="button button--float" type="button" popovertarget="contact-panneau">Contact</button>
+	</div>
+
+	<header class="masthead">
+		<a class="logo" href="/" aria-label="Innéair, retour à l'accueil"><span class="logo__word">innéair</span></a>
 	</header>
 
 	<main id="contenu">
 
 		<div class="page-title projet-titre">
 			<div class="wrap">
-				<nav class="ariane" aria-label="Fil d'Ariane">
-					<ol>
-						<li><a href="/">Accueil</a></li>
-						<li aria-current="page">Services</li>
-					</ol>
-				</nav>
 				<h1>Usine logicielle et automatisation</h1>
 				<p class="lead">Innéair fait travailler des agents IA dans votre logiciel et dans les processus de vos services, sous le contrôle de règles écrites et testées. Chaque intervention suit le même déroulé&nbsp;: un diagnostic, les fondations qui manquent, un pilote, puis l'industrialisation que vous décidez. Innéair travaille avec des éditeurs de logiciels de 10 à 250 personnes, et avec des PME et ETI. Elle intervient en direct ou aux côtés d'une agence ou d'une ESN&nbsp;; pour une agence, elle travaille sous sa marque et ne démarche pas ses clients.</p>
 			</div>
@@ -135,7 +117,7 @@
 							<li>Chaque pull request relue par votre équipe</li>
 							<li>Agents isolés, sans accès à la production ni aux secrets</li>
 						</ul>
-						<p class="card__more"><a class="text-link" href="/services/usine-logicielle.html">Voir le déroulement d'une usine logicielle</a></p>
+						<p class="card__more"><a class="arrow-link" href="/services/usine-logicielle.html">Voir le déroulement d'une usine logicielle</a></p>
 					</article>
 					<article class="card">
 						<h2 class="card__title">Automatisation des processus</h2>
@@ -146,44 +128,44 @@
 							<li>Un premier processus mis en service, puis le suivant</li>
 							<li>Une validation avant tout ce qui sort de l'entreprise</li>
 						</ul>
-						<p class="card__more"><a class="text-link" href="/services/automatisation-processus.html">Voir le déroulement d'une automatisation</a></p>
+						<p class="card__more"><a class="arrow-link" href="/services/automatisation-processus.html">Voir le déroulement d'une automatisation</a></p>
 					</article>
 				</div>
 			</div>
 		</div>
 
-		<section class="band band--mist" id="fondations" aria-labelledby="titre-fondations">
+		<section class="band" id="fondations" aria-labelledby="titre-fondations">
 			<div class="wrap">
 				<h2 id="titre-fondations">Quand les fondations manquent</h2>
 				<p class="lead">Une usine ou une automatisation amplifie ce qui existe déjà. Quand le code n'est plus sous contrôle, que l'équipe a perdu son tech lead, ou qu'un processus demande une application entière, Innéair commence par là.</p>
-				<ul class="grid grid--tight">
-					<li class="card commitment">
+				<ul class="grid grid--3 grid--plain grid--spaced">
+					<li>
 						<h3>Reprise et fiabilisation</h3>
 						<p>Votre application est en production et elle est devenue difficile à faire évoluer. Innéair en reprend le code, le remet sous tests et modernise son socle, pendant que les livraisons continuent.</p>
-						<p><a class="text-link" href="/services/reprise-application-web.html">Voir le déroulement d'une reprise</a></p>
+						<p><a class="arrow-link" href="/services/reprise-application-web.html">Voir le déroulement d'une reprise</a></p>
 					</li>
-					<li class="card commitment">
+					<li>
 						<h3>Direction technique de transition</h3>
 						<p>Votre tech lead est parti, ou votre équipe est à relancer. Innéair tient ce rôle à ses côtés, quelques jours par semaine et pour une durée fixée au départ, puis le transmet à l'un des vôtres.</p>
-						<p><a class="text-link" href="/services/accompagnement-equipe-developpement.html">Voir le déroulement d'une transition</a></p>
+						<p><a class="arrow-link" href="/services/accompagnement-equipe-developpement.html">Voir le déroulement d'une transition</a></p>
 					</li>
-					<li class="card commitment">
+					<li>
 						<h3>Conception d'applications métier</h3>
 						<p>Un processus demande une application entière. Innéair la conçoit avec vos équipes métier, met très tôt une première version en production, puis l'enrichit par petites livraisons. Innéair est agréée au crédit d'impôt innovation.</p>
-						<p><a class="text-link" href="/services/conception-application-metier.html">Voir le déroulement d'une conception</a></p>
+						<p><a class="arrow-link" href="/services/conception-application-metier.html">Voir le déroulement d'une conception</a></p>
 					</li>
 				</ul>
 			</div>
 		</section>
 
-		<section class="band" aria-labelledby="titre-suite">
+		<section class="band band--center" aria-labelledby="titre-suite">
 			<div class="wrap contact">
 				<div>
 					<h2 id="titre-suite">Par où commencer&nbsp;?</h2>
-					<p>Décrivez-nous votre application ou le processus qui vous occupe, et ce qui vous gêne aujourd'hui. Un premier échange permet de savoir par où commencer et ce que cela demanderait.</p>
+					<p>Décrivez-nous votre application ou le processus qui vous occupe, et ce qui vous gêne aujourd'hui.</p>
 					<p class="contact__actions">
-						<a class="button" href="mailto:vincent.clair@inneair.com?subject=Prise%20de%20contact">Écrire à Innéair</a>
-						<a class="text-link" href="/realisations/">Voir les réalisations</a>
+						<button class="button" type="button" popovertarget="contact-panneau">Parlons de votre projet</button>
+						<a class="arrow-link" href="/realisations/">Voir les réalisations</a>
 					</p>
 				</div>
 			</div>
@@ -192,9 +174,40 @@
 	</main>
 
 	<footer class="site-footer">
-		<div class="wrap site-footer__legal">
-			<p>© 2008-2026 Innéair · <a href="tel:+33661459810">06&nbsp;61&nbsp;45&nbsp;98&nbsp;10</a> · <a href="mailto:vincent.clair@inneair.com">Contact</a> · <a href="/mentions-legales.html">Mentions légales</a></p>
+		<div class="wrap site-footer__row">
+			<p>© 2008-2026 Innéair</p>
+			<ul class="site-footer__links">
+				<li><a href="/mentions-legales.html">Mentions légales</a></li>
+			</ul>
 		</div>
 	</footer>
+
+	<div class="dock-etat" id="dock-etat" popover aria-hidden="true"></div>
+	<nav class="dock" aria-label="Navigation principale">
+		<ul class="dock__list" id="dock-liens">
+			<li><a href="/">Accueil</a></li>
+			<li><a href="/services/" aria-current="page">Services</a></li>
+			<li><a href="/realisations/">Réalisations</a></li>
+			<li><a href="/entreprise/">L'entreprise</a></li>
+		</ul>
+		<button class="dock__toggle" type="button" popovertarget="dock-etat" aria-controls="dock-liens" aria-label="Menu"></button>
+		<a class="dock__top" href="#top" aria-label="Revenir en haut de la page"></a>
+	</nav>
+
+	<div class="contact-panel" id="contact-panneau" popover aria-labelledby="contact-panneau-titre">
+		<button class="button button--float contact-panel__close" type="button" popovertarget="contact-panneau" popovertargetaction="hide">Fermer</button>
+		<div class="contact-panel__body">
+			<h2 id="contact-panneau-titre">Parlons de votre projet.</h2>
+			<p class="contact-panel__actions">
+				<a class="button" href="mailto:vincent.clair@inneair.com?subject=Prise%20de%20contact">Écrire à Innéair</a>
+				<a class="arrow-link" href="https://www.linkedin.com/company/inneair">Nous joindre sur LinkedIn</a>
+			</p>
+			<address class="contact-panel__address">
+				<span>Innéair, 102 impasse du Tacot, 24660 Coulounieix-Chamiers</span>
+				<a href="tel:+33661459810">06&nbsp;61&nbsp;45&nbsp;98&nbsp;10</a>
+				<a href="mailto:vincent.clair@inneair.com">vincent.clair@inneair.com</a>
+			</address>
+		</div>
+	</div>
 </body>
 </html>

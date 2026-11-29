@@ -16,28 +16,16 @@
 <body>
 	<a class="skip-link" href="#contenu">Aller au contenu</a>
 
-	<header class="site-header">
-		<div class="menu-etat" id="menu-etat" popover aria-hidden="true"></div>
-		<div class="wrap site-header__row">
-			<a class="logo" href="/" aria-label="Innéair, retour à l'accueil">
-				<img src="/images/inneair-icone.svg" alt="Logo d'Innéair" width="38" height="38">
-				<span class="logo__word"><span class="logo__inne">inné</span><span class="logo__air">air</span></span>
-			</a>
-			<button class="menu-toggle" type="button" popovertarget="menu-etat" aria-controls="navigation">Menu</button>
-			<nav id="navigation" aria-label="Navigation principale">
-				<ul class="site-nav">
-					<li><a href="/services/">Services</a></li>
-					<li><a href="/realisations/">Réalisations</a></li>
-					<li><a href="/entreprise/">L'entreprise</a></li>
-					<li class="site-nav__action"><a class="button" href="/#contact">Parler de votre projet</a></li>
-				</ul>
-			</nav>
-			<a class="button button--small site-header__action" href="/#contact"><span class="libelle-long">Parler de votre projet</span><span class="libelle-court">Contact</span></a>
-		</div>
+	<div class="float-top">
+		<button class="button button--float" type="button" popovertarget="contact-panneau">Contact</button>
+	</div>
+
+	<header class="masthead">
+		<a class="logo" href="/" aria-label="Innéair, retour à l'accueil"><span class="logo__word">innéair</span></a>
 	</header>
 
 	<main id="contenu">
-		<div class="page-title">
+		<div class="page-title projet-titre">
 			<div class="wrap">
 				<h1>Mentions légales</h1>
 			</div>
@@ -78,9 +66,40 @@
 	</main>
 
 	<footer class="site-footer">
-		<div class="wrap site-footer__legal">
-			<p>© 2008-2026 Innéair. <a href="/">Retour à l'accueil</a></p>
+		<div class="wrap site-footer__row">
+			<p>© 2008-2026 Innéair</p>
+			<ul class="site-footer__links">
+				<li><a href="/mentions-legales.html">Mentions légales</a></li>
+			</ul>
 		</div>
 	</footer>
+
+	<div class="dock-etat" id="dock-etat" popover aria-hidden="true"></div>
+	<nav class="dock" aria-label="Navigation principale">
+		<ul class="dock__list" id="dock-liens">
+			<li><a href="/">Accueil</a></li>
+			<li><a href="/services/">Services</a></li>
+			<li><a href="/realisations/">Réalisations</a></li>
+			<li><a href="/entreprise/">L'entreprise</a></li>
+		</ul>
+		<button class="dock__toggle" type="button" popovertarget="dock-etat" aria-controls="dock-liens" aria-label="Menu"></button>
+		<a class="dock__top" href="#top" aria-label="Revenir en haut de la page"></a>
+	</nav>
+
+	<div class="contact-panel" id="contact-panneau" popover aria-labelledby="contact-panneau-titre">
+		<button class="button button--float contact-panel__close" type="button" popovertarget="contact-panneau" popovertargetaction="hide">Fermer</button>
+		<div class="contact-panel__body">
+			<h2 id="contact-panneau-titre">Parlons de votre projet.</h2>
+			<p class="contact-panel__actions">
+				<a class="button" href="mailto:vincent.clair@inneair.com?subject=Prise%20de%20contact">Écrire à Innéair</a>
+				<a class="arrow-link" href="https://www.linkedin.com/company/inneair">Nous joindre sur LinkedIn</a>
+			</p>
+			<address class="contact-panel__address">
+				<span>Innéair, 102 impasse du Tacot, 24660 Coulounieix-Chamiers</span>
+				<a href="tel:+33661459810">06&nbsp;61&nbsp;45&nbsp;98&nbsp;10</a>
+				<a href="mailto:vincent.clair@inneair.com">vincent.clair@inneair.com</a>
+			</address>
+		</div>
+	</div>
 </body>
 </html>

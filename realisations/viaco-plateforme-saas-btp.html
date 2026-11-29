@@ -65,39 +65,22 @@
 <body>
 	<a class="skip-link" href="#contenu">Aller au contenu</a>
 
-	<header class="site-header">
-		<div class="menu-etat" id="menu-etat" popover aria-hidden="true"></div>
-		<div class="wrap site-header__row">
-			<a class="logo" href="/" aria-label="Innéair, retour à l'accueil">
-				<img src="/images/inneair-icone.svg" alt="Logo d'Innéair" width="36" height="36">
-				<span class="logo__word"><span class="logo__inne">inné</span><span class="logo__air">air</span></span>
-			</a>
-			<button class="menu-toggle" type="button" popovertarget="menu-etat" aria-controls="navigation">Menu</button>
-			<nav id="navigation" aria-label="Navigation principale">
-				<ul class="site-nav">
-					<li><a href="/services/">Services</a></li>
-					<li><a href="/realisations/">Réalisations</a></li>
-					<li><a href="/entreprise/">L'entreprise</a></li>
-					<li class="site-nav__action"><a class="button" href="/#contact">Parler de votre projet</a></li>
-				</ul>
-			</nav>
-			<a class="button button--small site-header__action" href="/#contact"><span class="libelle-long">Parler de votre projet</span><span class="libelle-court">Contact</span></a>
-		</div>
+	<div class="float-top">
+		<button class="button button--float" type="button" popovertarget="contact-panneau">Contact</button>
+	</div>
+
+	<header class="masthead">
+		<a class="logo" href="/" aria-label="Innéair, retour à l'accueil"><span class="logo__word">innéair</span></a>
+		<nav class="ariane" aria-label="Fil d'Ariane"><a href="/realisations/">Réalisations</a></nav>
 	</header>
 
 	<main id="contenu">
 
 		<div class="page-title projet-titre">
 			<div class="wrap">
-				<nav class="ariane" aria-label="Fil d'Ariane">
-					<ol>
-						<li><a href="/">Accueil</a></li>
-						<li><a href="/realisations/">Réalisations</a></li>
-						<li aria-current="page">Viaco</li>
-					</ol>
-				</nav>
+				<div class="card__visual projet-titre__visuel" aria-hidden="true"><svg viewBox="0 0 240 96"><use href="/images/visuels/motifs.svg#viaco"/></svg></div>
 				<p class="eyebrow projet-titre__secteur">Conformité des sous-traitants du BTP, 2020 à 2021</p>
-				<h1>Viaco : une plateforme SaaS serverless du BTP menée jusqu'à sa version 1.0</h1>
+				<h1><span class="projet-titre__nom">Viaco</span> <span class="projet-titre__sujet">une plateforme SaaS serverless du BTP menée jusqu'à sa version 1.0</span></h1>
 				<p class="lead">Viaco, aujourd'hui une marque du groupe Once For All, numérise deux outils du chantier&nbsp;: la pré-qualification des sous-traitants et le panneau de chantier. Pendant quatorze mois, Innéair a dirigé son équipe de développement comme tech lead et Scrum Master&nbsp;: elle a restructuré l'API serverless de la plateforme, changé sa stratégie de tests, écrit son processus de livraison et mené l'équipe jusqu'à la version 1.0.</p>
 			</div>
 		</div>
@@ -105,10 +88,10 @@
 		<div class="wrap">
 
 			<dl class="fiche">
-				<div class="rule rule--lilac"><dt>Client</dt><dd>Viaco, plateforme SaaS B2B pour les donneurs d'ordre et les prestataires du BTP</dd></div>
-				<div class="rule rule--lilac"><dt>Plateforme</dt><dd>Un questionnaire de conformité (loi Sapin 2, RSE) rempli une fois par chaque prestataire et pré-rempli à partir des données légales de son entreprise&nbsp;; un panneau de chantier consultable par QR code</dd></div>
-				<div class="rule rule--lilac"><dt>Intervention d'Innéair</dt><dd>Tech lead et Scrum Master de l'équipe de développement, restructuration de l'API, stratégie de tests et processus de livraison</dd></div>
-				<div class="fiche__large rule rule--lilac"><dt>Technologies</dt><dd><ul class="technos">
+				<div><dt>Client</dt><dd>Viaco, plateforme SaaS B2B pour les donneurs d'ordre et les prestataires du BTP</dd></div>
+				<div><dt>Plateforme</dt><dd>Un questionnaire de conformité (loi Sapin 2, RSE) rempli une fois par chaque prestataire et pré-rempli à partir des données légales de son entreprise&nbsp;; un panneau de chantier consultable par QR code</dd></div>
+				<div><dt>Intervention d'Innéair</dt><dd>Tech lead et Scrum Master de l'équipe de développement, restructuration de l'API, stratégie de tests et processus de livraison</dd></div>
+				<div class="fiche__large"><dt>Technologies</dt><dd><ul class="technos">
 					<li><span>Services</span> Node.js, TypeScript, Serverless Framework</li>
 					<li><span>AWS</span> Lambda, API Gateway, SQS, S3</li>
 					<li><span>Données</span> MySQL, Sequelize</li>
@@ -116,16 +99,16 @@
 					<li><span>Identité</span> Keycloak</li>
 					<li><span>Tests et livraison</span> Jest, GitLab CI</li>
 				</ul></dd></div>
-				<div class="fiche__large rule rule--lilac"><dt>Grands comptes utilisateurs</dt><dd><ul class="fiche__logos">
+				<div class="fiche__large"><dt>Grands comptes utilisateurs</dt><dd><ul class="fiche__logos">
 					<li><img src="/images/logos/vinci.webp" alt="Vinci" width="232" height="60" loading="lazy"></li>
 					<li><img src="/images/logos/bouygues-immobilier.webp" alt="Bouygues Immobilier" width="162" height="60" class="is-tall" loading="lazy"></li>
 					<li><img src="/images/logos/bouygues-batiment.webp" alt="Bouygues Bâtiment France" width="118" height="60" class="is-tall" loading="lazy"></li>
 				</ul></dd></div>
 			</dl>
 
-				<section class="etape rule">
+				<section class="etape">
 					<h2>Piloter l'équipe et tenir une date</h2>
-					<aside class="encart measure rule--side" role="note" aria-label="À retenir">
+					<aside class="encart measure" role="note" aria-label="À retenir">
 						<p><strong>v1.0</strong>mise en production à la date visée</p>
 					</aside>
 					<div class="etape__texte">
@@ -134,9 +117,9 @@
 					</div>
 				</section>
 
-				<section class="etape rule">
+				<section class="etape">
 					<h2>Restructurer l'API serverless</h2>
-					<aside class="encart measure rule--side" role="note" aria-label="À retenir">
+					<aside class="encart measure" role="note" aria-label="À retenir">
 						<p><strong>27&nbsp;→&nbsp;17</strong>fonctions Lambda, regroupées par ressource pour limiter les démarrages à froid</p>
 					</aside>
 					<div class="etape__texte">
@@ -145,10 +128,10 @@
 					</div>
 				</section>
 
-				<section class="etape rule">
+				<section class="etape">
 					<h2>Tester l'API sans dépendre de l'extérieur</h2>
-					<aside class="encart measure rule--side" role="note" aria-label="À retenir">
-						<p><strong>47&nbsp;→&nbsp;83&nbsp;%</strong>de couverture des tests de l'API, de juin 2020 à juillet 2021</p>
+					<aside class="encart measure" role="note" aria-label="À retenir">
+						<p class="encart__cle"><strong>47&nbsp;→&nbsp;83&nbsp;%</strong> <span>de couverture des tests de l'API, de juin 2020 à juillet 2021</span></p>
 					</aside>
 					<div class="etape__texte">
 						<p>Innéair a d'abord publié le rapport de couverture dans la chaîne d'intégration continue. Début 2021, elle a changé la stratégie de tests de l'API&nbsp;: <strong>les scénarios appellent les fonctions comme le ferait API Gateway</strong>, sur une base en mémoire, avec les services externes simulés. Ils ne dépendent plus de la base de développement partagée, et le changement a fait apparaître des écarts entre le modèle de données et la base, aussitôt corrigés.</p>
@@ -156,9 +139,9 @@
 					</div>
 				</section>
 
-				<section class="etape rule">
+				<section class="etape">
 					<h2>Des traitements asynchrones réutilisables</h2>
-					<aside class="encart measure rule--side" role="note" aria-label="À retenir">
+					<aside class="encart measure" role="note" aria-label="À retenir">
 						<p><strong>8&nbsp;gabarits</strong>d'e-mails remplacés par des blocs composables, en français et en anglais</p>
 					</aside>
 					<div class="etape__texte">
@@ -167,9 +150,9 @@
 					</div>
 				</section>
 
-				<section class="etape rule">
+				<section class="etape">
 					<h2>Un poste prêt en deux commandes, des décisions écrites</h2>
-					<aside class="encart measure rule--side" role="note" aria-label="À retenir">
+					<aside class="encart measure" role="note" aria-label="À retenir">
 						<p><strong>2&nbsp;commandes</strong>et Docker pour installer un poste de développement</p>
 					</aside>
 					<div class="etape__texte">
@@ -178,29 +161,28 @@
 					</div>
 				</section>
 
-			<p class="projet__suivant rule">Réalisation suivante&nbsp;: <a class="text-link" href="/realisations/groupe-361-alm-avis-clients.html">ALM, Groupe 361 : reprise d'une plateforme d'avis clients</a></p>
+			<p class="projet__suivant rule">Réalisation suivante&nbsp;: <a class="arrow-link" href="/realisations/groupe-361-alm-avis-clients.html">ALM, Groupe 361 : reprise d'une plateforme d'avis clients</a></p>
 		</div>
 
-		<section class="band band--mist" aria-labelledby="titre-temoignages">
+		<section class="band band--center">
 			<div class="wrap">
-				<h2 id="titre-temoignages">Ce qu'en dit l'équipe Viaco</h2>
-				<div class="grid grid--1 grid--spaced">
-					<figure class="card quote">
+				<div class="quotes" role="group" aria-label="Témoignages" tabindex="0">
+					<figure class="quotes__item">
 						<blockquote><p>«&nbsp;Vincent est l'un des développeurs les plus rigoureux et soucieux de la qualité qu'il m'ait été donné de cotoyer.&nbsp;»</p></blockquote>
-						<figcaption><strong>Dimitri Teboul</strong>Développeur, équipe Viaco</figcaption>
+						<figcaption><strong>Dimitri Teboul</strong> <span>Développeur, équipe Viaco</span></figcaption>
 					</figure>
 				</div>
 			</div>
 		</section>
 
-		<section class="band" aria-labelledby="titre-suite">
+		<section class="band band--center" aria-labelledby="titre-suite">
 			<div class="wrap contact">
 				<div>
 					<h2 id="titre-suite">Votre équipe doit livrer plus sereinement&nbsp;?</h2>
-					<p>Innéair <a class="text-link" href="/services/accompagnement-equipe-developpement.html">travaille aux côtés de votre équipe</a> pour installer les tests automatisés, la mise en production continue et les décisions écrites, sur votre code.</p>
+					<p>Innéair <a href="/services/accompagnement-equipe-developpement.html">travaille aux côtés de votre équipe</a> pour installer les tests automatisés, la mise en production continue et les décisions écrites, sur votre code.</p>
 					<p class="contact__actions">
-						<a class="button" href="/#contact">Écrire à Innéair</a>
-						<a class="text-link" href="/realisations/">Voir les autres réalisations</a>
+						<button class="button" type="button" popovertarget="contact-panneau">Parlons de votre projet</button>
+						<a class="arrow-link" href="/realisations/">Voir les autres réalisations</a>
 					</p>
 				</div>
 			</div>
@@ -209,9 +191,40 @@
 	</main>
 
 	<footer class="site-footer">
-		<div class="wrap site-footer__legal">
-			<p>© 2008-2026 Innéair · <a href="tel:+33661459810">06&nbsp;61&nbsp;45&nbsp;98&nbsp;10</a> · <a href="mailto:vincent.clair@inneair.com">Contact</a> · <a href="/mentions-legales.html">Mentions légales</a></p>
+		<div class="wrap site-footer__row">
+			<p>© 2008-2026 Innéair</p>
+			<ul class="site-footer__links">
+				<li><a href="/mentions-legales.html">Mentions légales</a></li>
+			</ul>
 		</div>
 	</footer>
+
+	<div class="dock-etat" id="dock-etat" popover aria-hidden="true"></div>
+	<nav class="dock" aria-label="Navigation principale">
+		<ul class="dock__list" id="dock-liens">
+			<li><a href="/">Accueil</a></li>
+			<li><a href="/services/">Services</a></li>
+			<li><a href="/realisations/" aria-current="true">Réalisations</a></li>
+			<li><a href="/entreprise/">L'entreprise</a></li>
+		</ul>
+		<button class="dock__toggle" type="button" popovertarget="dock-etat" aria-controls="dock-liens" aria-label="Menu"></button>
+		<a class="dock__top" href="#top" aria-label="Revenir en haut de la page"></a>
+	</nav>
+
+	<div class="contact-panel" id="contact-panneau" popover aria-labelledby="contact-panneau-titre">
+		<button class="button button--float contact-panel__close" type="button" popovertarget="contact-panneau" popovertargetaction="hide">Fermer</button>
+		<div class="contact-panel__body">
+			<h2 id="contact-panneau-titre">Parlons de votre projet.</h2>
+			<p class="contact-panel__actions">
+				<a class="button" href="mailto:vincent.clair@inneair.com?subject=Prise%20de%20contact">Écrire à Innéair</a>
+				<a class="arrow-link" href="https://www.linkedin.com/company/inneair">Nous joindre sur LinkedIn</a>
+			</p>
+			<address class="contact-panel__address">
+				<span>Innéair, 102 impasse du Tacot, 24660 Coulounieix-Chamiers</span>
+				<a href="tel:+33661459810">06&nbsp;61&nbsp;45&nbsp;98&nbsp;10</a>
+				<a href="mailto:vincent.clair@inneair.com">vincent.clair@inneair.com</a>
+			</address>
+		</div>
+	</div>
 </body>
 </html>

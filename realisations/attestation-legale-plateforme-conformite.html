@@ -65,39 +65,22 @@
 <body>
 	<a class="skip-link" href="#contenu">Aller au contenu</a>
 
-	<header class="site-header">
-		<div class="menu-etat" id="menu-etat" popover aria-hidden="true"></div>
-		<div class="wrap site-header__row">
-			<a class="logo" href="/" aria-label="Innéair, retour à l'accueil">
-				<img src="/images/inneair-icone.svg" alt="Logo d'Innéair" width="36" height="36">
-				<span class="logo__word"><span class="logo__inne">inné</span><span class="logo__air">air</span></span>
-			</a>
-			<button class="menu-toggle" type="button" popovertarget="menu-etat" aria-controls="navigation">Menu</button>
-			<nav id="navigation" aria-label="Navigation principale">
-				<ul class="site-nav">
-					<li><a href="/services/">Services</a></li>
-					<li><a href="/realisations/">Réalisations</a></li>
-					<li><a href="/entreprise/">L'entreprise</a></li>
-					<li class="site-nav__action"><a class="button" href="/#contact">Parler de votre projet</a></li>
-				</ul>
-			</nav>
-			<a class="button button--small site-header__action" href="/#contact"><span class="libelle-long">Parler de votre projet</span><span class="libelle-court">Contact</span></a>
-		</div>
+	<div class="float-top">
+		<button class="button button--float" type="button" popovertarget="contact-panneau">Contact</button>
+	</div>
+
+	<header class="masthead">
+		<a class="logo" href="/" aria-label="Innéair, retour à l'accueil"><span class="logo__word">innéair</span></a>
+		<nav class="ariane" aria-label="Fil d'Ariane"><a href="/realisations/">Réalisations</a></nav>
 	</header>
 
 	<main id="contenu">
 
 		<div class="page-title projet-titre">
 			<div class="wrap">
-				<nav class="ariane" aria-label="Fil d'Ariane">
-					<ol>
-						<li><a href="/">Accueil</a></li>
-						<li><a href="/realisations/">Réalisations</a></li>
-						<li aria-current="page">Attestation Légale</li>
-					</ol>
-				</nav>
+				<div class="card__visual projet-titre__visuel" aria-hidden="true"><svg viewBox="0 0 240 96"><use href="/images/visuels/motifs.svg#attestation-legale"/></svg></div>
 				<p class="eyebrow projet-titre__secteur">Conformité documentaire des fournisseurs, 2018</p>
-				<h1>Attestation Légale&nbsp;: stabiliser une plateforme SaaS de conformité en pleine transformation</h1>
+				<h1><span class="projet-titre__nom">Attestation Légale</span> <span class="projet-titre__sujet">stabiliser une plateforme SaaS de conformité en pleine transformation</span></h1>
 				<p class="lead">Attestation Légale, aujourd'hui Once For All, édite une plateforme SaaS qui gère le dossier administratif des fournisseurs pour le compte de leurs donneurs d'ordre&nbsp;: attestations URSSAF, assurances, extraits Kbis. Fin 2017, plus de 46&nbsp;000 utilisateurs s'y connectaient. De janvier à mi-juillet 2018, pendant que l'éditeur préparait le passage de sa plateforme d'OVH à AWS et la refonte complète de son produit, Innéair a été lead developer de la plateforme historique&nbsp;: elle l'a stabilisée, y a livré de nouvelles fonctionnalités et a contribué au plan de migration.</p>
 			</div>
 		</div>
@@ -105,10 +88,10 @@
 		<div class="wrap">
 
 			<dl class="fiche">
-				<div class="rule rule--lilac"><dt>Client</dt><dd>Attestation Légale, éditeur lyonnais de logiciels, aujourd'hui Once For All</dd></div>
-				<div class="rule rule--lilac"><dt>Plateforme</dt><dd>La plateforme France, qui relie donneurs d'ordre et fournisseurs&nbsp;: front office Drupal, back-office et certification des documents sur une famille d'applications Symfony</dd></div>
-				<div class="rule rule--lilac"><dt>Intervention d'Innéair</dt><dd>Lead developer de la plateforme historique&nbsp;: stabilisation, performance, nouvelles fonctionnalités, préparation de la migration</dd></div>
-				<div class="fiche__large rule rule--lilac"><dt>Technologies</dt><dd><ul class="technos">
+				<div><dt>Client</dt><dd>Attestation Légale, éditeur lyonnais de logiciels, aujourd'hui Once For All</dd></div>
+				<div><dt>Plateforme</dt><dd>La plateforme France, qui relie donneurs d'ordre et fournisseurs&nbsp;: front office Drupal, back-office et certification des documents sur une famille d'applications Symfony</dd></div>
+				<div><dt>Intervention d'Innéair</dt><dd>Lead developer de la plateforme historique&nbsp;: stabilisation, performance, nouvelles fonctionnalités, préparation de la migration</dd></div>
+				<div class="fiche__large"><dt>Technologies</dt><dd><ul class="technos">
 					<li><span>Back-end</span> PHP, Symfony, Silex, Drupal</li>
 					<li><span>Données</span> MySQL, PostgreSQL, Elasticsearch, Redis</li>
 					<li><span>Messages</span> RabbitMQ, ActiveMQ</li>
@@ -116,9 +99,9 @@
 				</ul></dd></div>
 			</dl>
 
-				<section class="etape rule">
+				<section class="etape">
 					<h2>Tenir la plateforme historique pendant la transformation</h2>
-					<aside class="encart measure rule--side" role="note" aria-label="À retenir">
+					<aside class="encart measure" role="note" aria-label="À retenir">
 						<p><strong>9&nbsp;applications</strong>PHP en préproduction, relevées une à une avec leur serveur et leur chemin</p>
 					</aside>
 					<div class="etape__texte">
@@ -128,9 +111,9 @@
 					</div>
 				</section>
 
-				<section class="etape rule">
+				<section class="etape">
 					<h2>Mesurer avant d'optimiser</h2>
-					<aside class="encart measure rule--side" role="note" aria-label="À retenir">
+					<aside class="encart measure" role="note" aria-label="À retenir">
 						<p><strong>3&nbsp;configurations</strong>du cache mesurées avant d'en retenir une</p>
 					</aside>
 					<div class="etape__texte">
@@ -138,9 +121,9 @@
 					</div>
 				</section>
 
-				<section class="etape rule">
+				<section class="etape">
 					<h2>Livrer une fonctionnalité à travers deux applications</h2>
-					<aside class="encart measure rule--side" role="note" aria-label="À retenir">
+					<aside class="encart measure" role="note" aria-label="À retenir">
 						<p><strong>2&nbsp;applications</strong>modifiées par une même fonctionnalité&nbsp;: le front office Drupal et RedFive</p>
 					</aside>
 					<div class="etape__texte">
@@ -148,34 +131,34 @@
 					</div>
 				</section>
 
-				<section class="etape rule">
+				<section class="etape">
 					<h2>Rendre visibles les incohérences du référentiel</h2>
-					<aside class="encart measure rule--side" role="note" aria-label="À retenir">
-						<p><strong>40</strong>types de documents croisés avec les types de certificats de conformité</p>
+					<aside class="encart measure" role="note" aria-label="À retenir">
+						<p class="encart__cle"><strong>40</strong> <span>types de documents croisés avec les types de certificats de conformité</span></p>
 					</aside>
 					<div class="etape__texte">
 						<p>Le référentiel documentaire rattache chaque type de certificat de conformité à un type de document, et un certificat ne doit appartenir qu'à un seul. Innéair a construit une page de contrôle qui croise les 40 types de documents et les types de certificats dans une matrice, et <strong>qui signale en rouge chaque certificat rattaché à plusieurs types de documents</strong>. L'éditeur préparait la migration de ses données vers la nouvelle plateforme, qui demandait de fixer au plus tôt les règles de cohérence&nbsp;: ce contrôle les rendait vérifiables.</p>
 					</div>
 				</section>
 
-				<section class="etape rule">
+				<section class="etape">
 					<h2>Ce qu'Innéair en retient</h2>
 					<div class="etape__texte">
 						<p>Une plateforme qui doit continuer de servir ses clients pendant qu'on la transforme demande trois réflexes&nbsp;: mesurer avant de changer, rendre les règles visibles et écrire ce qu'un autre devra rejouer. Innéair les applique aujourd'hui à chaque mission.</p>
 					</div>
 				</section>
 
-			<p class="projet__suivant rule">Réalisation suivante&nbsp;: <a class="text-link" href="/realisations/niveales-medias-cms-multi-sites.html">Nivéales Médias : quinze sites de presse outdoor sur un même CMS</a></p>
+			<p class="projet__suivant rule">Réalisation suivante&nbsp;: <a class="arrow-link" href="/realisations/niveales-medias-cms-multi-sites.html">Nivéales Médias : quinze sites de presse outdoor sur un même CMS</a></p>
 		</div>
 
-		<section class="band" aria-labelledby="titre-suite">
+		<section class="band band--center" aria-labelledby="titre-suite">
 			<div class="wrap contact">
 				<div>
 					<h2 id="titre-suite">Votre plateforme est devenue difficile à faire évoluer&nbsp;?</h2>
-					<p>Innéair <a class="text-link" href="/services/reprise-application-web.html">reprend des applications web en production</a> et les fiabilise sans arrêter vos livraisons. Tout commence par un diagnostic de quatre à six jours, qui se termine par un plan chiffré.</p>
+					<p>Innéair <a href="/services/reprise-application-web.html">reprend des applications web en production</a> et les fiabilise sans arrêter vos livraisons. Tout commence par un diagnostic de quatre à six jours, qui se termine par un plan chiffré.</p>
 					<p class="contact__actions">
-						<a class="button" href="/#contact">Demander un diagnostic</a>
-						<a class="text-link" href="/realisations/">Voir les autres réalisations</a>
+						<button class="button" type="button" popovertarget="contact-panneau">Demander un diagnostic</button>
+						<a class="arrow-link" href="/realisations/">Voir les autres réalisations</a>
 					</p>
 				</div>
 			</div>
@@ -184,9 +167,40 @@
 	</main>
 
 	<footer class="site-footer">
-		<div class="wrap site-footer__legal">
-			<p>© 2008-2026 Innéair · <a href="tel:+33661459810">06&nbsp;61&nbsp;45&nbsp;98&nbsp;10</a> · <a href="mailto:vincent.clair@inneair.com">Contact</a> · <a href="/mentions-legales.html">Mentions légales</a></p>
+		<div class="wrap site-footer__row">
+			<p>© 2008-2026 Innéair</p>
+			<ul class="site-footer__links">
+				<li><a href="/mentions-legales.html">Mentions légales</a></li>
+			</ul>
 		</div>
 	</footer>
+
+	<div class="dock-etat" id="dock-etat" popover aria-hidden="true"></div>
+	<nav class="dock" aria-label="Navigation principale">
+		<ul class="dock__list" id="dock-liens">
+			<li><a href="/">Accueil</a></li>
+			<li><a href="/services/">Services</a></li>
+			<li><a href="/realisations/" aria-current="true">Réalisations</a></li>
+			<li><a href="/entreprise/">L'entreprise</a></li>
+		</ul>
+		<button class="dock__toggle" type="button" popovertarget="dock-etat" aria-controls="dock-liens" aria-label="Menu"></button>
+		<a class="dock__top" href="#top" aria-label="Revenir en haut de la page"></a>
+	</nav>
+
+	<div class="contact-panel" id="contact-panneau" popover aria-labelledby="contact-panneau-titre">
+		<button class="button button--float contact-panel__close" type="button" popovertarget="contact-panneau" popovertargetaction="hide">Fermer</button>
+		<div class="contact-panel__body">
+			<h2 id="contact-panneau-titre">Parlons de votre projet.</h2>
+			<p class="contact-panel__actions">
+				<a class="button" href="mailto:vincent.clair@inneair.com?subject=Prise%20de%20contact">Écrire à Innéair</a>
+				<a class="arrow-link" href="https://www.linkedin.com/company/inneair">Nous joindre sur LinkedIn</a>
+			</p>
+			<address class="contact-panel__address">
+				<span>Innéair, 102 impasse du Tacot, 24660 Coulounieix-Chamiers</span>
+				<a href="tel:+33661459810">06&nbsp;61&nbsp;45&nbsp;98&nbsp;10</a>
+				<a href="mailto:vincent.clair@inneair.com">vincent.clair@inneair.com</a>
+			</address>
+		</div>
+	</div>
 </body>
 </html>
