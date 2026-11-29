@@ -81,7 +81,7 @@
 				<div class="card__visual projet-titre__visuel" aria-hidden="true"><svg viewBox="0 0 240 96"><use href="/images/visuels/motifs.svg#phosphoria"/></svg></div>
 				<p class="eyebrow projet-titre__secteur">Direction financière à temps partagé, 2026</p>
 				<h1><span class="projet-titre__nom">Phosphoria</span> <span class="projet-titre__sujet">trier les offres de mission avec l'IA, sans lui laisser la décision</span></h1>
-				<p class="lead">Phosphoria est un cabinet de direction financière à temps partagé. Sa responsable administrative et financière recevait chaque jour des dizaines d'alertes d'offres de mission, venues d'une dizaine de canaux&nbsp;: plateformes de freelances, job boards, plateformes de temps partagé, réseau professionnel. En 2026, Innéair a conçu et mis en production le pipeline qui centralise ces offres, écarte celles qui sont hors cible en gardant leur motif, et lui envoie par e-mail celles qui méritent d'être lues. Pour le même cabinet, Innéair a aussi écrit un outil qui complète les fiches fournisseurs exportées de Pennylane.</p>
+				<p class="lead">Phosphoria est un cabinet de direction financière à temps partagé, dont la responsable administrative et financière recevait chaque jour des dizaines d'alertes d'offres de mission, venues d'une dizaine de canaux. En 2026, Innéair a conçu et mis en production le pipeline qui centralise ces offres, écarte celles qui sont hors cible en gardant leur motif, et lui envoie chaque matin celles qui méritent d'être lues.</p>
 			</div>
 		</div>
 
@@ -91,95 +91,54 @@
 				<div><dt>Client</dt><dd>Phosphoria, cabinet de direction financière à temps partagé</dd></div>
 				<div><dt>Outils</dt><dd>Un pipeline de qualification des offres de mission, livré et mis en production en septembre 2026&nbsp;; un outil qui complète les fiches fournisseurs exportées de Pennylane</dd></div>
 				<div><dt>Intervention d'Innéair</dt><dd>Conception, décisions d'architecture, réalisation, mise en production et exploitation</dd></div>
-				<div class="fiche__large"><dt>Technologies</dt><dd><ul class="technos">
+			</dl>
+			<details class="repli">
+				<summary>Technologies du projet</summary>
+				<ul class="technos">
 					<li><span>Orchestration</span> n8n</li>
 					<li><span>Cœur métier</span> JavaScript typé en TypeScript strict, versionné dans Git</li>
 					<li><span>IA</span> Modèle de langage, limité à l'étiquetage</li>
 					<li><span>Messagerie</span> Gmail, pour les alertes reçues et les e-mails envoyés</li>
 					<li><span>Qualité</span> Tests automatisés, analyse statique et contrôle des types à chaque commit</li>
 					<li><span>Pennylane</span> Python, API Sirene, VIES</li>
-				</ul></dd></div>
-			</dl>
-
+				</ul>
+			</details>
+			<aside class="encart measure projet__cle" role="note" aria-label="Chiffre clé">
+				<p class="encart__cle"><strong>9 sur 10</strong> <span>offres écartées, chacune avec son motif</span></p>
+			</aside>
 				<section class="etape">
 					<h2>Centraliser et trier une dizaine de canaux</h2>
-					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p class="encart__cle"><strong>9 sur 10</strong> <span>offres écartées, chacune avec son motif</span></p>
-					</aside>
 					<div class="etape__texte">
-						<p>Le besoin était de centraliser les offres, de les filtrer, d'en faciliter la lecture et de repérer celles qui correspondent au cabinet. La plupart ne lui correspondent pas&nbsp;: elles visent une autre région ou un autre métier, elles sont périmées, elles apparaissent sur plusieurs plateformes à la fois, ou ce sont des communications des plateformes elles-mêmes.</p>
-						<p>Innéair a construit un pipeline en quatre étages&nbsp;: il recueille les offres, les trie, étiquette et note celles qui restent, puis compose les e-mails du jour. <strong>Le tri a écarté neuf offres sur dix, et aucune n'a été jetée</strong>&nbsp;: chacune reste en base avec son motif, ce qui permettra de régler les seuils sur des cas réels. Un e-mail que le pipeline ne sait pas lire ne disparaît pas non plus&nbsp;: il part dans un canal de maintenance, avec son expéditeur, son sujet et l'erreur rencontrée, et il n'empêche pas les autres e-mails d'être traités.</p>
-						<p>Les candidatures, elles, restent écrites et envoyées à la main&nbsp;: le pipeline ne démarche personne.</p>
+						<p>La plupart des offres reçues ne correspondaient pas au cabinet&nbsp;: autre région, autre métier, offres périmées ou en double. <strong>Le pipeline les recueille, les trie et note celles qui restent</strong>, puis compose chaque matin un e-mail avec les missions à traiter&nbsp;; une offre écartée reste en base avec son motif, pour régler les seuils sur des cas réels. Les candidatures, elles, restent écrites à la main&nbsp;: le pipeline ne démarche personne.</p>
 					</div>
 				</section>
-
 				<section class="etape">
 					<h2>S'abonner aux alertes plutôt qu'aspirer les sites</h2>
 					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p><strong>4 sources</strong>branchées sur ce que les plateformes publient déjà</p>
+					<p><strong>4 sources</strong>branchées sur ce que les plateformes publient déjà</p>
 					</aside>
 					<div class="etape__texte">
-						<p>La décision qui structure le pipeline a été prise avant la première ligne de code&nbsp;: <strong>il lit les alertes que les plateformes envoient déjà</strong>, dans une boîte dédiée, plutôt que d'aspirer leurs sites. Un robot qui parcourt un site comme LinkedIn est la pièce la plus fragile à maintenir, la plus exposée au blocage et la plus risquée sur le plan juridique. Le prix de ce choix est de dépendre de ce que couvrent les alertes de chaque plateforme.</p>
-						<p>Chaque source a son propre adaptateur, qui ramène ses offres à un même modèle&nbsp;: trois lisent des alertes reçues par e-mail, et une quatrième recherche chaque jour les publications publiques qui annoncent une mission.</p>
+						<p><strong>Le pipeline lit les alertes que les plateformes envoient déjà</strong>, plutôt que d'aspirer leurs sites&nbsp;: un robot qui parcourt un site comme LinkedIn est la pièce la plus fragile, la plus exposée au blocage et la plus risquée sur le plan juridique. Le prix de ce choix est de dépendre de ce que couvrent les alertes de chaque plateforme.</p>
 					</div>
 				</section>
-
 				<section class="etape">
 					<h2>Le modèle étiquette les offres, le code les note</h2>
 					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p><strong>3 garde-fous</strong>autour du modèle d'IA, qui ne décide jamais seul</p>
+					<p><strong>3 garde-fous</strong>autour du modèle d'IA, qui ne décide jamais seul</p>
 					</aside>
 					<div class="etape__texte">
-						<p>Le modèle de langage pose seulement des étiquettes choisies dans des listes fermées&nbsp;: le métier, la posture attendue, le type de contrat, le taux journalier quand il est annoncé. <strong>La note de 0 à 100 vient d'une formule écrite dans le code et testée</strong>, à partir d'un score de base par métier, de modificateurs et de plafonds sur les signaux faibles. La même offre reçoit donc la même note, même si le modèle change&nbsp;; chaque note porte ses raisons, affichées dans l'e-mail du jour&nbsp;; et ajuster un barème revient à modifier un fichier testé.</p>
-						<p>Trois garde-fous encadrent le modèle. Des règles tranchent avant lui les intitulés évidents, et il ne décide que des cas ambigus. Un taux journalier qu'il annonce mais qui n'apparaît nulle part dans le texte de l'offre est rejeté. Enfin, quand il ne sait pas répondre, chaque source a sa valeur par défaut.</p>
-						<p>Comme le tri a lieu avant l'étiquetage, seules les offres retenues atteignent le modèle&nbsp;: le pipeline coûte de l'ordre d'une vingtaine d'euros par mois à faire tourner.</p>
+						<p>Le modèle d'IA pose seulement des étiquettes, choisies dans des listes fermées&nbsp;: le métier, le type de contrat, le taux journalier. <strong>La note vient d'une formule écrite dans le code et testée</strong>&nbsp;: la même offre reçoit la même note, même si le modèle change, et chaque note affiche ses raisons. Comme le tri a lieu avant, seules les offres retenues atteignent le modèle, et le pipeline coûte une vingtaine d'euros par mois.</p>
 					</div>
 				</section>
-
-				<section class="etape">
-					<h2>Un outil sans code, tenu comme un logiciel</h2>
-					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p><strong>63</strong>tests automatisés, lancés avant chaque commit</p>
-					</aside>
-					<div class="etape__texte">
-						<p>Le pipeline tourne dans n8n, un orchestrateur où le code vit dans des blocs sans typage, sans tests et sans historique. Innéair n'a pas accepté ces limites. <strong>Le cœur métier vit dans un dépôt Git</strong>, et chaque ligne du code métier se retrouve dans les blocs de n8n, avec un adaptateur minimal, ce qu'un audit vérifie. Le code est typé en TypeScript strict, sans étape de compilation&nbsp;; les barèmes sont figés, l'horloge est injectée dans tout ce qui dépend de la date, et une fonction renvoie un résultat explicite plutôt qu'une valeur vide qu'il faudrait interpréter.</p>
-						<p>L'analyse statique, le contrôle des types et les tests passent avant chaque commit. Une procédure écrite compare le code déployé dans n8n à celui du dépôt. Le cœur métier n'a aucune dépendance à n8n&nbsp;: si le pipeline doit un jour quitter cet outil, il partira tel quel.</p>
-					</div>
-				</section>
-
-				<section class="etape">
-					<h2>Des décisions écrites, avec les options écartées</h2>
-					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p><strong>9</strong>décisions d'architecture écrites, chacune avec ses alternatives</p>
-					</aside>
-					<div class="etape__texte">
-						<p>Chaque choix important a fait l'objet d'une décision d'architecture écrite&nbsp;: le contexte, la décision, les options écartées et leurs raisons. Avant de construire, <strong>Innéair a évalué trois outils existants</strong>. Du plus proche, elle a repris trois principes de conception, mais pas le logiciel lui-même&nbsp;: cinq écarts le rendaient inadapté, dont une licence qui aurait pu bloquer un usage commercial.</p>
-						<p>Le code est découpé par domaine plutôt que par étape du pipeline&nbsp;: un module se définit par ce qu'il connaît, pas par le moment où il s'exécute. Le cœur métier ne fait aucun appel extérieur, et c'est la partie que le réglage des barèmes viendra modifier. L'option d'un agent d'IA qui remplacerait tout le pipeline a été étudiée, puis écartée pour trois raisons&nbsp;: savoir pourquoi une offre passe ou non, garder un tri déterministe et ne pas dépendre d'un fournisseur d'IA. La décision écrit aussi dans quelles conditions elle serait à revoir.</p>
-					</div>
-				</section>
-
 				<section class="etape">
 					<h2>Compléter les fiches fournisseurs de Pennylane</h2>
 					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p><strong>100&nbsp;%</strong>local dans la version en ligne&nbsp;: les données ne quittent pas le poste</p>
+					<p><strong>100&nbsp;%</strong>local dans la version en ligne&nbsp;: les données ne quittent pas le poste</p>
 					</aside>
 					<div class="etape__texte">
-						<p>En juillet 2026, Innéair a écrit pour Phosphoria un second outil. Pennylane permet d'exporter les fiches de fournisseurs ou de clients incomplètes, puis de réimporter le fichier complété. <strong>L'outil remplit les colonnes vides à partir de bases publiques et gratuites</strong>&nbsp;: SIRET, adresse, code postal, ville et pays. Pour un numéro de TVA français, il en extrait le SIREN et interroge l'API Sirene&nbsp;; pour un numéro européen, il interroge VIES. Il corrige aussi le code pays, que Pennylane met souvent à «&nbsp;FR&nbsp;» par défaut.</p>
-						<p>Quand une fiche n'a pas de numéro de TVA, l'outil cherche l'entreprise par son nom, mais il ne complète la fiche que si un seul établissement actif correspond exactement&nbsp;: écrire un mauvais SIRET dans la comptabilité serait plus grave que de laisser une ligne à traiter. Il produit deux fichiers, l'un prêt à réimporter, l'autre à reprendre à la main avec des liens de vérification. Une <a href="https://phosphoria.github.io/pennylane/">version en ligne</a> traite le fichier dans le navigateur, sans l'envoyer nulle part&nbsp;; une version à télécharger y ajoute les entreprises européennes.</p>
+						<p>En juillet 2026, Innéair a écrit pour Phosphoria un second outil, sans IA&nbsp;: <strong>il complète les fiches fournisseurs exportées de Pennylane à partir de bases publiques et gratuites</strong>, comme celle de l'Insee. Il ne remplit une fiche que si un seul établissement correspond exactement, car un mauvais SIRET en comptabilité serait plus grave qu'une ligne à reprendre&nbsp;; sa version en ligne traite le fichier dans le navigateur, sans l'envoyer nulle part.</p>
 					</div>
 				</section>
-
-				<section class="etape">
-					<h2>Livrer les offres retenues par e-mail</h2>
-					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p><strong>8&nbsp;h</strong>l'heure d'envoi des e-mails du jour, avec les offres retenues</p>
-					</aside>
-					<div class="etape__texte">
-						<p>Le pipeline a été livré et mis en production en septembre 2026. Il compose deux e-mails du jour, envoyés à 8 heures à la responsable administrative et financière de Phosphoria&nbsp;: les missions à traiter et les pistes de prospection. Un jour sans offre retenue, aucun e-mail ne part. Un troisième canal, la maintenance, part vers Innéair avec les e-mails illisibles et les erreurs. Le code ne sait pas qui lit quoi&nbsp;: il émet des canaux, et leur destinataire se règle dans la configuration.</p>
-						<p>Chaque offre retenue porte deux liens, «&nbsp;pertinente&nbsp;» et «&nbsp;pas pertinente&nbsp;». Ces retours serviront à régler les barèmes. Les évolutions suivantes sont déjà écrites&nbsp;: de nouvelles sources, et des signaux d'achat qui précèdent les offres, comme une levée de fonds ou l'arrivée d'un nouveau dirigeant financier.</p>
-					</div>
-				</section>
-
 			<p class="projet__suivant rule">Réalisation suivante&nbsp;: <a class="arrow-link" href="/realisations/somfy-plateforme-iot-b2b.html">Somfy : reprise et évolution d'une plateforme IoT B2B</a></p>
 		</div>
 

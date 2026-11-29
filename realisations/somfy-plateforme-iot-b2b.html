@@ -81,7 +81,7 @@
 				<div class="card__visual projet-titre__visuel" aria-hidden="true"><svg viewBox="0 0 240 96"><use href="/images/visuels/motifs.svg#somfy"/></svg></div>
 				<p class="eyebrow projet-titre__secteur">Industrie et maison connectée, 2021 à 2025</p>
 				<h1><span class="projet-titre__nom">Somfy</span> <span class="projet-titre__sujet">reprise et évolution de la plateforme IoT des installateurs</span></h1>
-				<p class="lead">Plus de 4&nbsp;000 installateurs professionnels utilisaient Serv-e-Go, la plateforme web avec laquelle Somfy leur permet de suivre, de diagnostiquer et de régler à distance les maisons connectées de leurs clients, ou l'application TaHoma pro, qui partage son back-end. Pendant quatre ans, Innéair a dirigé l'équipe de développement de la plateforme et en a porté l'architecture&nbsp;: elle a repris un back-end construit par d'autres équipes, l'a fait évoluer sans geler les livraisons et l'a préparé à rejoindre la plateforme du groupe.</p>
+				<p class="lead">Plus de 4&nbsp;000 installateurs professionnels utilisaient Serv-e-Go, la plateforme web avec laquelle Somfy leur permet de suivre, de diagnostiquer et de régler à distance les maisons connectées de leurs clients. Pendant quatre ans, Innéair a dirigé l'équipe de développement de la plateforme et en a porté l'architecture.</p>
 			</div>
 		</div>
 
@@ -91,7 +91,10 @@
 				<div><dt>Client</dt><dd>Somfy, services numériques pour les installateurs professionnels</dd></div>
 				<div><dt>Plateforme</dt><dd>Serv-e-Go et son back-end, partagé avec l'application mobile TaHoma pro et relié à la plateforme IoT d'Overkiz</dd></div>
 				<div><dt>Intervention d'Innéair</dt><dd>Constitution et direction de l'équipe de développement, architecture de la plateforme, développement de l'interface et du back-end</dd></div>
-				<div class="fiche__large"><dt>Technologies</dt><dd><ul class="technos">
+			</dl>
+			<details class="repli">
+				<summary>Technologies du projet</summary>
+				<ul class="technos">
 					<li><span>Interface</span> Angular, NgRx</li>
 					<li><span>Services</span> Node.js, TypeScript, NestJS</li>
 					<li><span>Événements</span> Kafka</li>
@@ -99,21 +102,11 @@
 					<li><span>Identité</span> Keycloak</li>
 					<li><span>Livraison</span> Jenkins, GitLab CI</li>
 					<li><span>Cloud</span> Google Cloud, puis OVH, Kubernetes</li>
-				</ul></dd></div>
-			</dl>
-
-				<section class="etape">
-					<h2>Reprendre la plateforme sans geler les livraisons</h2>
-					<aside class="encart measure" role="note" aria-label="À retenir">
-					<p><strong>0 gel</strong>des fonctionnalités en quatre ans</p>
-					<p><strong>Angular 12&nbsp;→&nbsp;20</strong>huit versions majeures franchies, logiciel en service</p>
-					</aside>
-					<div class="etape__texte">
-						<p>À l'arrivée d'Innéair, fin août 2021, le back-end de Serv-e-Go avait près de quatre ans&nbsp;: une API et sept micro-services Node.js et TypeScript, construits par d'autres équipes sur Google Cloud. De juin 2022 à février 2023, Innéair a porté seule le développement applicatif du produit. Innéair a ensuite constitué l'équipe de développement, en menant les recrutements, et a dirigé les trois développeurs arrivés en 2023 et 2024, au rythme des PI Planning de l'organisation SAFe de Somfy.</p>
-						<p><strong>Innéair répondait de chaque livraison</strong>&nbsp;: elle relisait le travail de l'équipe et publiait la plupart des versions de l'interface, de l'API et des micro-services. L'interface est passée d'Angular 12 à Angular 20 sans que le logiciel soit arrêté ni ses fonctionnalités gelées. En 2023, une montée de trois versions, accompagnée du remplacement de quatre bibliothèques, a ramené la compilation de l'interface de 65 à 13&nbsp;secondes et son poids de 3,4 à 1,5&nbsp;Mo, mesurés avec des réponses serveur simulées.</p>
-					</div>
-				</section>
-
+				</ul>
+			</details>
+			<aside class="encart measure projet__cle" role="note" aria-label="Chiffre clé">
+				<p class="encart__cle"><strong>0 bogue</strong> <span>remonté par le Product Owner sur le moteur d'alertes depuis sa refonte, contre une vingtaine en un an avant</span></p>
+			</aside>
 				<section class="etape">
 					<h2>Industrialiser l'arrivée des nouveaux produits</h2>
 					<aside class="encart measure" role="note" aria-label="À retenir">
@@ -121,47 +114,38 @@
 					<p><strong>≈&nbsp;20&nbsp;jours</strong>de développement gagnés par an</p>
 					</aside>
 					<div class="etape__texte">
-						<p>Chaque nouvel équipement Somfy devait être décrit à la main dans plusieurs dépôts, à partir des classeurs tenus par les équipes produit, et chaque intégration demandait quatre jours de développement. En 2022, <strong>Innéair a automatisé cette procédure</strong>&nbsp;: des scripts génèrent désormais, depuis ces classeurs, les profils, les spécifications et les définitions d'interface des équipements. L'outillage a demandé une douzaine de jours, et une intégration ne prend plus qu'une heure environ.</p>
-						<p>En 2023, cette automatisation a fait gagner au moins vingt jours de développement sur l'intégration de produits io-homecontrol, le protocole radio de Somfy. Le produit prend aujourd'hui en charge 130 équipements io et leurs 167 versions de firmware, ainsi que les équipements Zigbee, de façon générique. En 2025, Innéair a sorti la chaîne de génération dans un dépôt dédié, pour que les mises à jour des produits ne dépendent plus des applications.</p>
+						<p>Chaque nouvel équipement Somfy demandait quatre jours de développement, parce qu'il fallait le décrire à la main dans plusieurs dépôts à partir des classeurs des équipes produit. En 2022, <strong>Innéair a automatisé cette procédure</strong>&nbsp;: une intégration prend désormais une heure environ, et l'automatisation a fait gagner au moins vingt jours de développement en 2023.</p>
 					</div>
 				</section>
-
 				<section class="etape">
 					<h2>Mesurer avant de simplifier</h2>
 					<aside class="encart measure" role="note" aria-label="À retenir">
-					<p class="encart__cle"><strong>0 bogue</strong> <span>remonté par le Product Owner sur le moteur d'alertes depuis sa refonte, contre une vingtaine en un an avant</span></p>
 					<p><strong>−&nbsp;68&nbsp;%</strong>de place pour chaque enregistrement de l'historique des alertes</p>
-					<p><strong>3 fois moins</strong>de complexité cognitive pour le service des sites, réécrit par petits pas</p>
 					</aside>
 					<div class="etape__texte">
-						<p>Le moteur d'alertes, cœur métier de Serv-e-Go, prévient l'installateur quand un moteur franchit un nombre de cycles, rencontre trop d'obstacles ou signale une batterie faible. Écrit en 2018, il avait connu une vingtaine de bogues en un an, et chaque installateur pouvait personnaliser ses seuils. <strong>Avant de modifier le code, Innéair a interrogé la base de production</strong>&nbsp;: sur 5&nbsp;774 configurations, 48 s'écartaient des valeurs par défaut, soit moins de 1&nbsp;%. La personnalisation a donc disparu, et le moteur a été refondu autour de déclencheurs explicites. <strong>La refonte est partie en production en décembre 2022, et depuis, le Product Owner n'a plus remonté aucun bogue ni aucune incohérence sur le moteur d'alertes.</strong></p>
-						<p>D'après le calcul fait sur le nouveau format, chaque enregistrement de l'historique des alertes occupe désormais 68&nbsp;% de place en moins. Multiplié par le nombre d'équipements, ce gain allège la mémoire, les échanges réseau et le stockage. Début 2023, Innéair a réécrit par petits pas le micro-service des sites&nbsp;: mesurées avant et après, sa complexité cognitive a baissé des deux tiers et la couverture de ses tests est passée de 33&nbsp;% à 85&nbsp;%. Sur quatre ans, la complexité des micro-services est restée stable alors que les fonctionnalités se multipliaient, et des micro-services ont même été supprimés.</p>
+						<p>Le moteur d'alertes, cœur métier de Serv-e-Go, prévient l'installateur quand un moteur franchit un nombre de cycles, rencontre trop d'obstacles ou signale une batterie faible. Il avait connu une vingtaine de bogues en un an. <strong>Avant de modifier le code, Innéair a interrogé la base de production</strong>&nbsp;: moins de 1&nbsp;% des configurations s'écartaient des valeurs par défaut. La personnalisation a donc disparu, et depuis la mise en production du moteur refondu, en décembre 2022, le Product Owner n'a plus remonté aucun bogue ni aucune incohérence.</p>
 					</div>
 				</section>
-
 				<section class="etape">
-					<h2>Une architecture événementielle qui tient la charge</h2>
+					<h2>Tenir la charge et quitter Google Cloud</h2>
 					<aside class="encart measure" role="note" aria-label="À retenir">
 					<p><strong>55 fois moins</strong>d'appels vers le back-office commun, et 8 fois moins vers la plateforme IoT, en test de charge</p>
 					<p><strong>100&nbsp;000</strong>requêtes en quatre minutes au pic de production, avec une latence stable</p>
 					</aside>
 					<div class="etape__texte">
-						<p>Le back-end de Serv-e-Go reçoit chaque jour de la plateforme IoT d'Overkiz, filiale du groupe Somfy, plusieurs centaines de milliers, voire des millions d'événements émis par les équipements des maisons connectées. Innéair a tenu le socle commun de ses micro-services&nbsp;: messagerie, cache, client HTTP et accès aux bases. Elle y a ajouté une bibliothèque de déduplication et de cache à deux niveaux&nbsp;: les requêtes identiques et simultanées sont mises en commun, chaque pod garde en mémoire les réponses récentes, et un cache partagé sert tous les pods. Calibré à 10&nbsp;000 requêtes en quatre minutes, le test de charge a mesuré huit fois moins d'appels vers la plateforme IoT et 55 fois moins vers le back-office commun du groupe. En production, où le pic observé atteignait 100&nbsp;000 requêtes en quatre minutes, la latence est restée stable pour les installateurs.</p>
-						<p>Somfy a choisi de remplacer Pub/Sub par Kafka, puis le Datastore de Google par MongoDB. Innéair a porté ces chantiers et obtenu, avec le soutien de l'exploitation et des autres tech leads, qu'ils passent avant de nouvelles fonctionnalités, pour ne pas buter sur eux au dernier moment de la migration. <strong>Elle a conçu dans ce socle l'abstraction qui a permis aux micro-services de changer de bus d'événements</strong>, par étapes livrées et testées. Dès la fin de 2022, Innéair avait aussi mis en place, avec l'exploitation, une production répartie sur plusieurs régions, qui a servi au lancement du produit en Amérique du Nord en 2024, puis en Australie en 2025.</p>
+						<p>Serv-e-Go reçoit chaque jour de la plateforme IoT d'Overkiz, filiale du groupe Somfy, des centaines de milliers d'événements, voire des millions. Innéair a ajouté au socle commun des micro-services une déduplication des requêtes et un cache à deux niveaux, et la latence est restée stable pour les installateurs au pic de production. En 2025, <strong>Innéair a piloté la migration de Serv-e-Go de Google Cloud vers OVH</strong>, et a fait valider le retrait, plutôt que la migration, des micro-services dont le back-office commun du groupe reprenait le rôle.</p>
 					</div>
 				</section>
-
 				<section class="etape">
-					<h2>Converger vers la plateforme du groupe et quitter Google Cloud</h2>
+					<h2>Reprendre la plateforme sans geler les livraisons</h2>
 					<aside class="encart measure" role="note" aria-label="À retenir">
-					<p><strong>8 environnements</strong>vérifiés avant les déploiements, en Europe, aux États-Unis et en Australie</p>
+					<p><strong>0 gel</strong>des fonctionnalités en quatre ans</p>
+					<p><strong>Angular 12&nbsp;→&nbsp;20</strong>huit versions majeures franchies, logiciel en service</p>
 					</aside>
 					<div class="etape__texte">
-						<p>À partir de 2023, Somfy a construit un back-office commun à ses produits connectés, pour remplacer un CMS confié à une agence. Innéair était co-responsable du lot qui reliait le back-end des installateurs à ce back-office. En 2025, l'équipe y a fait passer les appels de Serv-e-Go, puis Innéair a retiré l'ancien connecteur. Dans le même temps, elle a fait cohabiter l'ancien SSO et le nouveau fournisseur d'identité du groupe jusqu'à la bascule, avant de retirer l'ancien.</p>
-						<p>La même année, Somfy a engagé le départ de Google Cloud vers OVH, et <strong>Innéair a piloté cette migration pour Serv-e-Go</strong>. Une analyse de chaque dépôt, rédigée par une IA sous sa supervision puis relue, a servi à ordonner la migration et les tests. Elle a proposé de retirer, plutôt que de migrer, les micro-services dont le back-office commun reprenait le rôle, et la proposition a été validée&nbsp;: chaque service retiré est un service de moins à migrer, à tester et à exploiter, et les sites n'ont plus qu'une seule source. Retirer le service des sites imposait de passer aux identifiants du back-office commun&nbsp;: Innéair a fait adopter une migration unique des données par un script, avant la bascule, plutôt que des doubles identifiants à maintenir pendant des mois dans tous les services. Pour sécuriser les déploiements, elle a enfin créé un service qui vérifie les connexions et les secrets de chaque dépendance dans les huit environnements, en Europe, aux États-Unis et en Australie.</p>
+						<p>À l'arrivée d'Innéair, en 2021, le back-end de Serv-e-Go avait près de quatre ans et avait été construit par d'autres équipes. <strong>Innéair a constitué puis dirigé l'équipe de développement</strong>, et répondait de chaque livraison&nbsp;: l'interface a franchi huit versions majeures d'Angular sans que le logiciel soit arrêté ni ses fonctionnalités gelées.</p>
 					</div>
 				</section>
-
 			<p class="projet__suivant rule">Réalisation suivante&nbsp;: <a class="arrow-link" href="/realisations/loyalty-company-plateforme-fidelisation.html">Loyalty Company : plateforme de fidélisation multi-clients</a></p>
 		</div>
 

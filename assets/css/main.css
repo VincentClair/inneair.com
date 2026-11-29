@@ -1020,11 +1020,13 @@ h3 {
 	cursor: pointer;
 }
 
-.faq summary::-webkit-details-marker {
+.faq summary::-webkit-details-marker,
+.repli summary::-webkit-details-marker {
 	display: none;
 }
 
-.faq summary::after {
+.faq summary::after,
+.repli summary::after {
 	content: "";
 	position: absolute;
 	right: 1.5rem;
@@ -1037,13 +1039,37 @@ h3 {
 	transition: transform 0.15s ease;
 }
 
-.faq details[open] summary::after {
+.faq details[open] summary::after,
+.repli[open] summary::after {
 	transform: translateY(-30%) rotate(-135deg);
 }
 
 .faq details p {
 	padding: 0 1.5rem 1.35rem;
 	color: var(--color-ink-soft);
+}
+
+/* Repli : une information secondaire, fermée par défaut, comme les technologies d'un projet. */
+.repli {
+	margin-top: 1.25rem;
+}
+
+.repli summary {
+	position: relative;
+	display: inline-block;
+	padding: 0.75rem 2.25rem 0.75rem 0;
+	font-size: var(--text-s);
+	font-weight: var(--weight-medium);
+	list-style: none;
+	cursor: pointer;
+}
+
+.repli summary::after {
+	right: 0.5rem;
+}
+
+.repli .technos {
+	margin-top: 0.5rem;
 }
 
 /* Contact */
@@ -1192,6 +1218,11 @@ h3 {
 	.projet-titre .projet-titre__visuel svg {
 		width: 46rem;
 	}
+}
+
+/* Chiffre clé d'une réalisation : la carte jaune, juste sous la fiche du projet. */
+.projet__cle {
+	margin-top: clamp(3rem, 6vw, 4.5rem);
 }
 
 /* Lien vers la réalisation suivante, en fin de page de cas. */

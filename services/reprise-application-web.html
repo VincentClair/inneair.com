@@ -107,7 +107,7 @@
 		<div class="page-title projet-titre">
 			<div class="wrap">
 				<h1>Reprise, audit de code et maintenance (TMA) d'applications web</h1>
-				<p class="lead">Votre application est en production, et sa dette technique rend chaque évolution risquée. Innéair commence par un audit de code, le diagnostic de reprise. Elle remet ensuite l'application sous tests, modernise son socle et son code legacy, puis en assure la maintenance applicative (TMA), pendant que vos utilisateurs continuent de recevoir des évolutions. Ce service s'adresse aux CTO d'éditeurs de logiciels et aux DSI d'ETI dont une application web porte l'activité.</p>
+				<p class="lead">Votre application est en production, et sa dette technique rend chaque évolution risquée. Innéair commence par un audit de code, puis remet l'application sous tests, modernise son socle et son code legacy et en assure la maintenance applicative (TMA), pendant que vos utilisateurs continuent de recevoir des évolutions.</p>
 				<p class="lead">Si votre équipe est en place, Innéair travaille avec elle et elle continue de livrer&nbsp;; si elle est partie, Innéair peut reprendre le code. Quand l'équipe a perdu son tech lead, Innéair assure aussi la <a href="/services/accompagnement-equipe-developpement.html">direction technique de transition</a>.</p>
 			</div>
 		</div>
@@ -115,13 +115,10 @@
 		<section class="band" id="situations" aria-labelledby="titre-situations">
 			<div class="wrap">
 				<h2 id="titre-situations">Quand une reprise devient nécessaire</h2>
-				<p class="lead">Une reprise mérite d'être étudiée quand l'application se trouve dans l'une de ces situations.</p>
 				<ul class="list list--dot">
 					<li>Chaque évolution casse autre chose, et l'équipe évite de toucher à certaines parties du code.</li>
 					<li>Le socle technique est resté sur une version qui ne reçoit plus de correctifs de sécurité, et sa montée de version paraît trop risquée.</li>
 					<li>L'équipe qui a écrit l'application est partie, ou le prestataire précédent a arrêté, et plus personne ne connaît vraiment le code.</li>
-					<li>Les mises en production sont manuelles et rares, et chacune est redoutée.</li>
-					<li>Des traitements n'aboutissent plus quand les volumes grossissent. <a href="/realisations/loyalty-company-plateforme-fidelisation.html#avant-max">Chez un client de Loyalty Company</a>, des exports du back-office échouaient même avec 1&nbsp;Go de mémoire&nbsp;; une fois réécrits par Innéair, ils sont sortis en une ou deux minutes, avec 10&nbsp;Mo au plus.</li>
 				</ul>
 			</div>
 		</section>
@@ -147,7 +144,7 @@
 					<li class="step rule">
 						<p class="pill step__duration">Au mois</p>
 						<h3>Le suivi</h3>
-						<p>Innéair maintient le socle à jour et prend en charge les corrections&nbsp;: cette maintenance applicative (TMA) est assurée par Innéair. Le périmètre et les délais de prise en charge sont écrits dans le contrat.</p>
+						<p>Innéair maintient le socle à jour et prend en charge les corrections, dans le cadre d'une maintenance applicative (TMA). Le périmètre et les délais de prise en charge sont écrits dans le contrat.</p>
 						<p class="step__deliverable rule"><strong>Vous recevez</strong> Une plateforme tenue à jour.</p>
 					</li>
 				</ol>
@@ -161,15 +158,15 @@
 				<ul class="grid grid--3 grid--tight">
 					<li class="card commitment">
 						<h3>Vos livraisons continuent</h3>
-						<p>Innéair ne propose pas de réécriture complète avec gel des fonctionnalités. La plateforme évolue par petits incréments pendant qu'elle est fiabilisée.</p>
+						<p>Innéair ne propose pas de réécriture complète avec gel des fonctionnalités&nbsp;: la plateforme évolue par petits incréments pendant qu'elle est fiabilisée.</p>
 					</li>
 					<li class="card commitment">
 						<h3>Les tests passent avant la restructuration</h3>
-						<p>Une partie du code n'est restructurée que lorsqu'elle est couverte par des tests automatisés. Le comportement existant est ainsi protégé avant d'être modifié.</p>
+						<p>Une partie du code n'est restructurée qu'une fois couverte par des tests automatisés, qui protègent son comportement.</p>
 					</li>
 					<li class="card commitment">
 						<h3>Les décisions sont écrites</h3>
-						<p>Chaque décision difficile à défaire est consignée avec les options écartées et leurs raisons. Votre équipe garde cette trace après notre intervention.</p>
+						<p>Chaque décision difficile à défaire est consignée avec les options écartées, et votre équipe garde cette trace après l'intervention d'Innéair.</p>
 					</li>
 				</ul>
 			</div>
@@ -218,22 +215,18 @@
 				<div class="faq__list">
 					<details>
 						<summary>Faut-il réécrire l'application&nbsp;?</summary>
-						<p>Pas d'un seul coup. Innéair ne propose pas de réécriture complète avec gel des fonctionnalités&nbsp;: l'application évolue par petits incréments pendant qu'elle est fiabilisée. Une partie du code n'est réécrite ou restructurée qu'une fois couverte par des tests automatisés, et le plan remis à la fin du diagnostic dit par où commencer. <a href="/realisations/somfy-plateforme-iot-b2b.html">Chez Somfy</a>, le moteur d'alertes, cœur métier de Serv-e-Go, avait connu une vingtaine de bogues en un an. Innéair l'a refondu fin 2022, après avoir mesuré l'usage réel de ses réglages en production, et le Product Owner n'y a plus remonté aucun bogue depuis.</p>
+						<p>Pas d'un seul coup. L'application évolue par petits incréments pendant qu'elle est fiabilisée, et une partie du code n'est réécrite qu'une fois couverte par des tests automatisés. Chez Somfy, Innéair a ainsi refondu le moteur d'alertes, qui avait connu une vingtaine de bogues en un an&nbsp;: depuis fin 2022, le Product Owner n'y a plus remonté aucun bogue.</p>
 					</details>
 					<details>
 						<summary>Innéair peut-elle reprendre une application écrite dans notre technologie&nbsp;?</summary>
-						<p>Les reprises menées jusqu'ici portent sur des applications écrites en Node.js, TypeScript et Angular, ou en PHP sous Symfony, y compris du code legacy. Pour une autre technologie, un premier échange sans engagement permet de savoir si une reprise par Innéair est raisonnable.</p>
+						<p>Les reprises menées jusqu'ici portent sur des applications écrites en Node.js, TypeScript et Angular, ou en PHP sous Symfony, y compris du code legacy. Pour une autre technologie, un premier échange permet de savoir si une reprise par Innéair est raisonnable.</p>
 					</details>
 					<details>
 						<summary>Combien coûte un diagnostic&nbsp;?</summary>
-						<p>Le diagnostic est vendu au forfait. Son prix dépend de la taille de l'application, et il est fixé par écrit avant le démarrage, après un premier échange sans engagement.</p>
+						<p>Le diagnostic est vendu au forfait. Son prix dépend de la taille de l'application, et il est fixé par écrit avant le démarrage, après un premier échange.</p>
 					</details>
 					<details>
-						<summary>Qui travaille sur notre code&nbsp;?</summary>
-						<p>Innéair travaille sur votre code, avec des partenaires indépendants quand le projet demande des renforts&nbsp;: vous les rencontrez avant leur arrivée. Elle a déjà dirigé des équipes de quatre à cinq développeurs, chez Loyalty Company, Viaco ou Jeff de Bruges.</p>
-					</details>
-					<details>
-						<summary>Que se passe-t-il si votre interlocuteur est indisponible&nbsp;?</summary>
+						<summary>Que se passe-t-il si notre interlocuteur est indisponible&nbsp;?</summary>
 						<p>Votre plateforme ne dépend pas de la mémoire d'une personne. Le code livré est couvert par des tests automatisés, chaque décision importante est écrite avec ses raisons, et cette documentation est versée dans votre dépôt. Votre équipe ou un autre prestataire peut repartir de ces traces.</p>
 					</details>
 					<details>

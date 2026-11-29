@@ -81,7 +81,7 @@
 				<div class="card__visual projet-titre__visuel" aria-hidden="true"><svg viewBox="0 0 240 96"><use href="/images/visuels/motifs.svg#niveales"/></svg></div>
 				<p class="eyebrow projet-titre__secteur">Presse et médias outdoor, 2009 à 2016</p>
 				<h1><span class="projet-titre__nom">Nivéales Médias</span> <span class="projet-titre__sujet">quinze sites de presse outdoor sur un même CMS</span></h1>
-				<p class="lead">Nivéales Médias édite des magazines de sports outdoor, du ski à l'escalade et au kitesurf, et chacun a son site. De septembre 2009 à début 2016, Innéair a porté les quinze sites du groupe sur Origami, le CMS multi-sites qu'elle avait conçu, puis l'a fait évoluer pendant huit ans. Quand l'affiliation a pris une place croissante dans les revenus du groupe, Innéair a ouvert la plateforme aux offres de ses partenaires. En 2016, ces sites totalisaient plus de 25 millions de pages vues.</p>
+				<p class="lead">Nivéales Médias édite des magazines de sports outdoor, du ski à l'escalade et au kitesurf, et chacun a son site. De 2009 à 2016, Innéair a porté les quinze sites du groupe sur Origami, le CMS multi-sites qu'elle avait conçu, puis l'a fait évoluer et l'a ouvert aux offres des partenaires du groupe&nbsp;; en 2016, ces sites totalisaient plus de 25 millions de pages vues.</p>
 			</div>
 		</div>
 
@@ -92,90 +92,53 @@
 				<div><dt>Plateforme</dt><dd>Origami, le CMS multi-sites conçu par Innéair&nbsp;: une base de code pour quinze sites, chacun avec son contenu et sa base de données</dd></div>
 				<div><dt>Intervention d'Innéair</dt><dd>Migration des sites, architecture, intégration des flux d'affiliation, direction de l'équipe de développement, maintenance et évolutions chiffrées par lots</dd></div>
 				<div class="fiche__large"><dt>Sites</dt><dd>Skieur.com, Trekmag, Grands Reportages, Montagnes Magazine, Grimper, Snowsurf, Bigbike Magazine, Windmag, Kiteboarder, Supmag, Widermag, Wider Outdoor TV, Ski Magazine, Vertical Magazine et Niveales.com</dd></div>
-				<div class="fiche__large"><dt>Technologies</dt><dd><ul class="technos">
+			</dl>
+			<details class="repli">
+				<summary>Technologies du projet</summary>
+				<ul class="technos">
 					<li><span>Back-end</span> PHP, Zend Framework 1</li>
 					<li><span>Données</span> MySQL</li>
 					<li><span>Flux</span> XML, XSD, batchs nocturnes</li>
 					<li><span>Interface</span> JavaScript, jQuery, ExtJS</li>
 					<li><span>Qualité et livraison</span> Composer, PHPUnit, Jenkins, SonarQube, Git, Vagrant</li>
-				</ul></dd></div>
-			</dl>
-
+				</ul>
+			</details>
+			<aside class="encart measure projet__cle" role="note" aria-label="Chiffre clé">
+				<p class="encart__cle"><strong>15&nbsp;sites</strong> <span>servis par une même base de code, chacun avec son contenu, sa configuration et sa base de données</span></p>
+			</aside>
 				<section class="etape">
 					<h2>Quinze sites sur une même base de code</h2>
-					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p class="encart__cle"><strong>15&nbsp;sites</strong> <span>servis par une même base de code, chacun avec son contenu, sa configuration et sa base de données</span></p>
-					</aside>
 					<div class="etape__texte">
-						<p>Chaque titre de Nivéales Médias a son site&nbsp;: Skieur.com, Trekmag, Grands Reportages, Grimper, Windmag, Bigbike Magazine et neuf autres. À partir de septembre 2009, <strong>Innéair les a tous migrés vers Origami</strong>, le CMS qu'elle éditait et qui servait aussi d'autres clients.</p>
-						<p>Origami sépare le gabarit du contenu. L'intégrateur importe des pages HTML, puis il y place des zones et des widgets qui les rendent dynamiques&nbsp;; le rédacteur remplit des types de contenu définis dans l'administration. Les quinze sites partageaient le même code, et chacun gardait son contenu, sa configuration et sa base de données.</p>
-						<p>Ce choix imposait une discipline&nbsp;: une correction devait valoir pour tous les sites, et un widget écrit pour Skieur.com devait pouvoir servir à Snowsurf. Innéair a donc factorisé les widgets que les sites avaient dupliqués, et chaque évolution partait en version, avec un plan de migration pour les intégrateurs du groupe.</p>
+						<p>À partir de septembre 2009, <strong>Innéair a migré tous les sites du groupe vers Origami</strong>&nbsp;: Skieur.com, Trekmag, Grands Reportages, Grimper et onze autres. Les quinze sites partageaient le même code, et chacun gardait son contenu, sa configuration et sa base de données&nbsp;: une correction valait pour tous.</p>
 					</div>
 				</section>
-
 				<section class="etape">
 					<h2>Faire entrer les offres des partenaires</h2>
 					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p><strong>3&nbsp;types</strong>de flux d'affiliation importés chaque nuit&nbsp;: matériel, voyages et séjours au ski</p>
+					<p><strong>60&nbsp;000</strong>offres de plus de soixante partenaires, importées chaque nuit</p>
 					</aside>
 					<div class="etape__texte">
-						<p>En 2013, Nivéales voulait que les agences de trek publient leurs offres sur Trekmag et Grands Reportages sans les ressaisir. Innéair a mis en place un mécanisme de flux&nbsp;: chaque agence expose un fichier XML à une adresse fixe, et la plateforme le télécharge chaque nuit. <strong>Innéair a rédigé la spécification que suivent les partenaires</strong>&nbsp;: les champs obligatoires, les longueurs maximales, l'encodage des caractères spéciaux, les nomenclatures de pays et de thèmes. Ce document servait de contrat entre Nivéales et ses agences, et Innéair l'a fait évoluer avec elles.</p>
-						<p>Le batch valide d'abord le fichier entier, puis chaque offre&nbsp;: une offre mal formée est écartée et signalée, sans bloquer les autres. Il crée ensuite les pages des nouvelles offres, met à jour les autres, supprime celles qui ont disparu et envoie un rapport par flux. Quand une agence emploie un thème que la plateforme ne connaît pas, celle-ci ne le rejette pas&nbsp;: elle l'enregistre comme un alias, que l'administrateur rattache ensuite à un thème de référence.</p>
-						<p>Le même mécanisme a aussi accueilli les offres des magasins de sport pour les guides de matériel, puis, en 2015, les séjours au ski de Skieur.com. Certains partenaires envoyaient jusqu'à 4&nbsp;000 offres par flux, et la plateforme a porté jusqu'à 60&nbsp;000 offres de plus de soixante partenaires.</p>
+						<p>Quand l'affiliation a pris une place croissante dans ses revenus, Nivéales a voulu que les agences de trek, puis les magasins de sport et les partenaires de séjours au ski, publient leurs offres sans les ressaisir. <strong>Innéair a rédigé la spécification que suivent les partenaires</strong> et mis en place l'import de leurs fichiers chaque nuit&nbsp;: une offre mal formée est écartée et signalée, sans bloquer les autres.</p>
 					</div>
 				</section>
-
 				<section class="etape">
 					<h2>Rattacher chaque offre à la bonne fiche</h2>
 					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p><strong>49&nbsp;%&nbsp;→&nbsp;70&nbsp;%</strong>des offres associées sans intervention, sur un échantillon de 4&nbsp;602 offres réelles</p>
+					<p><strong>49&nbsp;%&nbsp;→&nbsp;70&nbsp;%</strong>des offres associées sans intervention, sur un échantillon de 4&nbsp;602 offres réelles</p>
 					</aside>
 					<div class="etape__texte">
-						<p>Les guides de matériel posaient un problème plus délicat. Un magasin envoie une offre intitulée «&nbsp;Soul 7 + fix Marker Jester 18 Pro 110 mm&nbsp;», alors que le guide contient la fiche du ski Soul 7 de l'année. Pour afficher sur la fiche le prix de chaque boutique, il faut rapprocher les deux.</p>
-						<p><strong>Innéair a conçu une association en cascade, du plus sûr au plus flou.</strong> La plateforme cherche d'abord le code EAN, puis une égalité stricte de la marque et du nom, puis une égalité après normalisation des accents, de la ponctuation, de mentions comme «&nbsp;junior&nbsp;» ou «&nbsp;femme&nbsp;» et du type de produit répété dans le nom. Ces trois niveaux publient l'association directement. Un dernier niveau, plus permissif, propose une association que l'équipe de Nivéales valide à la main. Les offres restantes sont classées orphelines, et l'administrateur les traite depuis une liste dédiée.</p>
-						<p>En décembre 2013, avant de livrer la nouvelle reconnaissance des noms, Innéair l'a mesurée sur 4&nbsp;602 offres réelles. <strong>La part des offres associées sans intervention est passée de 49&nbsp;% à 70&nbsp;%</strong>, et le nombre d'offres orphelines a baissé de 60&nbsp;%. Sur cet échantillon, l'équipe de Nivéales avait près de mille offres de moins à traiter à la main.</p>
+						<p>Pour afficher sur la fiche d'un ski le prix de chaque boutique, il faut rapprocher une offre comme «&nbsp;Soul 7 + fix Marker Jester 18 Pro 110 mm&nbsp;» du ski Soul 7 du guide. <strong>Innéair a conçu une association en cascade, du plus sûr au plus flou</strong>, et l'a mesurée sur 4&nbsp;602 offres réelles avant de la livrer&nbsp;: l'équipe de Nivéales avait près de mille offres de moins à traiter à la main.</p>
 					</div>
 				</section>
-
-				<section class="etape">
-					<h2>Chercher et comparer dans les guides</h2>
-					<div class="etape__texte">
-						<p>Un guide d'achat compte des centaines de fiches. Pour les parcourir, <strong>Innéair a conçu un sélecteur à facettes</strong>&nbsp;: marque, gamme, niveau, taille, plage de prix, texte libre. À chaque critère choisi, le sélecteur recalcule le nombre de résultats possibles et grise les valeurs qui n'en donneraient aucun. Il est entré en quelques semaines dans la distribution standard d'Origami, et il servait aux guides de tous les sites comme aux voyages et aux séjours.</p>
-						<p>Innéair a complété les guides par un comparateur&nbsp;: l'internaute place plusieurs produits dans un panier et les compare côte à côte, sans recharger la page. Sur chaque fiche, les offres apparaissent regroupées par boutique.</p>
-					</div>
-				</section>
-
-				<section class="etape">
-					<h2>Le guide des stations et les séjours au ski</h2>
-					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p><strong>39</strong>indicateurs par station, issus de trois sources de l'ANMSM et des prévisions de Snow-Forecast</p>
-					</aside>
-					<div class="etape__texte">
-						<p>En 2015, Skieur.com a ouvert un guide des stations de ski. Innéair y a croisé trois sources de données de l'Association nationale des maires des stations de montagne (ANMSM), le bulletin neige, le domaine skiable et les webcams, avec les prévisions de Snow-Forecast, données à trois altitudes et par périodes de six heures. Chaque fiche de station pouvait ainsi afficher jusqu'à 39 indicateurs, de l'enneigement à l'état des routes en passant par les pistes et les remontées ouvertes.</p>
-						<p>La même année, Skieur.com a voulu proposer des séjours en station, avec de 5&nbsp;000 à 10&nbsp;000 offres par flux selon le cadrage. Les partenaires nommaient les stations à leur façon, et un quartier comme La Daille devait aussi remonter sur la fiche de Val d'Isère. Innéair a étendu les alias aux stations, et le sélecteur a reçu les critères propres aux séjours&nbsp;: la date de départ, le nombre de personnes, le type d'hébergement et les promotions. Pour que ces gros fichiers ne saturent pas la mémoire du serveur, la plateforme valide le XML au fil de la lecture, sans le charger en entier. <strong>Innéair a recruté et encadré trois stagiaires pour livrer ce module</strong>, à partir de la conception qu'elle avait rédigée.</p>
-					</div>
-				</section>
-
-				<section class="etape">
-					<h2>Entretenir une plateforme pendant huit ans</h2>
-					<div class="etape__texte">
-						<p>Un média vit de son référencement. Quand le guide des skis de Skieur.com a changé d'adresses en 2014, Innéair a préparé avec le groupe un plan de 817 redirections permanentes, pour que les anciennes adresses continuent d'apporter leurs visiteurs. En 2015, elle a adapté les sites à Google Actualités, en suivant les recommandations du conseil en référencement du groupe.</p>
-						<p>Un CMS générique porte aussi des fonctions dont un client n'a pas besoin. Nivéales publiait en français et n'utilisait ni l'extranet ni les commentaires intégrés&nbsp;: <strong>Innéair a retiré ces fonctions</strong>, qu'il n'y avait plus à maintenir ni à sécuriser. Au fil des versions, elle a aussi outillé et modernisé le socle&nbsp;: tests automatisés et intégration continue, conventions PSR, dépendances gérées par Composer, code organisé par domaine, documentation versionnée avec le code.</p>
-					</div>
-				</section>
-
 				<section class="etape">
 					<h2>Diriger l'équipe et rendre le client autonome</h2>
 					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p><strong>8&nbsp;ans</strong>de collaboration, de septembre 2009 à début 2016</p>
+					<p><strong>8&nbsp;ans</strong>de collaboration, de 2009 à 2016</p>
 					</aside>
 					<div class="etape__texte">
-						<p>Innéair dirigeait une petite équipe&nbsp;: un développeur freelance, dont l'apport en ingénierie a fait progresser les tests et l'intégration continue, puis les trois stagiaires de 2015. Elle chiffrait chaque évolution par lots indépendants, chacun avec son objectif, ses user stories et son prix, pour que Nivéales puisse choisir.</p>
-						<p>Au printemps 2015, après un point avec la direction digitale du groupe sur la conduite des projets, Innéair a proposé une méthode écrite&nbsp;: elle précisait qui produit quel livrable à chaque étape et prévoyait une préproduction pour recetter avant chaque mise en ligne.</p>
-						<p>La collaboration s'est achevée fin 2016. <strong>Pour que le groupe puisse faire évoluer ses sites sans dépendre d'Innéair, elle lui a cédé les sources de la première version d'Origami.</strong></p>
+						<p>Innéair chiffrait chaque évolution par lots indépendants, chacun avec son objectif et son prix, pour que Nivéales puisse choisir, et a proposé au groupe une méthode écrite de conduite des projets. À la fin de la collaboration, <strong>elle a cédé au groupe les sources de la première version d'Origami</strong>, pour qu'il puisse faire évoluer ses sites sans dépendre d'elle.</p>
 					</div>
 				</section>
-
 			<p class="projet__suivant rule">Réalisation suivante&nbsp;: <a class="arrow-link" href="/realisations/phosphoria-qualification-offres.html">Phosphoria : trier les offres de mission avec l'IA</a></p>
 		</div>
 

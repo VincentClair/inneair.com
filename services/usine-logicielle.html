@@ -107,20 +107,17 @@
 		<div class="page-title projet-titre">
 			<div class="wrap">
 				<h1>Usine logicielle&nbsp;: des agents IA dans votre livraison, sous vos contrôles</h1>
-				<p class="lead">Une usine logicielle est un système de livraison dans lequel des agents IA mènent un ticket jusqu'à une pull request vérifiée, pendant que votre équipe garde la main sur les spécifications et sur la fusion. Elle se branche sur votre intégration continue sans la remplacer, et elle amplifie ce qui s'y trouve déjà. Innéair vérifie que votre code et votre organisation sont prêts, met en place ce qui manque, puis lance avec votre équipe un premier pilote sur un seul repo.</p>
+				<p class="lead">Une usine logicielle est un système de livraison dans lequel des agents IA mènent un ticket jusqu'à une pull request vérifiée, pendant que votre équipe garde la main sur les spécifications et sur la fusion. Innéair vérifie que votre code et votre organisation sont prêts, met en place ce qui manque, puis lance avec votre équipe un premier pilote sur un seul repo.</p>
 			</div>
 		</div>
 
 		<section class="band" id="situations" aria-labelledby="titre-situations">
 			<div class="wrap">
 				<h2 id="titre-situations">Quand la question se pose</h2>
-				<p class="lead">Innéair intervient auprès d'équipes qui se trouvent dans des situations comme celles-ci.</p>
 				<ul class="list list--dot">
 					<li>Vos développeurs travaillent déjà avec des agents en session, et vous voulez leur confier des tickets entiers.</li>
-					<li>La file de revue grossit plus vite qu'elle ne se vide.</li>
 					<li>Votre direction veut savoir si votre code est prêt avant d'engager un budget.</li>
 					<li>Vos contrats ou vos clients encadrent l'endroit où partent le code et les données.</li>
-					<li>Des agents tournent déjà, mais personne ne sait dire exactement ce qu'ils peuvent atteindre.</li>
 				</ul>
 			</div>
 		</section>
@@ -128,24 +125,12 @@
 		<section class="band" id="fondations" aria-labelledby="titre-fondations">
 			<div class="wrap">
 				<h2 id="titre-fondations">Une usine amplifie ce qui existe déjà</h2>
-				<p class="lead">Un agent cherche à faire passer les contrôles qu'on lui donne. Des tests minces laissent passer ses erreurs, une intégration continue lente fait attendre ses pull requests, et un ticket vague le pousse à deviner. Le rapport DORA 2025 de Google le constate&nbsp;: l'IA amplifie les forces d'une organisation, et aussi ses faiblesses. Avant le premier agent, quatre fondations doivent donc tenir. Ce sont celles qu'Innéair installe déjà dans ses reprises et ses transitions.</p>
-				<ul class="grid grid--2 grid--tight">
-					<li class="card commitment">
-						<h3>Des tests qui disent vrai</h3>
-						<p>Un test qui échoue signale un défaut, et la suite échoue quand le comportement casse. Elle s'exécute en quelques minutes&nbsp;: sinon, personne ne l'attend.</p>
-					</li>
-					<li class="card commitment">
-						<h3>Une seule porte</h3>
-						<p>Aucune fusion et aucun déploiement ne contournent l'intégration continue. Le code d'un agent y passe comme celui d'un développeur.</p>
-					</li>
-					<li class="card commitment">
-						<h3>Des tickets vérifiables</h3>
-						<p>Chaque ticket confié dit le résultat attendu et la façon de le vérifier. Sans cela, l'agent explore et devine.</p>
-					</li>
-					<li class="card commitment">
-						<h3>Du temps pour relire</h3>
-						<p>Des relecteurs nommés ont du temps réservé pour les pull requests des agents. C'est leur capacité de revue, et non le nombre d'agents, qui fixe le débit de l'usine.</p>
-					</li>
+				<p class="lead">Un agent cherche à passer les contrôles qu'on lui fixe&nbsp;: des tests trop légers laissent passer ses erreurs, une intégration continue lente fait attendre ses pull requests, et un ticket flou l'oblige à deviner. Le rapport DORA 2025 de Google le constate&nbsp;: l'IA amplifie les forces d'une organisation, et aussi ses faiblesses. Avant le premier agent, quatre fondations doivent donc tenir&nbsp;; Innéair les installe déjà dans ses reprises et ses transitions.</p>
+				<ul class="list list--dot">
+					<li><strong>Des tests qui disent vrai</strong>&nbsp;: un test qui échoue signale un défaut, et la suite s'exécute en quelques minutes.</li>
+					<li><strong>Une seule porte</strong>&nbsp;: aucune fusion et aucun déploiement ne contournent l'intégration continue.</li>
+					<li><strong>Des tickets vérifiables</strong>&nbsp;: chaque ticket confié dit le résultat attendu et la façon de le vérifier.</li>
+					<li><strong>Du temps pour relire</strong>&nbsp;: des relecteurs nommés ont du temps réservé pour les pull requests des agents.</li>
 				</ul>
 			</div>
 		</section>
@@ -158,7 +143,7 @@
 					<li class="step rule">
 						<p class="pill step__duration">Au démarrage</p>
 						<h3>Le diagnostic</h3>
-						<p>Innéair rencontre l'équipe et lit les repos. Elle note les fondations de la livraison, puis, selon le cas, l'usine qui tourne déjà ou ce qui manque pour en accueillir une&nbsp;: un agent peut-il installer le projet, lancer les contrôles et lire les règles métier&nbsp;? L'organisation peut-elle relire ce qu'il produit&nbsp;? Elle fait aussi l'inventaire des services qui reçoivent votre code ou vos données, et de ceux qui les opèrent. Une déclaration ne suffit pas&nbsp;: chaque niveau attribué s'appuie sur un fichier, une configuration ou un journal.</p>
+						<p>Innéair rencontre l'équipe, lit les repos et note les fondations de la livraison&nbsp;: un agent peut-il installer le projet, lancer les contrôles et lire les règles métier, et l'organisation peut-elle relire ce qu'il produit&nbsp;? Elle fait aussi l'inventaire des services qui reçoivent votre code ou vos données.</p>
 						<p class="step__deliverable rule"><strong>Vous recevez</strong> Un verdict parmi quatre (pas prêt, prêt pour un pilote, usine à stabiliser, usine à étendre) et des actions classées par priorité.</p>
 					</li>
 					<li class="step rule">
@@ -170,7 +155,7 @@
 					<li class="step rule">
 						<p class="pill step__duration">Ensuite</p>
 						<h3>Le pilote</h3>
-						<p>Le pilote est une usine à pull requests sur un seul repo&nbsp;: de petits tickets bien spécifiés, une exécution isolée par ticket, et chaque pull request relue par votre équipe. Trois chiffres sont suivis dès le premier jour&nbsp;: le temps de revue par pull request, le taux de reprise et le coût par pull request fusionnée. Les conditions d'arrêt sont écrites avant le premier ticket. Votre équipe apprend à exploiter l'usine pendant le pilote, pour la tenir ensuite sans Innéair.</p>
+						<p>Le pilote est une usine à pull requests sur un seul repo, où chaque pull request est relue par votre équipe et où trois chiffres sont suivis dès le premier jour&nbsp;: le temps de revue, le taux de reprise et le coût par pull request fusionnée. Les conditions d'arrêt sont écrites avant le premier ticket, et votre équipe apprend à exploiter l'usine pour la tenir ensuite sans Innéair.</p>
 						<p class="step__deliverable rule"><strong>Vous recevez</strong> Des mesures comparées à votre référence, pour décider d'étendre l'usine, de l'ajuster ou de l'arrêter.</p>
 					</li>
 					<li class="step rule">
@@ -186,20 +171,20 @@
 
 		<section class="band" id="principes" aria-labelledby="titre-principes">
 			<div class="wrap">
-				<h2 id="titre-principes">Trois principes pour faire travailler un agent</h2>
+				<h2 id="titre-principes">Quelques principes pour faire travailler un agent</h2>
 				<p class="lead">Innéair les applique au code comme aux autres services de l'entreprise.</p>
 				<ul class="grid grid--3 grid--tight">
 					<li class="card commitment">
-						<h3>La souveraineté se pose dès le départ</h3>
-						<p>Qui peut lire votre code et vos données, et qui peut couper le service&nbsp;? Innéair pose la question dès le diagnostic. La réponse oriente le choix des outils, et le socle ne dépend d'aucun d'eux&nbsp;: changer de modèle ou de fournisseur ne demande pas de tout refaire. Pour Phosphoria, le cœur métier du pipeline ne dépend pas de l'outil qui l'orchestre.</p>
+						<h3>Les données qui sortent se décident d'abord</h3>
+						<p>Avant de choisir un outil, Innéair établit avec vous ce qui peut partir vers les modèles d'IA et leurs fournisseurs, ce qui doit rester chez vous ou être masqué avant l'envoi, et où les données sont traitées et conservées. C'est la question de la souveraineté&nbsp;: le socle ne dépend d'aucun fournisseur, et changer de modèle ne demande pas de tout refaire.</p>
 					</li>
 					<li class="card commitment">
 						<h3>L'agent est un élément extérieur au système</h3>
-						<p>Ce qu'un agent produit se traite comme une donnée venue de l'extérieur, au même titre qu'une saisie d'utilisateur&nbsp;: rien n'est accepté sans contrôle. Les garde-fous se trouvent dans le bac à sable où il s'exécute, dans les outils qu'il appelle et dans les droits de ses identifiants, pas dans son prompt. Même détourné, il n'atteint ni la production ni les secrets.</p>
+						<p>Ce qu'il produit est contrôlé comme une saisie d'utilisateur avant d'être accepté. Ses garde-fous tiennent à son environnement, à ses outils et à ses droits, pas à son prompt&nbsp;: même détourné, il n'atteint ni la production ni les secrets.</p>
 					</li>
 					<li class="card commitment">
-						<h3>Une personne valide ce qui ne s'annule pas</h3>
-						<p>Fusionner, déployer, publier&nbsp;: l'agent prépare, une personne décide. La profondeur de la revue suit le risque du changement, et les paliers sont écrits.</p>
+						<h3>Une personne valide ce qui engage</h3>
+						<p>Fusionner, déployer, publier&nbsp;: l'agent prépare, une personne décide. La profondeur de la relecture suit le risque du changement.</p>
 					</li>
 				</ul>
 			</div>
@@ -208,7 +193,7 @@
 		<section class="band" id="preuves" aria-labelledby="titre-preuves">
 			<div class="wrap">
 				<h2 id="titre-preuves">Ce qu'Innéair a déjà mis en place</h2>
-				<p class="lead">Avant les agents, ces fondations ont servi à des équipes de développeurs. Ce sont celles qu'une usine réclame.</p>
+				<p class="lead">Avant les agents, ces fondations ont servi à des équipes de développeurs, et ce sont celles qu'une usine réclame.</p>
 
 				<ul class="showcase">
 					<li class="showcase__item">
@@ -251,7 +236,7 @@
 					</details>
 					<details>
 						<summary>Notre code part-il chez un fournisseur américain&nbsp;?</summary>
-						<p>Pas forcément. La plupart des usines intégrées sont américaines, mais des modèles, des agents et des hébergeurs européens existent. Leur prix&nbsp;: moins de capacité sur les tâches longues, et un assemblage plus important. Le niveau exigé se décide avec vous, repo par repo s'il le faut, et le socle reste prêt à changer de fournisseur.</p>
+						<p>Pas forcément. La plupart des usines intégrées sont américaines, mais il existe des modèles, des agents et des hébergeurs européens, au prix d'une capacité moindre sur les tâches longues et d'un assemblage plus important. Le niveau de souveraineté se décide avec vous, repo par repo s'il le faut, et le socle reste prêt à changer de fournisseur.</p>
 					</details>
 					<details>
 						<summary>Combien coûte une usine en jetons&nbsp;?</summary>
@@ -259,7 +244,7 @@
 					</details>
 					<details>
 						<summary>Et si notre code n'est pas prêt&nbsp;?</summary>
-						<p>Le diagnostic le dit, et le même effort rapporte alors davantage dans l'intégration continue et les tests. Innéair les met en place d'abord, dans le cadre d'une transition ou d'une reprise, avant le premier agent.</p>
+						<p>Le diagnostic le dit. Mieux vaut alors investir d'abord dans l'intégration continue et les tests&nbsp;: Innéair les met en place dans le cadre d'une transition ou d'une reprise, avant le premier agent.</p>
 					</details>
 					<details>
 						<summary>Les agents remplacent-ils nos développeurs&nbsp;?</summary>

@@ -81,7 +81,7 @@
 				<div class="card__visual projet-titre__visuel" aria-hidden="true"><svg viewBox="0 0 240 96"><use href="/images/visuels/motifs.svg#max"/></svg></div>
 				<p class="eyebrow projet-titre__secteur">Fidélisation et animation commerciale, 2015 à 2017</p>
 				<h1><span class="projet-titre__nom">Loyalty Company</span> <span class="projet-titre__sujet">une plateforme de fidélisation pour les programmes de plusieurs grands comptes</span></h1>
-				<p class="lead">Loyalty Company, groupe d'agences de marketing relationnel, conçoit pour de grands comptes des programmes de fidélisation et de stimulation des ventes&nbsp;: points, challenges, boutique de cadeaux, contenus et reporting. En 2016, le groupe a lancé MAX, une plateforme en marque blanche commune à tous ces programmes&nbsp;; Innéair en a posé la structure et, jusqu'en 2017, en a dirigé l'équipe de développement. En 2017, Muse Motivation, l'agence du groupe consacrée à la motivation des forces de vente, a présenté MAX comme sa plateforme digitale d'animation.</p>
+				<p class="lead">Loyalty Company, groupe d'agences de marketing relationnel, conçoit pour de grands comptes des programmes de fidélisation et de stimulation des ventes&nbsp;: points, challenges, boutique de cadeaux. En 2016, le groupe a lancé MAX, une plateforme en marque blanche commune à tous ces programmes&nbsp;; Innéair en a posé la structure et, jusqu'en 2017, en a dirigé l'équipe de développement.</p>
 			</div>
 		</div>
 
@@ -91,15 +91,6 @@
 				<div><dt>Client</dt><dd>Loyalty Company, groupe d'agences de marketing relationnel et de fidélisation, réunies en 2017 sous les noms Kiss The Bride et Muse Motivation</dd></div>
 				<div><dt>Plateforme</dt><dd>MAX, d'abord appelée LWS&nbsp;: une seule application, déployée et configurée pour chaque programme client</dd></div>
 				<div><dt>Intervention d'Innéair</dt><dd>Direction de l'équipe de développement, structure de l'application et de l'API, pilotage du produit en binôme avec le product owner, authentification d'entreprise, livraisons et documentation</dd></div>
-				<div class="fiche__large"><dt>Technologies</dt><dd><ul class="technos">
-					<li><span>Back-end</span> PHP, Symfony, Doctrine</li>
-					<li><span>API</span> REST, GraphQL</li>
-					<li><span>Interface</span> AngularJS, React pour le back-office</li>
-					<li><span>Identité</span> SAML 2.0, JWT, LDAP</li>
-					<li><span>Asynchrone</span> IronMQ</li>
-					<li><span>Données</span> MySQL</li>
-					<li><span>Qualité</span> Codeception, Sonar, Sentry</li>
-				</ul></dd></div>
 				<div class="fiche__large"><dt>Grands comptes utilisateurs</dt><dd><ul class="fiche__logos">
 					<li><img src="/images/logos/michelin.webp" alt="Michelin" width="330" height="60" loading="lazy"></li>
 					<li><img src="/images/logos/engie.svg" alt="Engie" width="154" height="56" loading="lazy"></li>
@@ -111,72 +102,54 @@
 					<li><img src="/images/logos/groupauto.webp" alt="Groupauto" width="120" height="60" class="is-tall" loading="lazy"></li>
 				</ul></dd></div>
 			</dl>
-
+			<details class="repli">
+				<summary>Technologies du projet</summary>
+				<ul class="technos">
+					<li><span>Back-end</span> PHP, Symfony, Doctrine</li>
+					<li><span>API</span> REST, GraphQL</li>
+					<li><span>Interface</span> AngularJS, React pour le back-office</li>
+					<li><span>Identité</span> SAML 2.0, JWT, LDAP</li>
+					<li><span>Asynchrone</span> IronMQ</li>
+					<li><span>Données</span> MySQL</li>
+					<li><span>Qualité</span> Codeception, Sonar, Sentry</li>
+				</ul>
+			</details>
+			<aside class="encart measure projet__cle" role="note" aria-label="Chiffre clé">
+				<p class="encart__cle"><strong>10&nbsp;programmes</strong> <span>de grands comptes en production en huit mois, sur une seule plateforme en marque blanche</span></p>
+			</aside>
 				<section class="etape">
 					<h2>Une seule application pour tous les programmes</h2>
-					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p class="encart__cle"><strong>10&nbsp;programmes</strong> <span>de grands comptes en production en huit mois, sur une seule plateforme en marque blanche</span></p>
-					</aside>
 					<div class="etape__texte">
-						<p>Jusque-là, chaque programme était un projet dédié, construit et personnalisé pour son client. Avec MAX, d'abord appelée LWS, <strong>le groupe a choisi une seule application en marque blanche, dupliquée pour chaque client avec sa propre configuration</strong>&nbsp;: chaque fonctionnalité développée pour l'un profite à tous. L'équipe a déployé une instance par programme, configurée par un fichier de paramètres propre à chacun.</p>
-						<p>En janvier 2016, Innéair a posé la structure de l'application Symfony et de son API, puis, pendant dix-neuf mois, a dirigé une équipe qui a compté jusqu'à cinq développeurs et piloté la plateforme en binôme avec le product owner, sous la responsabilité du directeur technique et du directeur du numérique du groupe. D'octobre 2016 à mai 2017, l'équipe a mis en production dix programmes sur cette même plateforme, dont ceux de Michelin, d'Euromaster, de PepsiCo et de GroupAuto, puis les a livrés à chaque nouvelle version&nbsp;; Innéair a elle-même préparé la configuration de production de plusieurs d'entre eux, dont ceux de PepsiCo et d'Euromaster.</p>
+						<p>Jusque-là, chaque programme était un projet dédié, construit pour son client. <strong>Avec MAX, le groupe a choisi une seule application en marque blanche</strong>, déployée pour chaque client avec sa propre configuration&nbsp;: une fonctionnalité développée pour l'un profite à tous. D'octobre 2016 à mai 2017, l'équipe a mis en production dix programmes sur cette plateforme, dont ceux de Michelin, d'Euromaster, de PepsiCo et de GroupAuto.</p>
 					</div>
 				</section>
-
 				<section class="etape">
 					<h2>Se brancher sur les systèmes d'information des grands comptes</h2>
 					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p><strong>4&nbsp;modes</strong>d'authentification en production&nbsp;: formulaire, annuaire LDAP, SSO SAML&nbsp;2.0 et lien signé JWT</p>
+					<p><strong>4&nbsp;modes</strong>d'authentification en production, du simple formulaire à l'authentification unique de l'entreprise</p>
 					</aside>
 					<div class="etape__texte">
-						<p>Chaque client voulait son programme à sa marque, avec ses fonctionnalités et ses règles d'accès. Selon le programme, les participants s'authentifiaient par un formulaire, par un annuaire LDAP, par l'authentification unique (SSO) de leur entreprise ou par un lien signé. <strong>Innéair a piloté ces quatre modes et intégré elle-même les deux derniers</strong>&nbsp;: l'authentification unique SAML 2.0, pour des programmes comme celui de Michelin, puis la connexion par lien signé JWT depuis le système d'information du client.</p>
+						<p>Selon le programme, les participants se connectaient par un formulaire, par l'annuaire ou l'authentification unique (SSO) de leur entreprise, ou par un lien signé envoyé depuis son système d'information. <strong>Innéair a piloté ces quatre modes et intégré elle-même les deux derniers</strong>, dont l'authentification unique de programmes comme celui de Michelin.</p>
 					</div>
 				</section>
-
-				<section class="etape">
-					<h2>Des modules qui se testent isolément</h2>
-					<div class="etape__texte">
-						<p>MAX s'appuyait sur le système central du groupe, qui tenait le catalogue, les commandes et les comptes de points. Innéair a regroupé les modules de la plateforme dans un seul dépôt, puis <strong>a sorti le reporting dans un module qui se teste et se publie à part</strong>. Innéair a construit ce reporting&nbsp;: ses tableaux de bord et ses classements, comme les produits et les catégories les plus commandés, lisaient la base analytique du système central. Quelques semaines plus tard, Innéair a regroupé de la même façon les appels au système central dans un module dédié.</p>
-					</div>
-				</section>
-
-				<section class="etape">
-					<h2>Ne plus faire attendre l'animateur</h2>
-					<div class="etape__texte">
-						<p>Un animateur pouvait créditer ou débiter des points à de nombreux participants en déposant un fichier, mais l'interface restait bloquée tant que durait le traitement. <strong>Innéair a conçu le passage de ces imports en tâches asynchrones</strong>&nbsp;: le fichier est découpé en tâches qu'une file de messages distribue, et un courriel prévient l'animateur à la fin. Ce nouvel import est passé en production après le départ d'Innéair.</p>
-					</div>
-				</section>
-
 				<section class="etape">
 					<h2>Livrer souvent sans dépendre d'une personne</h2>
 					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p><strong>35&nbsp;versions</strong>en 18 mois, soit une toutes les deux semaines environ</p>
-						<p><strong>6&nbsp;environnements</strong>de la recette de chaque branche à la validation par le client</p>
+					<p><strong>35&nbsp;versions</strong>en 18 mois, soit une toutes les deux semaines environ</p>
 					</aside>
 					<div class="etape__texte">
-						<p>Les versions de MAX se succédaient à un rythme soutenu. Innéair a décrit les six environnements de la plateforme&nbsp;: chaque branche est validée en recette avant de rejoindre une branche de développement qui doit toujours rester stable, et chaque livraison passe par une validation du client. Elle pilotait la préparation des versions, avec leurs scripts de migration et leurs notes de version, et a consolidé les tests automatisés.</p>
-						<p><strong>Innéair a aussi écrit la documentation technique pour que chaque développeur puisse reprendre un sujet sans dépendre d'elle</strong>&nbsp;; avant son départ, elle l'a restructurée et y a décrit tous les modules.</p>
+						<p>Chaque version de MAX passait par une recette, puis par la validation du client. <strong>Innéair a écrit la documentation technique pour que chaque développeur puisse reprendre un sujet sans dépendre d'elle</strong>, et l'a restructurée avant son départ.</p>
 					</div>
 				</section>
-
 				<section class="etape" id="avant-max">
 					<h2>Avant MAX&nbsp;: reprendre un site en production</h2>
 					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p><strong>1&nbsp;Go&nbsp;→&nbsp;10&nbsp;Mo</strong>de mémoire pour des exports qui n'aboutissaient pas, sortis en une ou deux minutes après leur réécriture</p>
+					<p><strong>1&nbsp;Go&nbsp;→&nbsp;10&nbsp;Mo</strong>de mémoire pour des exports qui n'aboutissaient pas, sortis en une ou deux minutes après leur réécriture</p>
 					</aside>
 					<div class="etape__texte">
-						<p>Avant MAX, Innéair a d'abord travaillé sur des projets de clients du groupe. Le premier était le site de fidélisation et de services qu'un client offrait à son réseau de plusieurs milliers de points de vente. Innéair y a pris en charge le changement de gérant d'un point de vente, détecté lors de la synchronisation nocturne avec la base du client, la réorganisation de sa hiérarchie commerciale et l'import des comptes de points.</p>
-						<p>Certains exports du back-office n'aboutissaient pas, même avec 1&nbsp;Go de mémoire. <strong>Innéair les a réécrits</strong>&nbsp;: ils sont sortis en une ou deux minutes, avec 10&nbsp;Mo au plus.</p>
+						<p>Avant MAX, Innéair a travaillé sur le site de fidélisation qu'un client du groupe offrait à son réseau de plusieurs milliers de points de vente. Certains exports du back-office n'aboutissaient pas, même avec 1&nbsp;Go de mémoire&nbsp;: <strong>Innéair les a réécrits</strong>, et ils sortent en une ou deux minutes avec 10&nbsp;Mo au plus.</p>
 					</div>
 				</section>
-
-				<section class="etape">
-					<h2>Ce qu'Innéair en retient</h2>
-					<div class="etape__texte">
-						<p>Une plateforme partagée par plusieurs clients tient par deux choses&nbsp;: des modules que l'on peut sortir et tester isolément, et une documentation qui permet au suivant de reprendre.</p>
-					</div>
-				</section>
-
 			<p class="projet__suivant rule">Réalisation suivante&nbsp;: <a class="arrow-link" href="/realisations/viaco-plateforme-saas-btp.html">Viaco : plateforme SaaS serverless du BTP</a></p>
 		</div>
 

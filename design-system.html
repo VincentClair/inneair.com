@@ -782,7 +782,7 @@
 									<div class="card__visual projet-titre__visuel" aria-hidden="true"><svg viewBox="0 0 240 96"><use href="/images/visuels/motifs.svg#viaco"/></svg></div>
 									<p class="eyebrow projet-titre__secteur">Conformité des sous-traitants du BTP, 2020 à 2021</p>
 									<h1><span class="projet-titre__nom">Viaco</span> <span class="projet-titre__sujet">une plateforme SaaS serverless du BTP menée jusqu'à sa version 1.0</span></h1>
-									<p class="lead">Viaco, aujourd'hui une marque du groupe Once For All, numérise deux outils du chantier&nbsp;: la pré-qualification des sous-traitants et le panneau de chantier. Pendant quatorze mois, Innéair a dirigé son équipe de développement comme tech lead et Scrum Master&nbsp;: elle a restructuré l'API serverless de la plateforme, changé sa stratégie de tests, écrit son processus de livraison et mené l'équipe jusqu'à la version 1.0.</p>
+									<p class="lead">Viaco, aujourd'hui une marque du groupe Once For All, numérise deux outils du chantier&nbsp;: la pré-qualification des sous-traitants et le panneau de chantier. Pendant quatorze mois, Innéair a dirigé son équipe de développement et l'a menée jusqu'à la version 1.0.</p>
 								</div>
 							</div>
 						</div>
@@ -945,14 +945,6 @@
 									<div><dt>Client</dt><dd>Viaco, plateforme SaaS B2B pour les donneurs d'ordre et les prestataires du BTP</dd></div>
 									<div><dt>Plateforme</dt><dd>Un questionnaire de conformité (loi Sapin 2, RSE) rempli une fois par chaque prestataire et pré-rempli à partir des données légales de son entreprise&nbsp;; un panneau de chantier consultable par QR code</dd></div>
 									<div><dt>Intervention d'Innéair</dt><dd>Tech lead et Scrum Master de l'équipe de développement, restructuration de l'API, stratégie de tests et processus de livraison</dd></div>
-									<div class="fiche__large"><dt>Technologies</dt><dd><ul class="technos">
-										<li><span>Services</span> Node.js, TypeScript, Serverless Framework</li>
-										<li><span>AWS</span> Lambda, API Gateway, SQS, S3</li>
-										<li><span>Données</span> MySQL, Sequelize</li>
-										<li><span>Interface</span> React, react-admin</li>
-										<li><span>Identité</span> Keycloak</li>
-										<li><span>Tests et livraison</span> Jest, GitLab CI</li>
-									</ul></dd></div>
 									<div class="fiche__large"><dt>Grands comptes utilisateurs</dt><dd><ul class="fiche__logos">
 										<li><img src="/images/logos/vinci.webp" alt="Vinci" width="232" height="60" loading="lazy"></li>
 										<li><img src="/images/logos/bouygues-immobilier.webp" alt="Bouygues Immobilier" width="162" height="60" class="is-tall" loading="lazy"></li>
@@ -961,9 +953,27 @@
 								</dl>
 							</div>
 						</div>
-						<p class="ds-legende"><code>fiche, fiche__large, technos, fiche__logos, is-tall</code> · realisations/viaco-plateforme-saas-btp.html</p>
+						<p class="ds-legende"><code>fiche, fiche__large, fiche__logos, is-tall</code> · realisations/viaco-plateforme-saas-btp.html</p>
 					</div>
-					<p class="ds-legende">Éléments facultatifs : les technologies (technos), les logos de grands comptes (fiche__logos)</p>
+					<div class="ds-exemple">
+						<div class="ds-rendu">
+							<div class="wrap projet">
+								<details class="repli">
+									<summary>Technologies du projet</summary>
+									<ul class="technos">
+										<li><span>Services</span> Node.js, TypeScript, Serverless Framework</li>
+										<li><span>AWS</span> Lambda, API Gateway, SQS, S3</li>
+										<li><span>Données</span> MySQL, Sequelize</li>
+										<li><span>Interface</span> React, react-admin</li>
+										<li><span>Identité</span> Keycloak</li>
+										<li><span>Tests et livraison</span> Jest, GitLab CI</li>
+									</ul>
+								</details>
+							</div>
+						</div>
+						<p class="ds-legende"><code>repli, technos (les technologies, repliées par défaut)</code> · realisations/viaco-plateforme-saas-btp.html</p>
+					</div>
+					<p class="ds-legende">Éléments facultatifs : les logos de grands comptes (fiche__logos), les technologies repliées sous la fiche (repli)</p>
 				</div>
 			</div>
 			<div class="wrap">
@@ -988,7 +998,7 @@
 								<li class="step rule">
 									<p class="pill step__duration">Au mois</p>
 									<h3>Le suivi</h3>
-									<p>Innéair maintient le socle à jour et prend en charge les corrections&nbsp;: cette maintenance applicative (TMA) est assurée par Innéair. Le périmètre et les délais de prise en charge sont écrits dans le contrat.</p>
+									<p>Innéair maintient le socle à jour et prend en charge les corrections, dans le cadre d'une maintenance applicative (TMA). Le périmètre et les délais de prise en charge sont écrits dans le contrat.</p>
 									<p class="step__deliverable rule"><strong>Vous recevez</strong> Une plateforme tenue à jour.</p>
 								</li>
 							</ol>
@@ -1005,13 +1015,12 @@
 						<div class="ds-rendu">
 							<div class="wrap projet">
 								<section class="etape">
-									<h2>Piloter l'équipe et tenir une date</h2>
+									<h2>Tenir une date sans baisser la qualité</h2>
 									<aside class="encart measure" role="note" aria-label="À retenir">
-										<p><strong>v1.0</strong>mise en production à la date visée</p>
+									<p><strong>v1.0</strong>mise en production à la date visée</p>
 									</aside>
 									<div class="etape__texte">
-										<p>Innéair a rejoint Viaco en mai 2020 comme tech lead et Scrum Master, sous la responsabilité du CTO. Elle dirigeait une équipe de quatre à cinq développeurs&nbsp;: elle concevait avec eux, relisait et validait leur travail, et menait les entretiens techniques de recrutement. Elle tenait les revues de sprint et animait les rétrospectives. Elle a écrit le processus de livraison de l'équipe et réalisait les mises en production&nbsp;: chacune passe par une copie de la production, suit un ordre de déploiement fixe et publie un changelog. Avant chaque chantier structurant, Innéair rédigeait une étude comparative, par exemple pour choisir entre une nouvelle version de l'API à côté de l'ancienne et une migration en place.</p>
-										<p>En mars 2021, Viaco attendait une nouvelle version pour convaincre plusieurs grands groupes du BTP, et le périmètre demandé dépassait ce que l'équipe pouvait livrer à la date voulue. <strong>Innéair a mesuré la vélocité réelle de l'équipe</strong>, posé les leviers possibles et proposé au CTO un arbitrage, qu'il a accepté&nbsp;: aucune baisse de qualité, un découpage en lots et une date tenable. Innéair a mis la version 1.0 en production à la date visée, le 8 avril 2021.</p>
+										<p>En mars 2021, Viaco attendait une nouvelle version pour convaincre plusieurs grands groupes du BTP, et le périmètre demandé dépassait ce que l'équipe pouvait livrer à temps. <strong>Innéair a mesuré la vélocité réelle de l'équipe</strong> et proposé au CTO un arbitrage, qu'il a accepté&nbsp;: aucune baisse de qualité, un découpage en lots et une date tenable. La version 1.0 est partie en production à la date visée, le 8 avril 2021.</p>
 									</div>
 								</section>
 							</div>
@@ -1021,23 +1030,14 @@
 					<div class="ds-exemple">
 						<div class="ds-rendu">
 							<div class="wrap projet">
-								<section class="etape">
-									<h2>Mesurer avant de simplifier</h2>
-									<aside class="encart measure" role="note" aria-label="À retenir">
+								<aside class="encart measure projet__cle" role="note" aria-label="Chiffre clé">
 									<p class="encart__cle"><strong>0 bogue</strong> <span>remonté par le Product Owner sur le moteur d'alertes depuis sa refonte, contre une vingtaine en un an avant</span></p>
-									<p><strong>−&nbsp;68&nbsp;%</strong>de place pour chaque enregistrement de l'historique des alertes</p>
-									<p><strong>3 fois moins</strong>de complexité cognitive pour le service des sites, réécrit par petits pas</p>
-									</aside>
-									<div class="etape__texte">
-										<p>Le moteur d'alertes, cœur métier de Serv-e-Go, prévient l'installateur quand un moteur franchit un nombre de cycles, rencontre trop d'obstacles ou signale une batterie faible. Écrit en 2018, il avait connu une vingtaine de bogues en un an, et chaque installateur pouvait personnaliser ses seuils. <strong>Avant de modifier le code, Innéair a interrogé la base de production</strong>&nbsp;: sur 5&nbsp;774 configurations, 48 s'écartaient des valeurs par défaut, soit moins de 1&nbsp;%. La personnalisation a donc disparu, et le moteur a été refondu autour de déclencheurs explicites. <strong>La refonte est partie en production en décembre 2022, et depuis, le Product Owner n'a plus remonté aucun bogue ni aucune incohérence sur le moteur d'alertes.</strong></p>
-										<p>D'après le calcul fait sur le nouveau format, chaque enregistrement de l'historique des alertes occupe désormais 68&nbsp;% de place en moins. Multiplié par le nombre d'équipements, ce gain allège la mémoire, les échanges réseau et le stockage. Début 2023, Innéair a réécrit par petits pas le micro-service des sites&nbsp;: mesurées avant et après, sa complexité cognitive a baissé des deux tiers et la couverture de ses tests est passée de 33&nbsp;% à 85&nbsp;%. Sur quatre ans, la complexité des micro-services est restée stable alors que les fonctionnalités se multipliaient, et des micro-services ont même été supprimés.</p>
-									</div>
-								</section>
+								</aside>
 							</div>
 						</div>
-						<p class="ds-legende"><code>etape, encart, encart__cle (le chiffre clé, sur une carte jaune)</code> · realisations/somfy-plateforme-iot-b2b.html</p>
+						<p class="ds-legende"><code>encart measure projet__cle, encart__cle (le chiffre clé, sous la fiche)</code> · realisations/somfy-plateforme-iot-b2b.html</p>
 					</div>
-					<p class="ds-legende">Éléments facultatifs : l&#x27;encart (le chiffre à retenir) ; encart__cle, une seule fois par page, pour le chiffre clé de la réalisation</p>
+					<p class="ds-legende">Éléments facultatifs : l&#x27;encart (les chiffres à retenir de l&#x27;étape) ; le chiffre clé, une seule fois par page, sur une carte jaune juste sous la fiche</p>
 				</div>
 			</div>
 			<div class="wrap">
@@ -1075,25 +1075,25 @@
 					<p class="ds-note">Liste raccourcie : 3 questions sur 9.</p>
 					<div class="ds-exemple">
 						<div class="ds-rendu">
-							<section class="band" id="ex52-questions" aria-labelledby="ex52-titre-questions">
+							<section class="band" id="ex53-questions" aria-labelledby="ex53-titre-questions">
 								<div class="wrap faq">
 									<div class="faq__aside">
-										<h2 id="ex52-titre-questions">Questions fréquentes sur la reprise</h2>
+										<h2 id="ex53-titre-questions">Questions fréquentes sur la reprise</h2>
 										<p>D'autres questions&nbsp;?</p>
-										<p><button class="button" type="button" popovertarget="ex52-contact-panneau">Demander un diagnostic</button></p>
+										<p><button class="button" type="button" popovertarget="ex53-contact-panneau">Demander un diagnostic</button></p>
 									</div>
 									<div class="faq__list">
 										<details>
 											<summary>Faut-il réécrire l'application&nbsp;?</summary>
-											<p>Pas d'un seul coup. Innéair ne propose pas de réécriture complète avec gel des fonctionnalités&nbsp;: l'application évolue par petits incréments pendant qu'elle est fiabilisée. Une partie du code n'est réécrite ou restructurée qu'une fois couverte par des tests automatisés, et le plan remis à la fin du diagnostic dit par où commencer. <a href="/realisations/somfy-plateforme-iot-b2b.html">Chez Somfy</a>, le moteur d'alertes, cœur métier de Serv-e-Go, avait connu une vingtaine de bogues en un an. Innéair l'a refondu fin 2022, après avoir mesuré l'usage réel de ses réglages en production, et le Product Owner n'y a plus remonté aucun bogue depuis.</p>
+											<p>Pas d'un seul coup. L'application évolue par petits incréments pendant qu'elle est fiabilisée, et une partie du code n'est réécrite qu'une fois couverte par des tests automatisés. Chez Somfy, Innéair a ainsi refondu le moteur d'alertes, qui avait connu une vingtaine de bogues en un an&nbsp;: depuis fin 2022, le Product Owner n'y a plus remonté aucun bogue.</p>
 										</details>
 										<details>
 											<summary>Innéair peut-elle reprendre une application écrite dans notre technologie&nbsp;?</summary>
-											<p>Les reprises menées jusqu'ici portent sur des applications écrites en Node.js, TypeScript et Angular, ou en PHP sous Symfony, y compris du code legacy. Pour une autre technologie, un premier échange sans engagement permet de savoir si une reprise par Innéair est raisonnable.</p>
+											<p>Les reprises menées jusqu'ici portent sur des applications écrites en Node.js, TypeScript et Angular, ou en PHP sous Symfony, y compris du code legacy. Pour une autre technologie, un premier échange permet de savoir si une reprise par Innéair est raisonnable.</p>
 										</details>
 										<details>
 											<summary>Combien coûte un diagnostic&nbsp;?</summary>
-											<p>Le diagnostic est vendu au forfait. Son prix dépend de la taille de l'application, et il est fixé par écrit avant le démarrage, après un premier échange sans engagement.</p>
+											<p>Le diagnostic est vendu au forfait. Son prix dépend de la taille de l'application, et il est fixé par écrit avant le démarrage, après un premier échange.</p>
 										</details>
 									</div>
 								</div>
@@ -1110,13 +1110,13 @@
 					<p class="ds-note">Fin de page : une question en titre, une phrase, et un bouton qui ouvre le volet Contact.</p>
 					<div class="ds-exemple">
 						<div class="ds-rendu">
-							<section class="band band--center" aria-labelledby="ex54-titre-suite">
+							<section class="band band--center" aria-labelledby="ex55-titre-suite">
 								<div class="wrap contact">
 									<div>
-										<h2 id="ex54-titre-suite">Par où commencer&nbsp;?</h2>
+										<h2 id="ex55-titre-suite">Par où commencer&nbsp;?</h2>
 										<p>Décrivez-nous votre application ou le processus qui vous occupe, et ce qui vous gêne aujourd'hui.</p>
 										<p class="contact__actions">
-											<button class="button" type="button" popovertarget="ex54-contact-panneau">Parlons de votre projet</button>
+											<button class="button" type="button" popovertarget="ex55-contact-panneau">Parlons de votre projet</button>
 											<a class="arrow-link" href="/realisations/">Voir les réalisations</a>
 										</p>
 									</div>
@@ -1183,10 +1183,10 @@
 					<div class="ds-exemple">
 						<div class="ds-rendu">
 							<div class="ds-etroit">
-								<aside class="card card--accent card--cta" aria-labelledby="ex60-titre-votre-application">
-									<h3 class="card__title" id="ex60-titre-votre-application">Et votre application&nbsp;?</h3>
+								<aside class="card card--accent card--cta" aria-labelledby="ex61-titre-votre-application">
+									<h3 class="card__title" id="ex61-titre-votre-application">Et votre application&nbsp;?</h3>
 									<p class="card__text">Décrivez-nous votre application, ou votre projet, et ce qui vous gêne aujourd'hui.</p>
-									<p><button class="button" type="button" popovertarget="ex60-contact-panneau">Parlons de votre projet</button></p>
+									<p><button class="button" type="button" popovertarget="ex61-contact-panneau">Parlons de votre projet</button></p>
 								</aside>
 							</div>
 						</div>
@@ -1341,7 +1341,7 @@
 					<p class="ds-note">Une seule présentation pour toutes les recommandations : un carrousel centré, un témoignage à la fois, sans titre : le groupe s&#x27;annonce « Témoignages ». Chevrons natifs (::scroll-button) sur Chrome et Edge ; ailleurs, défilement au doigt ou à la barre.</p>
 					<div class="ds-exemple">
 						<div class="ds-rendu">
-							<section class="band band--center" id="ex69-temoignages">
+							<section class="band band--center" id="ex70-temoignages">
 								<div class="wrap">
 									<div class="quotes" role="group" aria-label="Témoignages" tabindex="0">
 										<figure class="quotes__item">
@@ -1380,7 +1380,7 @@
 						<div class="ds-rendu">
 							<section class="band">
 								<div class="wrap">
-									<h2 id="ex71-titre-deroule">Comment se déroule une transition</h2>
+									<h2 id="ex72-titre-deroule">Comment se déroule une transition</h2>
 								</div>
 							</section>
 						</div>

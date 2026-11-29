@@ -81,7 +81,7 @@
 				<div class="card__visual projet-titre__visuel" aria-hidden="true"><svg viewBox="0 0 240 96"><use href="/images/visuels/motifs.svg#attestation-legale"/></svg></div>
 				<p class="eyebrow projet-titre__secteur">Conformité documentaire des fournisseurs, 2018</p>
 				<h1><span class="projet-titre__nom">Attestation Légale</span> <span class="projet-titre__sujet">stabiliser une plateforme SaaS de conformité en pleine transformation</span></h1>
-				<p class="lead">Attestation Légale, aujourd'hui Once For All, édite une plateforme SaaS qui gère le dossier administratif des fournisseurs pour le compte de leurs donneurs d'ordre&nbsp;: attestations URSSAF, assurances, extraits Kbis. Fin 2017, plus de 46&nbsp;000 utilisateurs s'y connectaient. De janvier à mi-juillet 2018, pendant que l'éditeur préparait le passage de sa plateforme d'OVH à AWS et la refonte complète de son produit, Innéair a été lead developer de la plateforme historique&nbsp;: elle l'a stabilisée, y a livré de nouvelles fonctionnalités et a contribué au plan de migration.</p>
+				<p class="lead">Attestation Légale, aujourd'hui Once For All, édite une plateforme SaaS qui gère le dossier administratif des fournisseurs pour le compte de leurs donneurs d'ordre&nbsp;; fin 2017, plus de 46&nbsp;000 utilisateurs s'y connectaient. En 2018, pendant que l'éditeur préparait la refonte complète de son produit et son passage d'OVH à AWS, Innéair a été lead developer de la plateforme historique&nbsp;: elle l'a stabilisée, y a livré de nouvelles fonctionnalités et a contribué au plan de migration.</p>
 			</div>
 		</div>
 
@@ -91,63 +91,46 @@
 				<div><dt>Client</dt><dd>Attestation Légale, éditeur lyonnais de logiciels, aujourd'hui Once For All</dd></div>
 				<div><dt>Plateforme</dt><dd>La plateforme France, qui relie donneurs d'ordre et fournisseurs&nbsp;: front office Drupal, back-office et certification des documents sur une famille d'applications Symfony</dd></div>
 				<div><dt>Intervention d'Innéair</dt><dd>Lead developer de la plateforme historique&nbsp;: stabilisation, performance, nouvelles fonctionnalités, préparation de la migration</dd></div>
-				<div class="fiche__large"><dt>Technologies</dt><dd><ul class="technos">
+			</dl>
+			<details class="repli">
+				<summary>Technologies du projet</summary>
+				<ul class="technos">
 					<li><span>Back-end</span> PHP, Symfony, Silex, Drupal</li>
 					<li><span>Données</span> MySQL, PostgreSQL, Elasticsearch, Redis</li>
 					<li><span>Messages</span> RabbitMQ, ActiveMQ</li>
 					<li><span>Hébergement</span> OVH, AWS, Apache</li>
-				</ul></dd></div>
-			</dl>
-
+				</ul>
+			</details>
+			<aside class="encart measure projet__cle" role="note" aria-label="Chiffre clé">
+				<p class="encart__cle"><strong>40</strong> <span>types de documents croisés avec les types de certificats de conformité</span></p>
+			</aside>
 				<section class="etape">
 					<h2>Tenir la plateforme historique pendant la transformation</h2>
-					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p><strong>9&nbsp;applications</strong>PHP en préproduction, relevées une à une avec leur serveur et leur chemin</p>
-					</aside>
 					<div class="etape__texte">
-						<p>L'éditeur avait lancé la refonte de son produit sur une nouvelle plateforme&nbsp;; d'ici là, la plateforme historique devait continuer de servir ses clients. Elle n'avait rien d'un bloc unique&nbsp;: Drupal portait le front office, une famille d'applications Symfony portait le back-office, l'inscription et la certification des documents, et RabbitMQ synchronisait la certification avec le front office.</p>
-						<p>Comme lead developer, <strong>Innéair a sécurisé et stabilisé cet ensemble</strong>. Elle a assaini le code, supprimé des redondances, relevé une à une les neuf applications PHP de la préproduction et inventorié les licences des composants pour mesurer les risques de propagation des licences copyleft, comme la GPL de Drupal. Elle a contribué au plan de migration vers la nouvelle architecture, notamment sur la reprise des données, et participé aux arbitrages techniques.</p>
-						<p>Au quotidien, Innéair a structuré les pratiques de développement de l'équipe et l'a accompagnée en Scrum et en Kanban.</p>
+						<p>La plateforme historique devait servir les clients jusqu'à l'arrivée de la nouvelle, et elle n'avait rien d'un bloc unique&nbsp;: un front office Drupal et une famille d'applications Symfony. <strong>Innéair a sécurisé et stabilisé cet ensemble</strong>, inventorié les licences des composants pour mesurer les risques juridiques, et contribué au plan de migration, notamment sur la reprise des données.</p>
 					</div>
 				</section>
-
+				<section class="etape">
+					<h2>Rendre visibles les incohérences du référentiel</h2>
+					<div class="etape__texte">
+						<p>Chaque type de certificat de conformité ne doit appartenir qu'à un seul type de document. <strong>Innéair a construit une page de contrôle qui signale en rouge chaque certificat rattaché à plusieurs types de documents.</strong> L'éditeur préparait la migration de ses données vers la nouvelle plateforme, et ce contrôle rendait vérifiables les règles de cohérence à fixer.</p>
+					</div>
+				</section>
 				<section class="etape">
 					<h2>Mesurer avant d'optimiser</h2>
 					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p><strong>3&nbsp;configurations</strong>du cache mesurées avant d'en retenir une</p>
+					<p><strong>3&nbsp;configurations</strong>du cache mesurées avant d'en retenir une</p>
 					</aside>
 					<div class="etape__texte">
-						<p>Sur une page lourde du front office, Innéair a mesuré en développement trois configurations du cache Drupal&nbsp;: celle en place et deux variantes, avec pour chacune le temps de génération, le temps d'affichage et le nombre de requêtes SQL. Générer tout le cache d'un coup accélérait l'affichage, mais la génération prenait alors plus de trente secondes et plus de 70&nbsp;000 requêtes. <strong>Générer le cache d'un seul arbre à la fois gagnait sur les deux tableaux&nbsp;: 61&nbsp;% de temps en moins pour la génération et 30&nbsp;% pour l'affichage</strong>, sans requête supplémentaire. C'est cette variante qui est partie en production.</p>
+						<p>Sur une page lourde du front office, Innéair a mesuré trois configurations du cache avant d'en choisir une. <strong>La variante retenue a réduit de 61&nbsp;% le temps de génération et de 30&nbsp;% le temps d'affichage</strong>, sans requête supplémentaire, et c'est elle qui est partie en production.</p>
 					</div>
 				</section>
-
 				<section class="etape">
 					<h2>Livrer une fonctionnalité à travers deux applications</h2>
-					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p><strong>2&nbsp;applications</strong>modifiées par une même fonctionnalité&nbsp;: le front office Drupal et RedFive</p>
-					</aside>
 					<div class="etape__texte">
-						<p>Un prospect demandait de pouvoir clôturer ses opérations, c'est-à-dire ses chantiers. La fonctionnalité touchait le front office Drupal, qui porte les opérations, et RedFive, l'application Symfony qui tient les obligations documentaires dans Elasticsearch. Innéair l'a livrée derrière un drapeau de fonctionnalité et <strong>a écrit sa procédure de mise en production étape par étape</strong>&nbsp;: côté Drupal, le nouveau statut de l'opération et l'initialisation des opérations existantes&nbsp;; côté Elasticsearch, le nouveau champ des obligations et le rattrapage de tous les documents déjà indexés.</p>
+						<p>Un prospect demandait de pouvoir clôturer ses chantiers, une fonctionnalité qui touchait deux applications de la plateforme. <strong>Innéair l'a livrée derrière un drapeau de fonctionnalité</strong> et a écrit sa procédure de mise en production étape par étape, jusqu'à la mise à jour des documents déjà indexés.</p>
 					</div>
 				</section>
-
-				<section class="etape">
-					<h2>Rendre visibles les incohérences du référentiel</h2>
-					<aside class="encart measure" role="note" aria-label="À retenir">
-						<p class="encart__cle"><strong>40</strong> <span>types de documents croisés avec les types de certificats de conformité</span></p>
-					</aside>
-					<div class="etape__texte">
-						<p>Le référentiel documentaire rattache chaque type de certificat de conformité à un type de document, et un certificat ne doit appartenir qu'à un seul. Innéair a construit une page de contrôle qui croise les 40 types de documents et les types de certificats dans une matrice, et <strong>qui signale en rouge chaque certificat rattaché à plusieurs types de documents</strong>. L'éditeur préparait la migration de ses données vers la nouvelle plateforme, qui demandait de fixer au plus tôt les règles de cohérence&nbsp;: ce contrôle les rendait vérifiables.</p>
-					</div>
-				</section>
-
-				<section class="etape">
-					<h2>Ce qu'Innéair en retient</h2>
-					<div class="etape__texte">
-						<p>Une plateforme qui doit continuer de servir ses clients pendant qu'on la transforme demande trois réflexes&nbsp;: mesurer avant de changer, rendre les règles visibles et écrire ce qu'un autre devra rejouer. Innéair les applique aujourd'hui à chaque mission.</p>
-					</div>
-				</section>
-
 			<p class="projet__suivant rule">Réalisation suivante&nbsp;: <a class="arrow-link" href="/realisations/niveales-medias-cms-multi-sites.html">Nivéales Médias : quinze sites de presse outdoor sur un même CMS</a></p>
 		</div>
 
