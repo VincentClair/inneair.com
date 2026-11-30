@@ -1002,18 +1002,12 @@ h3 {
 
 .faq__list {
 	display: grid;
-	gap: 0.75rem;
-}
-
-.faq details {
-	background: var(--color-surface);
-	border-radius: var(--radius);
-	box-shadow: 0 0 0 1px var(--color-line);
+	gap: 0.25rem;
 }
 
 .faq summary {
 	position: relative;
-	padding: 1.15rem 3.5rem 1.15rem 1.5rem;
+	padding: 0.9rem 2.5rem 0.9rem 0;
 	font-weight: var(--weight-medium);
 	line-height: 1.4;
 	list-style: none;
@@ -1029,7 +1023,7 @@ h3 {
 .repli summary::after {
 	content: "";
 	position: absolute;
-	right: 1.5rem;
+	right: 0.5rem;
 	top: 50%;
 	width: 0.6rem;
 	height: 0.6rem;
@@ -1045,7 +1039,7 @@ h3 {
 }
 
 .faq details p {
-	padding: 0 1.5rem 1.35rem;
+	padding: 0 2.5rem 1.1rem 0;
 	color: var(--color-ink-soft);
 }
 
@@ -1062,10 +1056,6 @@ h3 {
 	font-weight: var(--weight-medium);
 	list-style: none;
 	cursor: pointer;
-}
-
-.repli summary::after {
-	right: 0.5rem;
 }
 
 .repli .technos {
