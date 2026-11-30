@@ -1,0 +1,162 @@
+[
+	{
+		"fichier": "og-inneair.png",
+		"gabarit": "accueil",
+		"libelle": "Usine logicielle et automatisation",
+		"titre": "L'IA pour la vitesse,\nle code pour la justesse.",
+		"intro": "Société d'ingénierie logicielle depuis 2008, à\u00a0Périgueux."
+	},
+	{
+		"fichier": "og/somfy.png",
+		"gabarit": "page",
+		"rubrique": "Réalisations",
+		"libelle": "Industrie et maison connectée",
+		"nom": "Somfy",
+		"sujet": "reprise et évolution d'une plateforme IoT\u00a0B2B",
+		"chiffre": "3\u00a0fois moins",
+		"legende": "de complexité cognitive pour le service des sites, réécrit par petits pas\u00a0; ses tests sont passés de 33\u00a0% à 85\u00a0% de couverture"
+	},
+	{
+		"fichier": "og/phosphoria.png",
+		"gabarit": "page",
+		"rubrique": "Réalisations",
+		"libelle": "Direction financière à temps partagé",
+		"nom": "Phosphoria",
+		"sujet": "trier les offres de mission avec l'IA",
+		"chiffre": "9\u00a0sur\u00a010",
+		"legende": "offres écartées, chacune avec son motif\u00a0: le modèle d'IA les étiquette, le code les note"
+	},
+	{
+		"fichier": "og/viaco.png",
+		"gabarit": "page",
+		"rubrique": "Réalisations",
+		"libelle": "Conformité des sous-traitants du BTP",
+		"nom": "Viaco",
+		"sujet": "plateforme SaaS serverless du\u00a0BTP",
+		"chiffre": "v1.0",
+		"legende": "mise en production à la date visée, sans baisse de qualité, grâce à un découpage en lots proposé au CTO"
+	},
+	{
+		"fichier": "og/loyalty-company.png",
+		"gabarit": "page",
+		"rubrique": "Réalisations",
+		"libelle": "Fidélisation et animation commerciale",
+		"nom": "Loyalty Company",
+		"sujet": "plateforme de fidélisation multi-clients",
+		"chiffre": "10 programmes",
+		"legende": "de grands comptes mis en production en huit mois, sur une seule plateforme en marque blanche"
+	},
+	{
+		"fichier": "og/groupe-361-alm.png",
+		"gabarit": "page",
+		"rubrique": "Réalisations",
+		"libelle": "Avis clients et e-réputation",
+		"nom": "ALM",
+		"sujet": "remettre une plateforme d'avis clients en état de livrer",
+		"chiffre": "1\u00a0h\u00a050\n→\u00a015\u00a0min",
+		"legende": "pour exécuter la suite de tests automatisés, parallélisée et isolée par processus"
+	},
+	{
+		"fichier": "og/jeff-de-bruges.png",
+		"gabarit": "page",
+		"rubrique": "Réalisations",
+		"libelle": "Distribution et franchise",
+		"nom": "Jeff de Bruges",
+		"sujet": "refonte de l'extranet des boutiques",
+		"chiffre": "600+",
+		"legende": "boutiques équipées en France, avec un extranet qui remplace un outil de dix-huit ans"
+	},
+	{
+		"fichier": "og/keyopstech.png",
+		"gabarit": "page",
+		"rubrique": "Réalisations",
+		"libelle": "Logistique en Afrique de l'Ouest",
+		"nom": "KeyOpsTech",
+		"sujet": "fiabiliser un suivi de colis hors ligne",
+		"chiffre": "En\u00a0retard,\nen\u00a0double,\ndans\u00a0le\u00a0désordre",
+		"legende": "les événements envoyés par des téléphones sans réseau, dont le serveur tire le parcours exact de chaque colis"
+	},
+	{
+		"fichier": "og/attestation-legale.png",
+		"gabarit": "page",
+		"rubrique": "Réalisations",
+		"libelle": "Conformité documentaire des fournisseurs",
+		"nom": "Attestation Légale",
+		"sujet": "stabiliser une plateforme SaaS en transformation",
+		"chiffre": "46\u00a0000+",
+		"legende": "utilisateurs fin 2017, sur la plateforme de conformité qu'Innéair a stabilisée pendant sa transformation"
+	},
+	{
+		"fichier": "og/niveales-medias.png",
+		"gabarit": "page",
+		"rubrique": "Réalisations",
+		"libelle": "Presse et médias outdoor",
+		"nom": "Nivéales Médias",
+		"sujet": "quinze sites de presse outdoor sur un même CMS",
+		"chiffre": "49\u00a0%\u00a0→ 70\u00a0%",
+		"legende": "des offres partenaires associées sans intervention, sur un échantillon de 4\u00a0602 offres réelles"
+	},
+	{
+		"fichier": "og/usine-logicielle.png",
+		"gabarit": "page",
+		"rubrique": "Services",
+		"libelle": "Agents IA et livraison",
+		"titre": "Usine logicielle,\nsous vos contrôles",
+		"chiffre": "968\u00a0tests",
+		"legende": "unitaires en 1,5\u00a0s sur Ikima\u00a01, le produit d'Innéair où un agent écrit des changements entiers"
+	},
+	{
+		"fichier": "og/automatisation-processus.png",
+		"gabarit": "page",
+		"rubrique": "Services",
+		"libelle": "Processus métier et IA",
+		"titre": "Automatisation\ndes processus",
+		"chiffre": "~\u00a020\u00a0jours",
+		"legende": "de développement gagnés par an chez Somfy, depuis que l'intégration d'un équipement est automatisée"
+	},
+	{
+		"fichier": "og/reprise-application-web.png",
+		"gabarit": "page",
+		"rubrique": "Services",
+		"libelle": "Applications web en production",
+		"titre": "Reprise, audit de code et maintenance (TMA) d'applications web",
+		"chiffre": "0\u00a0bogue",
+		"legende": "remonté par le Product Owner sur le moteur d'alertes de Somfy depuis sa refonte, contre une vingtaine en un an avant"
+	},
+	{
+		"fichier": "og/accompagnement-equipe-developpement.png",
+		"gabarit": "page",
+		"rubrique": "Services",
+		"libelle": "Équipes de développement",
+		"titre": "Direction technique\nde transition",
+		"chiffre": "47\u00a0→\u00a083\u00a0%",
+		"legende": "de couverture des tests de l'API de Viaco, pendant que l'équipe dirigée par Innéair menait la version 1.0 à la date visée"
+	},
+	{
+		"fichier": "og/conception-application-metier.png",
+		"gabarit": "page",
+		"rubrique": "Services",
+		"libelle": "Applications web métier",
+		"titre": "Développement d'applications métier sur mesure",
+		"chiffre": "10 programmes",
+		"legende": "de grands comptes mis en production en huit mois sur MAX, la plateforme conçue par Innéair pour Loyalty Company"
+	},
+	{
+		"fichier": "og/perigueux-dordogne.png",
+		"gabarit": "page",
+		"libelle": "Entreprises de la région · Dordogne",
+		"titre": "Applications web sur mesure et maintenance, à\u00a0Périgueux et en\u00a0Dordogne",
+		"chiffre": "Chez vous",
+		"legende": "ou à Périgueux, pour le premier rendez-vous, en Dordogne comme à Brive, Limoges, Angoulême ou Bordeaux"
+	},
+	{
+		"fichier": "og/vincent-clair.png",
+		"gabarit": "personne",
+		"portrait": "/images/vincent-clair-gerant-inneair.jpg",
+		"libelle": "Fondateur d'Innéair · Tech Lead",
+		"nom": "Vincent Clair",
+		"phrase": "L'IA pour la vitesse,\nle code pour la justesse.",
+		"chiffre": "4\u00a0j\u00a0→\u00a01\u00a0h",
+		"legende": "pour intégrer un nouvel équipement Somfy, grâce à la chaîne de génération que j'ai écrite"
+	}
+]
