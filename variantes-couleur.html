@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex, nofollow">
+	<title>Variantes de couleur | Innéair</title>
+	<!--
+		Page de travail, hors du site : elle affiche les vraies pages dans un cadre
+		et y remplace les quatre variables du jaune (accent, clair, profond, pâle).
+		Aucun fichier du site n'est modifié. Elle se lit en local, avec « npx serve . ».
+		Le JavaScript ne vit qu'ici ; le site reste sans JavaScript.
+	-->
+	<style>
+		@font-face {
+			font-family: "Hanken Grotesk";
+			src: url("/assets/fonts/hanken-grotesk-latin.woff2") format("woff2");
+			font-weight: 100 900;
+			font-display: swap;
+		}
+
+		* { box-sizing: border-box; }
+
+		html, body { height: 100%; }
+
+		body {
+			display: flex;
+			flex-direction: column;
+			margin: 0;
+			background: #ffffff;
+			color: #2a2825;
+			font-family: "Hanken Grotesk", system-ui, sans-serif;
+			font-size: 15px;
+			line-height: 1.4;
+		}
+
+		.barre {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.5rem 1rem;
+			padding: 0.6rem 1rem;
+			border-bottom: 1px solid #ddd6c9;
+		}
+
+		.groupe {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0;
+			margin: 0;
+			padding: 0;
+			border: 0;
+		}
+
+		.groupe legend {
+			float: left;
+			margin-right: 0.5rem;
+			padding: 0;
+			font-size: 0.75rem;
+			letter-spacing: 0.08em;
+			text-transform: uppercase;
+			color: #6b6862;
+		}
+
+		.variante {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.45rem;
+			min-height: 2.25rem;
+			padding: 0.25rem 0.65rem 0.25rem 0.3rem;
+			background: none;
+			border: 1.5px solid transparent;
+			border-radius: 999px;
+			color: inherit;
+			font: inherit;
+			cursor: pointer;
+		}
+
+		.variante:hover { background: #f1f0ed; }
+
+		.variante[aria-pressed="true"] {
+			border-color: #2a2825;
+			font-weight: 500;
+		}
+
+		.variante__pastille {
+			width: 1.5rem;
+			height: 1.5rem;
+			border-radius: 50%;
+		}
+
+		.page {
+			min-height: 2.25rem;
+			max-width: 15rem;
+			margin-left: auto;
+			padding: 0 0.5rem;
+			background: #ffffff;
+			border: 1px solid #ddd6c9;
+			border-radius: 8px;
+			color: inherit;
+			font: inherit;
+		}
+
+		.fiche {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 0.35rem 1.25rem;
+			margin: 0;
+			padding: 0.5rem 1rem;
+			background: #fafaf8;
+			border-bottom: 1px solid #ddd6c9;
+		}
+
+		.fiche__tons {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.25rem 1rem;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.fiche__tons li {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.4rem;
+		}
+
+		.fiche__tons i {
+			width: 1rem;
+			height: 1rem;
+			border: 1px solid #ddd6c9;
+			border-radius: 4px;
+		}
+
+		.fiche code {
+			font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+			font-size: 0.875em;
+		}
+
+		.fiche__mesures { color: #6b6862; }
+
+		.fiche__note { flex-basis: 100%; }
+
+		.copier {
+			min-height: 2rem;
+			margin-left: auto;
+			padding: 0 0.85rem;
+			background: #ffffff;
+			border: 1px solid #ddd6c9;
+			border-radius: 999px;
+			color: inherit;
+			font: inherit;
+			cursor: pointer;
+		}
+
+		.copier:hover { border-color: #2a2825; }
+
+		.cadre {
+			flex: 1 1 auto;
+			width: 100%;
+			min-height: 0;
+			border: 0;
+			transition: opacity 0.12s ease;
+		}
+
+		.cadre[data-attente] { opacity: 0; }
+	</style>
+</head>
+<body>
+	<div class="barre">
+		<fieldset class="groupe" id="groupe-pistes"><legend>Pistes</legend></fieldset>
+		<fieldset class="groupe" id="groupe-actuel"><legend>Actuel</legend></fieldset>
+		<fieldset class="groupe" id="groupe-ecartees"><legend>Écartées</legend></fieldset>
+		<select class="page" id="choix-page" aria-label="Page affichée">
+			<option value="/">Accueil</option>
+			<option value="/services/">Services</option>
+			<option value="/services/usine-logicielle.html">Usine logicielle</option>
+			<option value="/services/automatisation-processus.html">Automatisation des processus</option>
+			<option value="/realisations/">Réalisations</option>
+			<option value="/realisations/somfy-plateforme-iot-b2b.html">Projet Somfy</option>
+			<option value="/realisations/phosphoria-qualification-offres.html">Projet Phosphoria</option>
+			<option value="/entreprise/">L'entreprise</option>
+			<option value="/design-system.html">Design system</option>
+		</select>
+	</div>
+	<div class="fiche" aria-live="polite">
+		<ul class="fiche__tons" id="fiche-tons"></ul>
+		<span class="fiche__mesures" id="fiche-mesures"></span>
+		<button class="copier" type="button" id="copier">Copier les quatre variables</button>
+		<span class="fiche__note" id="fiche-note"></span>
+	</div>
+	<iframe class="cadre" id="cadre" title="Page du site dans la variante choisie"></iframe>
+
+	<script>
+		const ENCRE = "#2a2825";
+		const FOND = "#fafaf8";
+
+		const VARIANTES = [
+			{
+				id: "absinthe", groupe: "pistes", nom: "Absinthe",
+				accent: "#d1e13a", clair: "#deed6b", profond: "#a5aa00", pale: "#e9f1c3",
+				note: "Jaune-vert. Garde la lumière du jaune et la meilleure lisibilité du texte sur la carte ; les traits fins s'effacent sur le fond."
+			},
+			{
+				id: "rose", groupe: "pistes", nom: "Rose",
+				accent: "#fe7ea6", clair: "#ff93b4", profond: "#e56798", pale: "#ffdce8",
+				note: "Chaud, traits fins bien visibles. Le plus clivant pour un CTO ou un DSI ; cousin plus clair du rose de n8n (#ea4b71)."
+			},
+			{
+				id: "vermillon", groupe: "pistes", nom: "Vermillon",
+				accent: "#ff6439", clair: "#ff7d59", profond: "#ea472c", pale: "#ffdfd3",
+				note: "Celui qui tient le mieux la page, mais c'est l'orange de Zapier (#ff4f00) et de Mistral (#fa520f), à 2° de teinte près. Texte sur la carte au plus juste."
+			},
+			{
+				id: "jaune", groupe: "actuel", nom: "Jaune",
+				accent: "#f5b52a", clair: "#f8c75a", profond: "#e39a00", pale: "#fbe9be",
+				note: "La charte en place, pour comparer."
+			},
+			{
+				id: "vert", groupe: "ecartees", nom: "Vert tendre",
+				accent: "#ace57a", clair: "#bef095", profond: "#6db53c", pale: "#ddf4cd",
+				note: "Écarté : c'est le vert de Wise (#9fe870), posé comme ici sur un fond crème."
+			},
+			{
+				id: "mandarine", groupe: "ecartees", nom: "Mandarine",
+				accent: "#ff8f31", clair: "#ffa25a", profond: "#ec7516", pale: "#ffe1c6",
+				note: "Écarté : trop proche du jaune pour changer la page, et c'est la couleur de l'opérateur Orange."
+			},
+			{
+				id: "celadon", groupe: "ecartees", nom: "Céladon",
+				accent: "#90d5ba", clair: "#a5e0c8", profond: "#7cbfa0", pale: "#d9f2e7",
+				note: "Écarté : vert sauge ou menthe, le consensus actuel des marques « douces »."
+			},
+			{
+				id: "lichen", groupe: "ecartees", nom: "Lichen",
+				accent: "#bbb55e", clair: "#c6c278", profond: "#aa9d43", pale: "#efedce",
+				note: "Écarté : inhabituel, mais éteint ; la page perd sa lumière."
+			}
+		];
+
+		const cadre = document.getElementById("cadre");
+		const choixPage = document.getElementById("choix-page");
+		let courante = VARIANTES[0];
+
+		/* Contraste WCAG 2 entre deux couleurs hexadécimales. */
+		function luminance(hex) {
+			const canaux = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+			const [r, v, b] = canaux.map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+			return 0.2126 * r + 0.7152 * v + 0.0722 * b;
+		}
+
+		function contraste(a, b) {
+			const [haut, bas] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+			return ((haut + 0.05) / (bas + 0.05)).toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+		}
+
+		function variables(v) {
+			return [
+				`--color-accent: ${v.accent};`,
+				`--color-accent-light: ${v.clair};`,
+				`--color-accent-deep: ${v.profond};`,
+				`--color-accent-pale: ${v.pale};`
+			];
+		}
+
+		/* Pose les variables dans la page affichée ; le jaune, lui, ne remplace rien. */
+		function appliquer() {
+			let doc;
+			try { doc = cadre.contentDocument; } catch (erreur) { doc = null; }
+			if (!doc || !doc.head) { cadre.removeAttribute("data-attente"); return; }
+			let style = doc.getElementById("variante-couleur");
+			if (!style) {
+				style = doc.createElement("style");
+				style.id = "variante-couleur";
+				doc.head.appendChild(style);
+			}
+			style.textContent = courante.id === "jaune" ? "" : `:root { ${variables(courante).join(" ")} }`;
+			cadre.removeAttribute("data-attente");
+		}
+
+		function decrire() {
+			const tons = [["accent", courante.accent], ["clair", courante.clair], ["profond", courante.profond], ["pâle", courante.pale]];
+			document.getElementById("fiche-tons").innerHTML = tons
+				.map(([nom, hex]) => `<li><i style="background:${hex}"></i>${nom} <code>${hex}</code></li>`)
+				.join("");
+			document.getElementById("fiche-mesures").textContent =
+				`Texte sur la carte : ${contraste(ENCRE, courante.accent)}:1 · trait sur le fond : ${contraste(courante.accent, FOND)}:1 · flèche sur le fond : ${contraste(courante.profond, FOND)}:1`;
+			document.getElementById("fiche-note").textContent = courante.note;
+			document.querySelectorAll(".variante").forEach((bouton) => {
+				bouton.setAttribute("aria-pressed", String(bouton.dataset.id === courante.id));
+			});
+		}
+
+		function memoriser() {
+			history.replaceState(null, "", `#${courante.id}:${choixPage.value}`);
+		}
+
+		function choisir(id) {
+			courante = VARIANTES.find((v) => v.id === id) || VARIANTES[0];
+			decrire();
+			appliquer();
+			memoriser();
+		}
+
+		VARIANTES.forEach((v) => {
+			const bouton = document.createElement("button");
+			bouton.type = "button";
+			bouton.className = "variante";
+			bouton.dataset.id = v.id;
+			bouton.innerHTML = `<span class="variante__pastille" style="background:${v.accent}"></span>${v.nom}`;
+			bouton.addEventListener("click", () => choisir(v.id));
+			document.getElementById(`groupe-${v.groupe}`).appendChild(bouton);
+		});
+
+		choixPage.addEventListener("change", () => {
+			cadre.setAttribute("data-attente", "");
+			cadre.src = choixPage.value;
+			memoriser();
+		});
+
+		/* À chaque page chargée dans le cadre, y compris en suivant un lien du site. */
+		cadre.addEventListener("load", () => {
+			appliquer();
+			try {
+				cadre.contentWindow.addEventListener("pagehide", () => cadre.setAttribute("data-attente", ""));
+			} catch (erreur) { /* page d'un autre site : rien à poser */ }
+		});
+
+		document.getElementById("copier").addEventListener("click", async (evenement) => {
+			const bouton = evenement.currentTarget;
+			try {
+				await navigator.clipboard.writeText(variables(courante).join("\n"));
+				bouton.textContent = "Copié";
+			} catch (erreur) {
+				bouton.textContent = "Copie refusée par le navigateur";
+			}
+			setTimeout(() => { bouton.textContent = "Copier les quatre variables"; }, 1600);
+		});
+
+		/* Reprend la variante et la page notées dans l'adresse (#rose:/services/). */
+		const [idInitial, pageInitiale] = decodeURIComponent(location.hash.slice(1)).split(":");
+		if (pageInitiale && [...choixPage.options].some((o) => o.value === pageInitiale)) {
+			choixPage.value = pageInitiale;
+		}
+		courante = VARIANTES.find((v) => v.id === idInitial) || VARIANTES[0];
+		decrire();
+		memoriser();
+		cadre.setAttribute("data-attente", "");
+		cadre.src = choixPage.value;
+	</script>
+</body>
+</html>
