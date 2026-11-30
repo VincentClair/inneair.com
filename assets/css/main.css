@@ -475,7 +475,7 @@ h3 {
 	margin-top: auto;
 }
 
-/* Carte : un bloc arrondi, sur fond clair par défaut (--dark sur une bande sombre, --ink en aplat sombre).
+/* Carte : un bloc arrondi, sur fond clair par défaut.
    Ses parties sont facultatives : libellé (.eyebrow), titre, texte, figure, mesures, étiquettes, lien. */
 
 .card {
@@ -489,7 +489,7 @@ h3 {
 	transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-/* Carte d'appel à l'action, sur une bande sombre. */
+/* Carte d'appel à l'action. */
 .card--cta {
 	justify-content: center;
 }
@@ -502,10 +502,6 @@ h3 {
 
 .card__title:first-child {
 	margin-top: 0;
-}
-
-.card--cta .card__title {
-	font-size: var(--text-l);
 }
 
 .card__text {
@@ -609,7 +605,7 @@ h3 {
 	max-height: 2.7rem;
 }
 
-/* Bandeau des clients : deux copies de la liste défilent bout à bout. */
+/* Bandeau : deux copies de la liste défilent bout à bout. */
 .marquee {
 	display: flex;
 	gap: 0.75rem;
@@ -786,10 +782,6 @@ h3 {
 	color: var(--color-ink);
 }
 
-.commitment h3 {
-	font-size: var(--text-m);
-}
-
 .commitment p {
 	margin-top: 0.4rem;
 	font-size: var(--text-s);
@@ -814,10 +806,6 @@ h3 {
 
 .product--main h3 {
 	font-size: var(--text-h2);
-}
-
-.product--main h3 + p {
-	font-size: var(--text-base);
 }
 
 .product__figure {
@@ -864,10 +852,6 @@ h3 {
 .product--main .product__icon {
 	width: 4.5rem;
 	height: 4.5rem;
-}
-
-.product--main .product__head + p {
-	font-size: var(--text-base);
 }
 
 .product__facts {
@@ -1129,10 +1113,6 @@ h3 {
 	padding-block: clamp(3rem, 6vw, 4.5rem);
 }
 
-.page-title h1 {
-	font-size: var(--text-h1);
-}
-
 .prose {
 	max-width: 46rem;
 	padding-block: clamp(3rem, 6vw, 4.5rem);
@@ -1292,10 +1272,6 @@ h3 {
 	flex-direction: column;
 	gap: 2.75rem;
 	margin-top: clamp(5rem, 10vw, 8.75rem);
-}
-
-.etape:last-child {
-	margin-bottom: clamp(3.5rem, 7vw, 5.5rem);
 }
 
 .etape h2 {
@@ -2188,10 +2164,6 @@ h3 {
 	text-align: center;
 }
 
-.band--center .lead {
-	margin-top: 0;
-}
-
 .band--center .waves,
 .band--center .showcase {
 	align-self: stretch;
@@ -2396,10 +2368,6 @@ h3 {
 	.product__facts,
 	.keyfigures {
 		grid-template-columns: 1fr;
-	}
-
-	.wall--marquee {
-		--duree-defilement: 24s;
 	}
 
 	.wall--marquee.wall--users {
