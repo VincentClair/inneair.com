@@ -1,0 +1,30 @@
+#!/bin/sh
+# Avant chaque commit : met à jour les dates du sitemap, puis vérifie le site (_tools/verifie.py).
+#
+# Activation, une fois par copie du dépôt :   git config core.hooksPath _tools/hooks
+# Passer outre pour un commit :               git commit --no-verify
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+
+if ! command -v python3 >/dev/null 2>&1; then
+	echo "pre-commit : python3 est introuvable, le site n'a pas été vérifié." >&2
+	exit 1
+fi
+
+python3 _tools/verifie.py --corrige || exit 1
+
+# Si les dates du sitemap viennent de changer, le sitemap doit partir avec ce commit.
+if ! git diff --quiet -- sitemap.xml; then
+	case "${GIT_INDEX_FILE:-}" in
+		*next-index-*)
+			# Commit limité à certains fichiers (git commit <fichiers>, ou un éditeur où l'on coche
+			# les fichiers) : son index est provisoire, rien n'y est ajouté à la place de l'auteur.
+			echo "pre-commit : sitemap.xml a été mis à jour. L'ajouter à ce commit, puis recommencer." >&2
+			exit 1
+			;;
+		*)
+			git add sitemap.xml
+			echo "pre-commit : sitemap.xml mis à jour et ajouté au commit."
+			;;
+	esac
+fi
