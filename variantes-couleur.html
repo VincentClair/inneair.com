@@ -4,10 +4,13 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="robots" content="noindex, nofollow">
-	<title>Variantes de couleur | Innéair</title>
+	<title>Variantes de couleur et de logo | Innéair</title>
 	<!--
 		Page de travail, hors du site : elle affiche les vraies pages dans un cadre
 		et y remplace les quatre variables du jaune (accent, clair, profond, pâle).
+		Elle peut aussi changer l'encre, réduire le jaune à un point, donner une couleur à chaque section
+		et remplacer le logo par un essai de la planche « Logos Innéair — essais ».
+		Les options sont rangées dans le volet de gauche.
 		Aucun fichier du site n'est modifié. Elle se lit en local, avec « npx serve . ».
 		Le JavaScript ne vit qu'ici ; le site reste sans JavaScript.
 	-->
@@ -25,7 +28,6 @@
 
 		body {
 			display: flex;
-			flex-direction: column;
 			margin: 0;
 			background: #ffffff;
 			color: #2a2825;
@@ -34,28 +36,36 @@
 			line-height: 1.4;
 		}
 
-		.barre {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			gap: 0.5rem 1rem;
-			padding: 0.6rem 1rem;
-			border-bottom: 1px solid #ddd6c9;
+		/* Le volet des options, à gauche ; la page du site occupe le reste. */
+		.volet {
+			flex: none;
+			width: 22rem;
+			padding: 1rem;
+			overflow-y: auto;
+			border-right: 1px solid #ddd6c9;
 		}
+
+		.volet h2 {
+			margin: 1.5rem 0 0.6rem;
+			font-size: 1rem;
+			font-weight: 600;
+		}
+
+		.volet > h2:first-child { margin-top: 0; }
 
 		.groupe {
 			display: flex;
 			flex-wrap: wrap;
 			align-items: center;
 			gap: 0;
-			margin: 0;
+			min-width: 0;
+			margin: 0 0 0.6rem;
 			padding: 0;
 			border: 0;
 		}
 
 		.groupe legend {
-			float: left;
-			margin-right: 0.5rem;
+			margin-bottom: 0.15rem;
 			padding: 0;
 			font-size: 0.75rem;
 			letter-spacing: 0.08em;
@@ -90,10 +100,11 @@
 			border-radius: 50%;
 		}
 
+		.variante--option { padding-left: 0.65rem; }
+
 		.page {
+			width: 100%;
 			min-height: 2.25rem;
-			max-width: 15rem;
-			margin-left: auto;
 			padding: 0 0.5rem;
 			background: #ffffff;
 			border: 1px solid #ddd6c9;
@@ -103,32 +114,33 @@
 		}
 
 		.fiche {
-			display: flex;
-			flex-wrap: wrap;
-			align-items: center;
-			gap: 0.35rem 1.25rem;
-			margin: 0;
-			padding: 0.5rem 1rem;
+			display: grid;
+			gap: 0.5rem;
+			margin: 0 0 0.6rem;
+			padding: 0.75rem;
 			background: #fafaf8;
-			border-bottom: 1px solid #ddd6c9;
+			border-radius: 10px;
 		}
 
+		.fiche p { margin: 0; }
+
 		.fiche__tons {
-			display: flex;
-			flex-wrap: wrap;
-			gap: 0.25rem 1rem;
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 0.25rem 0.75rem;
 			margin: 0;
 			padding: 0;
 			list-style: none;
 		}
 
 		.fiche__tons li {
-			display: inline-flex;
+			display: flex;
 			align-items: center;
 			gap: 0.4rem;
 		}
 
 		.fiche__tons i {
+			flex: none;
 			width: 1rem;
 			height: 1rem;
 			border: 1px solid #ddd6c9;
@@ -142,11 +154,17 @@
 
 		.fiche__mesures { color: #6b6862; }
 
-		.fiche__note { flex-basis: 100%; }
+		/* Le nom du logo choisi reste en vue, en haut du volet, pendant qu'on parcourt les essais. */
+		.fiche--logo {
+			position: sticky;
+			top: 0;
+			z-index: 1;
+			box-shadow: 0 0 0 1px #ddd6c9;
+		}
 
 		.copier {
+			justify-self: start;
 			min-height: 2rem;
-			margin-left: auto;
 			padding: 0 0.85rem;
 			background: #ffffff;
 			border: 1px solid #ddd6c9;
@@ -158,10 +176,42 @@
 
 		.copier:hover { border-color: #2a2825; }
 
-		.cadre {
-			flex: 1 1 auto;
+		/* Les essais de logo : une vignette par essai, dessinée dans l'accent et l'encre affichés. */
+		.groupe--logos {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 0.4rem;
+		}
+
+		.vignette {
+			aspect-ratio: 1;
+			padding: 0.4rem;
+			background: #fafaf8;
+			border: 1.5px solid transparent;
+			border-radius: 10px;
+			cursor: pointer;
+		}
+
+		.vignette:hover { background: #f1f0ed; }
+
+		.vignette[aria-pressed="true"] { border-color: #2a2825; }
+
+		/* Un logo sur une ligne prend deux colonnes. */
+		.vignette--large {
+			grid-column: span 2;
+			aspect-ratio: 2.1;
+		}
+
+		.vignette svg {
+			display: block;
 			width: 100%;
-			min-height: 0;
+			height: 100%;
+		}
+
+		.cadre {
+			flex: 1 1 0;
+			min-width: 0;
+			height: 100%;
 			border: 0;
 			transition: opacity 0.12s ease;
 		}
@@ -170,11 +220,9 @@
 	</style>
 </head>
 <body>
-	<div class="barre">
-		<fieldset class="groupe" id="groupe-pistes"><legend>Pistes</legend></fieldset>
-		<fieldset class="groupe" id="groupe-actuel"><legend>Actuel</legend></fieldset>
-		<fieldset class="groupe" id="groupe-ecartees"><legend>Écartées</legend></fieldset>
-		<select class="page" id="choix-page" aria-label="Page affichée">
+	<aside class="volet" aria-label="Options">
+		<h2><label for="choix-page">Page</label></h2>
+		<select class="page" id="choix-page">
 			<option value="/">Accueil</option>
 			<option value="/services/">Services</option>
 			<option value="/services/usine-logicielle.html">Usine logicielle</option>
@@ -185,20 +233,54 @@
 			<option value="/entreprise/">L'entreprise</option>
 			<option value="/design-system.html">Design system</option>
 		</select>
-	</div>
-	<div class="fiche" aria-live="polite">
-		<ul class="fiche__tons" id="fiche-tons"></ul>
-		<span class="fiche__mesures" id="fiche-mesures"></span>
-		<button class="copier" type="button" id="copier">Copier les quatre variables</button>
-		<span class="fiche__note" id="fiche-note"></span>
-	</div>
+
+		<h2>Couleur</h2>
+		<fieldset class="groupe" id="groupe-pistes"><legend>Pistes</legend></fieldset>
+		<fieldset class="groupe" id="groupe-actuel"><legend>Actuel</legend></fieldset>
+		<fieldset class="groupe" id="groupe-ecartees"><legend>Écartées</legend></fieldset>
+		<div class="fiche" aria-live="polite">
+			<ul class="fiche__tons" id="fiche-tons"></ul>
+			<p class="fiche__mesures" id="fiche-mesures"></p>
+			<p id="fiche-note"></p>
+			<button class="copier" type="button" id="copier">Copier les quatre variables</button>
+		</div>
+
+		<h2 id="titre-encre">Encre</h2>
+		<div class="groupe" id="groupe-encres" role="group" aria-labelledby="titre-encre"></div>
+
+		<h2 id="titre-systeme">Système</h2>
+		<div class="groupe" role="group" aria-labelledby="titre-systeme">
+			<button class="variante variante--option" type="button" id="option-point" aria-pressed="false">Jaune réduit au point</button>
+			<button class="variante variante--option" type="button" id="option-sections" aria-pressed="false">Une couleur par section</button>
+		</div>
+
+		<section>
+			<h2>Logo</h2>
+			<div class="fiche fiche--logo" aria-live="polite"><p id="fiche-logo"></p></div>
+			<fieldset class="groupe" id="logos-site"><legend>Du site</legend></fieldset>
+			<fieldset class="groupe groupe--logos" id="logos-deux-lignes"><legend>Sur deux lignes</legend></fieldset>
+			<fieldset class="groupe groupe--logos" id="logos-une-ligne"><legend>Sur une ligne</legend></fieldset>
+			<fieldset class="groupe groupe--logos" id="logos-sceaux-verticaux"><legend>Sceaux : lettres verticales</legend></fieldset>
+			<fieldset class="groupe groupe--logos" id="logos-sceaux-epais"><legend>Sceaux : trait épais</legend></fieldset>
+			<fieldset class="groupe groupe--logos" id="logos-sceaux-horizontaux"><legend>Sceaux : barres horizontales</legend></fieldset>
+		</section>
+	</aside>
 	<iframe class="cadre" id="cadre" title="Page du site dans la variante choisie"></iframe>
 
 	<script>
-		const ENCRE = "#2a2825";
 		const FOND = "#fafaf8";
 
 		const VARIANTES = [
+			{
+				id: "bleu", groupe: "pistes", nom: "Bleu d'origine",
+				accent: "#00b4e1", clair: "#4dcbec", profond: "#007ebd", pale: "#cdeffa",
+				note: "Les deux bleus du logo de 2009 : le cyan en accent, le bleu profond pour les flèches. Traits fins bien visibles sur le fond. Le cyan est voisin de celui de Salesforce (#00a1e0) et de Skype (#00aff0)."
+			},
+			{
+				id: "bleu-profond", groupe: "pistes", nom: "Bleu profond",
+				accent: "#007ebd", clair: "#2b97cc", profond: "#005f96", pale: "#cfe6f3",
+				note: "Le bleu dominant du logo de 2009 en accent. Le texte à l'encre sur la carte ne tient plus : il faudrait le passer en blanc. C'est presque l'ancien bleu de LinkedIn (#0077b5)."
+			},
 			{
 				id: "absinthe", groupe: "pistes", nom: "Absinthe",
 				accent: "#d1e13a", clair: "#deed6b", profond: "#a5aa00", pale: "#e9f1c3",
@@ -241,9 +323,345 @@
 			}
 		];
 
+		/* Le sombre de la charte. La première encre est celle du site ; les autres gardent le jaune tel quel. */
+		const ENCRES = [
+			{ id: "encre", nom: "Actuelle", encre: "#2a2825", douce: "#6b6862", survol: "#000000" },
+			{ id: "aubergine", nom: "Aubergine", encre: "#2e1a3a", douce: "#665a72", survol: "#1b0e24" },
+			{ id: "nuit", nom: "Bleu nuit", encre: "#14233b", douce: "#5b6577", survol: "#0a1424" },
+			{ id: "sapin", nom: "Vert sapin", encre: "#12352b", douce: "#586b63", survol: "#0a2219" }
+		];
+
+		/* « Une couleur par section » : l'accueil et les autres pages restent en jaune. */
+		const SECTIONS = [
+			{ debut: "/services/", id: "vermillon", nom: "Services" },
+			{ debut: "/realisations/", id: "rose", nom: "Réalisations" },
+			{ debut: "/entreprise/", id: "absinthe", nom: "L'entreprise" }
+		];
+
+		/* « Jaune réduit au point » : les aplats passent en blanc, un point de couleur les signale. */
+		const POINT = [
+			".card--accent, .showcase__item--accent, .encart .encart__cle { background: radial-gradient(circle at calc(100% - 2.5rem) 2.5rem, var(--color-accent) 0 0.55rem, transparent calc(0.55rem + 1px)) var(--color-surface); box-shadow: inset 0 0 0 1.5px var(--color-line); }",
+			".pill--accent { background: var(--color-surface); box-shadow: inset 0 0 0 1.5px var(--color-line-strong); }",
+			".dock__list a[aria-current] { background: radial-gradient(circle at 0.95rem 50%, var(--color-accent) 0 0.3rem, transparent calc(0.3rem + 1px)) var(--color-bg-alt); }"
+		];
+
+		/* Les essais de la planche « Logos Innéair — essais », redessinés ici ; les deux premiers logos sont ceux du site.
+		   Une forme est un trait [couleur, graisse, tracé], suivi de "droit" quand ses bouts et ses coudes ne sont pas
+		   arrondis, ou un point [couleur, "point", cx, cy, rayon]. Couleurs : accent, degrade, encre, gris.
+		   « cadre » serre le dessin, son bas est la ligne de base ; « largeur » est celle du logo dans l'en-tête, en rem ;
+		   « repere » place les formes d'un sceau ; « lettres » est la ligne de base du nom écrit sous un sceau. */
+		const LOGOS = [
+			{ id: "site", groupe: "site", bouton: "Tel quel", nom: "Le logo que dessine main.css : rien n'est remplacé." },
+			{ id: "mot", groupe: "site", bouton: "Mot en italique", nom: "Le mot « Innéair » en italique, logo du site publié." },
+			{
+				id: "v-inne-jaune", groupe: "deux-lignes", nom: "inné en jaune dégradé",
+				cadre: "57.5 55.5 281 275", largeur: 4, degrade: [68, 332],
+				formes: [
+					["degrade", 9, "M68 98V180 M95.9 98V180M95.9 122.6A24.6 24.6 0 0 1 145.1 122.6V180 M172.9 98V180M172.9 122.6A24.6 24.6 0 0 1 222.1 122.6V180 M250 139H332A41 41 0 1 0 325 161.9 M291 78.3L305 61.9"],
+					["degrade", "point", 68, 66.8, 7.6],
+					["encre", 9, "M68 285A41 41 0 1 0 150 285A41 41 0 1 0 68 285Z M150 244V326 M177.9 244V326"],
+					["accent", "point", 177.9, 212.8, 7.6],
+					["encre", 9, "M205.7 326V273.5A29.5 29.5 0 0 1 235.3 244H332"]
+				]
+			},
+			{
+				id: "v-inne-jaune-gras", groupe: "deux-lignes", nom: "inné en jaune dégradé, plus gras",
+				cadre: "57.5 55.5 281 275", largeur: 4, degrade: [68, 332],
+				formes: [
+					["degrade", 12, "M68 98V180 M95.9 98V180M95.9 122.6A24.6 24.6 0 0 1 145.1 122.6V180 M172.9 98V180M172.9 122.6A24.6 24.6 0 0 1 222.1 122.6V180 M250 139H332A41 41 0 1 0 325 161.9 M291 78.3L305 61.9"],
+					["degrade", "point", 68, 66.8, 10.2],
+					["encre", 9, "M68 285A41 41 0 1 0 150 285A41 41 0 1 0 68 285Z M150 244V326 M177.9 244V326"],
+					["accent", "point", 177.9, 212.8, 7.6],
+					["encre", 9, "M205.7 326V273.5A29.5 29.5 0 0 1 235.3 244H332"]
+				]
+			},
+			{
+				id: "v-jaune-gris", groupe: "deux-lignes", nom: "inné en jaune dégradé, air en gris fin",
+				cadre: "57.5 55.5 281 275", largeur: 4, degrade: [68, 332],
+				formes: [
+					["degrade", 12, "M68 98V180 M95.9 98V180M95.9 122.6A24.6 24.6 0 0 1 145.1 122.6V180 M172.9 98V180M172.9 122.6A24.6 24.6 0 0 1 222.1 122.6V180 M250 139H332A41 41 0 1 0 325 161.9 M291 78.3L305 61.9"],
+					["degrade", "point", 68, 66.8, 10.2],
+					["gris", 4.5, "M68 285A41 41 0 1 0 150 285A41 41 0 1 0 68 285Z M150 244V326 M177.9 244V326 M205.7 326V273.5A29.5 29.5 0 0 1 235.3 244H332"],
+					["gris", "point", 177.9, 212.8, 6.1]
+				]
+			},
+			{
+				id: "v-jaune-encre-fin", groupe: "deux-lignes", nom: "inné en jaune dégradé, air en encre fine",
+				cadre: "57.5 55.5 281 275", largeur: 4, degrade: [68, 332],
+				formes: [
+					["degrade", 12, "M68 98V180 M95.9 98V180M95.9 122.6A24.6 24.6 0 0 1 145.1 122.6V180 M172.9 98V180M172.9 122.6A24.6 24.6 0 0 1 222.1 122.6V180 M250 139H332A41 41 0 1 0 325 161.9 M291 78.3L305 61.9"],
+					["degrade", "point", 68, 66.8, 10.2],
+					["encre", 4.5, "M68 285A41 41 0 1 0 150 285A41 41 0 1 0 68 285Z M150 244V326 M177.9 244V326 M205.7 326V273.5A29.5 29.5 0 0 1 235.3 244H332"],
+					["encre", "point", 177.9, 212.8, 6.1]
+				]
+			},
+			{
+				id: "v-inne-jaune-gras-a-etire", groupe: "deux-lignes", nom: "inné en jaune dégradé, plus gras · a étiré, i au centre",
+				cadre: "57.5 55.5 281 275", largeur: 4, degrade: [68, 332],
+				formes: [
+					["degrade", 12, "M68 98V180 M95.9 98V180M95.9 122.6A24.6 24.6 0 0 1 145.1 122.6V180 M172.9 98V180M172.9 122.6A24.6 24.6 0 0 1 222.1 122.6V180 M250 139H332A41 41 0 1 0 325 161.9 M291 78.3L305 61.9"],
+					["degrade", "point", 68, 66.8, 10.2],
+					["encre", 9, "M172.1 244H109A41 41 0 0 0 109 326H172.1 M172.1 244V326 M200 244V326"],
+					["accent", "point", 200, 212.8, 7.6],
+					["encre", 9, "M227.9 326V273.5A29.5 29.5 0 0 1 257.4 244H332"]
+				]
+			},
+			{
+				id: "v-inne-jaune-gras-point-noir", groupe: "deux-lignes", nom: "inné en jaune dégradé, plus gras · le point du i à l'encre",
+				cadre: "57.5 55.5 281 275", largeur: 4, degrade: [68, 332],
+				formes: [
+					["degrade", 12, "M68 98V180 M95.9 98V180M95.9 122.6A24.6 24.6 0 0 1 145.1 122.6V180 M172.9 98V180M172.9 122.6A24.6 24.6 0 0 1 222.1 122.6V180 M250 139H332A41 41 0 1 0 325 161.9 M291 78.3L305 61.9"],
+					["degrade", "point", 68, 66.8, 10.2],
+					["encre", 9, "M68 285A41 41 0 1 0 150 285A41 41 0 1 0 68 285Z M150 244V326 M177.9 244V326 M205.7 326V273.5A29.5 29.5 0 0 1 235.3 244H332"],
+					["encre", "point", 177.9, 212.8, 7.6]
+				]
+			},
+			{
+				id: "v-inne-jaune-gras-point-noir-a-etire", groupe: "deux-lignes", nom: "inné en jaune dégradé, plus gras · point à l'encre, a étiré avec sa barre, i au centre",
+				cadre: "57.5 55.5 281 275", largeur: 4, degrade: [68, 332],
+				formes: [
+					["degrade", 12, "M68 98V180 M95.9 98V180M95.9 122.6A24.6 24.6 0 0 1 145.1 122.6V180 M172.9 98V180M172.9 122.6A24.6 24.6 0 0 1 222.1 122.6V180 M250 139H332A41 41 0 1 0 325 161.9 M291 78.3L305 61.9"],
+					["degrade", "point", 68, 66.8, 10.2],
+					["encre", 9, "M109 244H131.1A41 41 0 0 1 131.1 326H109A41 41 0 0 1 109 244Z M172.1 244V326 M200 244V326 M227.9 326V273.5A29.5 29.5 0 0 1 257.4 244H332"],
+					["encre", "point", 200, 212.8, 7.6]
+				]
+			},
+			{
+				id: "v-ligne-air-gris", groupe: "une-ligne", nom: "sur une ligne · air en gris fin",
+				cadre: "146.5 60.5 561.5 130.5", largeur: 8,
+				formes: [
+					["encre", 12, "M156.9 103V185 M184.8 103V185M184.8 127.6A24.6 24.6 0 0 1 234 127.6V185 M261.9 103V185M261.9 127.6A24.6 24.6 0 0 1 311.1 127.6V185 M339 144H421A41 41 0 1 0 414 166.9 M380 83.3L393.9 66.9"],
+					["encre", "point", 156.9, 71.8, 10.2],
+					["gris", 4.5, "M448.9 144A41 41 0 1 0 530.9 144A41 41 0 1 0 448.9 144Z M530.9 103V185 M558.7 103V185"],
+					["accent", "point", 558.7, 71.8, 6.1],
+					["gris", 4.5, "M586.6 185V132.5A29.5 29.5 0 0 1 616.1 103H703.1"]
+				]
+			},
+			{
+				id: "v-ligne-jaune-gris", groupe: "une-ligne", nom: "sur une ligne · inné en jaune dégradé, air en gris fin",
+				cadre: "146.5 60.5 561.5 130.5", largeur: 8, degrade: [156.9, 421],
+				formes: [
+					["degrade", 12, "M156.9 103V185 M184.8 103V185M184.8 127.6A24.6 24.6 0 0 1 234 127.6V185 M261.9 103V185M261.9 127.6A24.6 24.6 0 0 1 311.1 127.6V185 M339 144H421A41 41 0 1 0 414 166.9 M380 83.3L393.9 66.9"],
+					["degrade", "point", 156.9, 71.8, 10.2],
+					["gris", 4.5, "M448.9 144A41 41 0 1 0 530.9 144A41 41 0 1 0 448.9 144Z M530.9 103V185 M558.7 103V185 M586.6 185V132.5A29.5 29.5 0 0 1 616.1 103H703.1"],
+					["gris", "point", 558.7, 71.8, 6.1]
+				]
+			},
+			{
+				id: "v-ligne-inne-jaune-gras", groupe: "une-ligne", nom: "sur une ligne · inné en jaune dégradé, plus gras",
+				cadre: "146.5 60.5 561.5 130.5", largeur: 8, degrade: [156.9, 421],
+				formes: [
+					["degrade", 12, "M156.9 103V185 M184.8 103V185M184.8 127.6A24.6 24.6 0 0 1 234 127.6V185 M261.9 103V185M261.9 127.6A24.6 24.6 0 0 1 311.1 127.6V185 M339 144H421A41 41 0 1 0 414 166.9 M380 83.3L393.9 66.9"],
+					["degrade", "point", 156.9, 71.8, 10.2],
+					["encre", 9, "M448.9 144A41 41 0 1 0 530.9 144A41 41 0 1 0 448.9 144Z M530.9 103V185 M558.7 103V185 M586.6 185V132.5A29.5 29.5 0 0 1 616.1 103H703.1"],
+					["encre", "point", 558.7, 71.8, 7.6]
+				]
+			},
+			{
+				id: "sceau-vertical", groupe: "sceaux-verticaux", nom: "tout en vertical",
+				cadre: "74.5 50.5 251 296.5", largeur: 4, repere: "translate(80.43 57.43) scale(10.8696)", lettres: 347,
+				formes: [
+					["accent", 1, "M0 2V22 M2 22V3A1 1 0 0 1 4 3V22 M6 22V3A1 1 0 0 1 8 3V22 M10 12H12V3A1 1 0 0 0 10 3V21A1 1 0 0 0 12 21 M10.4 0.9L11.8 -0.1 M16 2H15A1 1 0 0 0 14 3V21A1 1 0 0 0 15 22H16Z M18 2V22 M20 22V3A1 1 0 0 1 21 2H22"],
+					["accent", "point", 0, 0, 0.5],
+					["accent", "point", 18, 0, 0.5]
+				]
+			},
+			{
+				id: "sceau-inne-vertical", groupe: "sceaux-verticaux", nom: "inné vertical sur une ligne, air dessous, nom en noir",
+				cadre: "74.5 50 251 297", largeur: 4, repere: "translate(82.81 59.81) scale(15.625)", lettres: 347,
+				formes: [
+					["accent", 1, "M0 2V11 M2 11V3.5A1.5 1.5 0 0 1 5 3.5V11 M7 11V3.5A1.5 1.5 0 0 1 10 3.5V11 M12 6.5H15V3.5A1.5 1.5 0 0 0 12 3.5V9.5A1.5 1.5 0 0 0 15 9.5 M12.9 0.9L14.3 -0.1 M6 13H1A1 1 0 0 0 0 14A1 1 0 0 0 1 15H6Z M8 13V15 M10 15V14A1 1 0 0 1 11 13H15"],
+					["accent", "point", 0, 0, 0.5]
+				]
+			},
+			{
+				id: "sceau-inne-vertical-air-fin", groupe: "sceaux-verticaux", nom: "inné vertical sur une ligne, air à l'encre en trait fin, a à un seul coin, sans le nom",
+				cadre: "74.5 57.5 251 283.5", largeur: 4, repere: "translate(82.81 67.19) scale(15.625)",
+				formes: [
+					["accent", 1, "M0 2V11.5 M2 11.5V3.5A1.5 1.5 0 0 1 5 3.5V11.5 M7 11.5V3.5A1.5 1.5 0 0 1 10 3.5V11.5 M12 6.75H15V3.5A1.5 1.5 0 0 0 12 3.5V10A1.5 1.5 0 0 0 15 10 M12.9 0.9L14.3 -0.1"],
+					["accent", "point", 0, 0, 0.5],
+					["encre", "point", 8, 13.62, 0.38],
+					["encre", 0.5, "M8 14.75V17.25 M9.75 17.25V16A1.25 1.25 0 0 1 11 14.75H15.25"],
+					["encre", 0.5, "M6.25 17.25H1A1.25 1.25 0 0 1 1 14.75H5A1.25 1.25 0 0 1 6.25 16Z", "droit"]
+				]
+			},
+			{
+				id: "sceau-inne-vertical-air-fin-a-normal", groupe: "sceaux-verticaux", nom: "inné vertical sur une ligne, air à l'encre en trait fin, a rond comme sur le logo en ligne, sans le nom",
+				cadre: "74.5 57.5 251 283.5", largeur: 4, repere: "translate(82.81 67.19) scale(15.625)",
+				formes: [
+					["accent", 1, "M0 2V11 M2 11V3.5A1.5 1.5 0 0 1 5 3.5V11 M7 11V3.5A1.5 1.5 0 0 1 10 3.5V11 M12 6.5H15V3.5A1.5 1.5 0 0 0 12 3.5V9.5A1.5 1.5 0 0 0 15 9.5 M12.9 0.9L14.3 -0.1"],
+					["accent", "point", 0, 0, 0.5],
+					["encre", 0.5, "M-0.25 16A1.25 1.25 0 1 0 2.25 16A1.25 1.25 0 1 0 -0.25 16Z M2.25 14.75V17.25 M3.75 14.75V17.25 M5.25 17.25V16A1.25 1.25 0 0 1 6.5 14.75H15.25"]
+				]
+			},
+			{
+				id: "sceau-inne-barres-air-fin", groupe: "sceaux-verticaux", nom: "inné en barres horizontales, air à l'encre en trait fin, a à un seul coin, sans le nom",
+				cadre: "74.5 75 251 250", largeur: 4, repere: "translate(81.25 81.25) scale(12.5)",
+				formes: [
+					["accent", 1, "M0 0H19 M0 3V3A1 1 0 0 1 1 2H18A1 1 0 0 1 19 3V3 M0 6V6A1 1 0 0 1 1 5H18A1 1 0 0 1 19 6V6 M0 11H19V10A1 1 0 0 0 18 9H1A1 1 0 0 0 0 10V12A1 1 0 0 0 1 13H19 M12 7H15"],
+					["encre", "point", 10, 15.62, 0.38],
+					["encre", 0.5, "M10 16.75V19.25 M11.75 19.25V18A1.25 1.25 0 0 1 13 16.75H19.25"],
+					["encre", 0.5, "M8.25 19.25H1A1.25 1.25 0 0 1 1 16.75H7A1.25 1.25 0 0 1 8.25 18Z", "droit"]
+				]
+			},
+			{
+				id: "sceau-epais", groupe: "sceaux-epais", nom: "moins de rangées, trait plus épais",
+				cadre: "74.5 52 251 295", largeur: 4, repere: "translate(82.35 59.35) scale(14.7059)", lettres: 347,
+				formes: [
+					["accent", 1, "M0 0V2 M2 1V1A1 1 0 0 1 3 0H15A1 1 0 0 1 16 1V1V2 M0 5V5A1 1 0 0 1 1 4H15A1 1 0 0 1 16 5V5 M0 10H16V9A1 1 0 0 0 15 8H1A1 1 0 0 0 0 9V11A1 1 0 0 0 1 12H16 M6 14H1A1 1 0 0 0 0 15A1 1 0 0 0 1 16H6Z M8 14V16 M10 16V15A1 1 0 0 1 11 14H16"],
+					["accent", "point", 12, 6, 0.5]
+				]
+			},
+			{
+				id: "sceau-epais-tiret", groupe: "sceaux-epais", nom: "trait épais, l'accent en tiret, deux n de même hauteur",
+				cadre: "74.5 52 251 295", largeur: 4, repere: "translate(82.35 59.35) scale(14.7059)", lettres: 347,
+				formes: [
+					["accent", 1, "M0 0V2 M2 2V1A1 1 0 0 1 3 0H15A1 1 0 0 1 16 1V2 M0 6V5A1 1 0 0 1 1 4H15A1 1 0 0 1 16 5V6 M0 10H16V9A1 1 0 0 0 15 8H1A1 1 0 0 0 0 9V11A1 1 0 0 0 1 12H16 M6 14H1A1 1 0 0 0 0 15A1 1 0 0 0 1 16H6Z M8 14V16 M10 16V15A1 1 0 0 1 11 14H16 M9 6H12"]
+				]
+			},
+			{
+				id: "sceau-epais-i-deux-n", groupe: "sceaux-epais", nom: "trait épais, le i sur la hauteur des deux n",
+				cadre: "74.5 52 251 295", largeur: 4, repere: "translate(82.35 59.35) scale(14.7059)", lettres: 347,
+				formes: [
+					["accent", 1, "M0 0V6 M2 2V1A1 1 0 0 1 3 0H15A1 1 0 0 1 16 1V2 M2 6V5A1 1 0 0 1 3 4H15A1 1 0 0 1 16 5V6 M0 10H16V9A1 1 0 0 0 15 8H1A1 1 0 0 0 0 9V11A1 1 0 0 0 1 12H16 M6 14H1A1 1 0 0 0 0 15A1 1 0 0 0 1 16H6Z M8 14V16 M10 16V15A1 1 0 0 1 11 14H16 M10 6H13"]
+				]
+			},
+			{
+				id: "sceau-epais-i-jusqu-au-e", groupe: "sceaux-epais", nom: "trait épais, le i sur la hauteur des deux n et du é",
+				cadre: "74.5 52 251 295", largeur: 4, repere: "translate(82.35 59.35) scale(14.7059)", lettres: 347,
+				formes: [
+					["accent", 1, "M0 0V12 M2 2V1A1 1 0 0 1 3 0H15A1 1 0 0 1 16 1V2 M2 6V5A1 1 0 0 1 3 4H15A1 1 0 0 1 16 5V6 M2 10H16V9A1 1 0 0 0 15 8H3A1 1 0 0 0 2 9V11A1 1 0 0 0 3 12H16 M6 14H1A1 1 0 0 0 0 15A1 1 0 0 0 1 16H6Z M8 14V16 M10 16V15A1 1 0 0 1 11 14H16 M10 6H13"]
+				]
+			},
+			{
+				id: "sceau-epais-i-points", groupe: "sceaux-epais", nom: "trait épais, i couchés avec le point à gauche, tiret pour le é, a à un seul coin",
+				cadre: "74.5 52 251 295", largeur: 4, repere: "translate(81.58 58.58) scale(13.1579)", lettres: 347,
+				formes: [
+					["accent", 1, "M2 0H18 M0 4V3A1 1 0 0 1 1 2H17A1 1 0 0 1 18 3V4 M0 8V7A1 1 0 0 1 1 6H17A1 1 0 0 1 18 7V8 M11 8H14 M0 12H18V11A1 1 0 0 0 17 10H1A1 1 0 0 0 0 11V13A1 1 0 0 0 1 14H18 M9 16V18 M11 18V17A1 1 0 0 1 12 16H18"],
+					["accent", 1, "M7 18H1A1 1 0 0 1 0 17A1 1 0 0 1 1 16H6A1 1 0 0 1 7 17Z", "droit"],
+					["accent", "point", 0, 0, 0.5]
+				]
+			},
+			{
+				id: "sceau-epais-i-ligne", groupe: "sceaux-epais", nom: "trait épais, i couché sans point, tiret pour le é, a à un seul coin",
+				cadre: "74.5 52 251 295", largeur: 4, repere: "translate(81.58 58.58) scale(13.1579)", lettres: 347,
+				formes: [
+					["accent", 1, "M0 0H18 M0 4V3A1 1 0 0 1 1 2H17A1 1 0 0 1 18 3V4 M0 8V7A1 1 0 0 1 1 6H17A1 1 0 0 1 18 7V8 M0 12H18V11A1 1 0 0 0 17 10H1A1 1 0 0 0 0 11V13A1 1 0 0 0 1 14H18 M9 16V18 M11 18V17A1 1 0 0 1 12 16H18 M11 8H14"],
+					["accent", 1, "M7 18H1A1 1 0 0 1 0 17A1 1 0 0 1 1 16H6A1 1 0 0 1 7 17Z", "droit"]
+				]
+			},
+			{
+				id: "sceau-epais-i-ligne-espace", groupe: "sceaux-epais", nom: "trait épais, i couché, é sans accent, un espace entre inné et air",
+				cadre: "74.5 46 251 307", largeur: 4, repere: "translate(80.95 52.36) scale(11.9048)", lettres: 353,
+				formes: [
+					["accent", 1, "M0 0H20 M0 4V3A1 1 0 0 1 1 2H19A1 1 0 0 1 20 3V4 M0 8V7A1 1 0 0 1 1 6H19A1 1 0 0 1 20 7V8 M0 12H20V11A1 1 0 0 0 19 10H1A1 1 0 0 0 0 11V13A1 1 0 0 0 1 14H20 M10 18V20 M12 20V19A1 1 0 0 1 13 18H20"],
+					["accent", 1, "M8 20H1A1 1 0 0 1 0 19A1 1 0 0 1 1 18H7A1 1 0 0 1 8 19Z", "droit"]
+				]
+			},
+			{
+				id: "sceau-epais-i-ligne-espace-n-tasses", groupe: "sceaux-epais", nom: "trait épais, i couché, é sans accent, un espace entre inné et air, les deux n tassés",
+				cadre: "74.5 44.5 251 310.5", largeur: 4, repere: "translate(81.58 51.23) scale(13.1579)", lettres: 355,
+				formes: [
+					["accent", 1, "M0 0H18 M0 3V3A1 1 0 0 1 1 2H17A1 1 0 0 1 18 3V3 M0 6V6A1 1 0 0 1 1 5H17A1 1 0 0 1 18 6V6 M0 10H18V9A1 1 0 0 0 17 8H1A1 1 0 0 0 0 9V11A1 1 0 0 0 1 12H18 M9 16V18 M11 18V17A1 1 0 0 1 12 16H18"],
+					["accent", 1, "M7 18H1A1 1 0 0 1 0 17A1 1 0 0 1 1 16H6A1 1 0 0 1 7 17Z", "droit"]
+				]
+			},
+			{
+				id: "sceau-deux-blocs", groupe: "sceaux-horizontaux", nom: "inné et air en deux blocs",
+				cadre: "74.5 52 251 295", largeur: 4, repere: "translate(79.17 56.17) scale(8.3333)", lettres: 347,
+				formes: [
+					["accent", 1, "M0 0H29M0 2H29 M0 5V5A1 1 0 0 1 1 4H28A1 1 0 0 1 29 5V5 M0 8V8A1 1 0 0 1 1 7H28A1 1 0 0 1 29 8V8 M22 9H25 M0 13H29V12A1 1 0 0 0 28 11H1A1 1 0 0 0 0 12V14A1 1 0 0 0 1 15H29 M29 20H1A1 1 0 0 0 0 21A1 1 0 0 0 1 22H29Z M0 24H29M0 26H29 M0 29V29A1 1 0 0 1 1 28H29"],
+					["accent", 1, "M14.5 0.5V1.5 M14.5 24.5V25.5", "droit"]
+				]
+			},
+			{
+				id: "sceau", groupe: "sceaux-horizontaux", nom: "barres horizontales",
+				cadre: "74.5 52 251 295", largeur: 4, repere: "translate(79.63 56.63) scale(9.2593)", lettres: 347,
+				formes: [
+					["accent", 1, "M0 0H26M0 2H26 M0 5V5A1 1 0 0 1 1 4H25A1 1 0 0 1 26 5V5 M0 8V8A1 1 0 0 1 1 7H25A1 1 0 0 1 26 8V8 M19 9H22 M0 13H26V12A1 1 0 0 0 25 11H1A1 1 0 0 0 0 12V14A1 1 0 0 0 1 15H26 M26 17H1A1 1 0 0 0 0 18A1 1 0 0 0 1 19H26Z M0 21H26M0 23H26 M0 26V26A1 1 0 0 1 1 25H26"],
+					["accent", 1, "M13 0.5V1.5 M13 21.5V22.5", "droit"]
+				]
+			},
+			{
+				id: "sceau-i-lignes", groupe: "sceaux-horizontaux", nom: "barres horizontales, les i en simples lignes",
+				cadre: "74.5 52 251 295", largeur: 4, repere: "translate(80.43 57.43) scale(10.8696)", lettres: 347,
+				formes: [
+					["accent", 1, "M0 0H22 M0 3V3A1 1 0 0 1 1 2H21A1 1 0 0 1 22 3V3 M0 6V6A1 1 0 0 1 1 5H21A1 1 0 0 1 22 6V6 M15 7H18 M0 11H22V10A1 1 0 0 0 21 9H1A1 1 0 0 0 0 10V12A1 1 0 0 0 1 13H22 M22 15H1A1 1 0 0 0 0 16A1 1 0 0 0 1 17H22Z M0 22V22A1 1 0 0 1 1 21H22 M0 19H22"]
+				]
+			},
+			{
+				id: "sceau-i-lignes-nn", groupe: "sceaux-horizontaux", nom: "barres horizontales, les i en simples lignes, les deux n côte à côte",
+				cadre: "74.5 52 251 283", largeur: 4, repere: "translate(80.95 57.95) scale(11.9048)", lettres: 335,
+				formes: [
+					["accent", 1, "M0 0H20 M0 3V3A1 1 0 0 1 1 2H8A1 1 0 0 1 9 3V3 M11 3V3A1 1 0 0 1 12 2H19A1 1 0 0 1 20 3V3 M13 4H16 M0 8H20V7A1 1 0 0 0 19 6H1A1 1 0 0 0 0 7V9A1 1 0 0 0 1 10H20 M20 12H1A1 1 0 0 0 0 13A1 1 0 0 0 1 14H20Z M0 19V19A1 1 0 0 1 1 18H20 M0 16H20"]
+				]
+			},
+			{
+				id: "sceau-i-points-gauche", groupe: "sceaux-horizontaux", nom: "barres horizontales, i couchés avec le point à gauche, a à un seul coin",
+				cadre: "74.5 52 251 295", largeur: 4, repere: "translate(80.43 57.43) scale(10.8696)", lettres: 347,
+				formes: [
+					["accent", 1, "M2 0H22 M0 3V3A1 1 0 0 1 1 2H21A1 1 0 0 1 22 3V3 M0 6V6A1 1 0 0 1 1 5H21A1 1 0 0 1 22 6V6 M15 7H18 M0 11H22V10A1 1 0 0 0 21 9H1A1 1 0 0 0 0 10V12A1 1 0 0 0 1 13H22 M2 19H22 M0 22V22A1 1 0 0 1 1 21H22"],
+					["accent", 1, "M22 17H1A1 1 0 0 1 0 16A1 1 0 0 1 1 15H21A1 1 0 0 1 22 16Z", "droit"],
+					["accent", "point", 0, 0, 0.5],
+					["accent", "point", 0, 19, 0.5]
+				]
+			},
+			{
+				id: "sceau-i-points-droite", groupe: "sceaux-horizontaux", nom: "barres horizontales, i couchés avec le point à droite, a à un seul coin",
+				cadre: "74.5 52 251 295", largeur: 4, repere: "translate(80.43 57.43) scale(10.8696)", lettres: 347,
+				formes: [
+					["accent", 1, "M0 0H20 M0 3V3A1 1 0 0 1 1 2H21A1 1 0 0 1 22 3V3 M0 6V6A1 1 0 0 1 1 5H21A1 1 0 0 1 22 6V6 M15 7H18 M0 11H22V10A1 1 0 0 0 21 9H1A1 1 0 0 0 0 10V12A1 1 0 0 0 1 13H22 M0 19H20 M0 22V22A1 1 0 0 1 1 21H22"],
+					["accent", 1, "M22 17H1A1 1 0 0 1 0 16A1 1 0 0 1 1 15H21A1 1 0 0 1 22 16Z", "droit"],
+					["accent", "point", 22, 0, 0.5],
+					["accent", "point", 22, 19, 0.5]
+				]
+			},
+			{
+				id: "sceau-i-lignes-espace", groupe: "sceaux-horizontaux", nom: "barres horizontales, les i en simples lignes, un espace entre inné et air",
+				cadre: "74.5 52 251 295", largeur: 4, repere: "translate(79.81 56.81) scale(9.6154)", lettres: 347,
+				formes: [
+					["accent", 1, "M0 0H25 M0 3V3A1 1 0 0 1 1 2H24A1 1 0 0 1 25 3V3 M0 6V6A1 1 0 0 1 1 5H24A1 1 0 0 1 25 6V6 M18 7H21 M0 11H25V10A1 1 0 0 0 24 9H1A1 1 0 0 0 0 10V12A1 1 0 0 0 1 13H25 M0 25V25A1 1 0 0 1 1 24H25 M0 22H25"],
+					["accent", 1, "M25 20H1A1 1 0 0 1 0 19A1 1 0 0 1 1 18H24A1 1 0 0 1 25 19Z", "droit"]
+				]
+			},
+			{
+				id: "sceau-i-lignes-trois-parties", groupe: "sceaux-horizontaux", nom: "barres horizontales, les i en simples lignes, é sans accent, même espace entre les trois parties, a à un seul coin",
+				cadre: "74.5 49 251 301", largeur: 4, repere: "translate(80 54.125) scale(10)", lettres: 350,
+				formes: [
+					["accent", 1, "M0 0H24 M0 3V3A1 1 0 0 1 1 2H23A1 1 0 0 1 24 3V3 M0 6V6A1 1 0 0 1 1 5H23A1 1 0 0 1 24 6V6 M0 10H24V9A1 1 0 0 0 23 8H1A1 1 0 0 0 0 9V11A1 1 0 0 0 1 12H24 M0 24V24A1 1 0 0 1 1 23H24 M0 21H24"],
+					["accent", 1, "M24 19H1A1 1 0 0 1 0 18A1 1 0 0 1 1 17H23A1 1 0 0 1 24 18Z", "droit"]
+				]
+			}
+		];
+
+		const PEINTURES = { accent: "var(--color-accent)", encre: "var(--color-ink)", gris: "#a4a6a9" };
+
+		/* Abscisses des sept lettres du nom écrit sous un sceau, réparties sur sa largeur. */
+		const LETTRES = "75 105.73 149.3 192.88 233.53 276.19 306.91";
+
+		/* Dans la page affichée, le dessin occupe le lien du logo ; le mot et les masques du site s'effacent. */
+		const LOGO_DESSINE = [
+			".logo::before, .logo::after { content: none; }",
+			".logo__word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }",
+			".variante-logo { position: absolute; inset: 0; width: 100%; height: 100%; }"
+		];
+
+		/* Le logo en lettres, quel que soit celui que dessine main.css. */
+		const LOGO_MOT = [
+			".logo { display: inline-flex; width: auto; aspect-ratio: auto; }",
+			".logo::before, .logo::after { content: none; }",
+			".logo__word { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-family: var(--font-display); font-size: 2rem; font-style: italic; font-weight: 400; line-height: 1; }",
+			".logo__word::first-letter { text-transform: uppercase; }",
+			"@media (max-width: 40rem) { .logo__word { font-size: 1.45rem; } }"
+		];
+
 		const cadre = document.getElementById("cadre");
 		const choixPage = document.getElementById("choix-page");
 		let courante = VARIANTES[0];
+		let encre = ENCRES[0];
+		let point = false;
+		let parSection = false;
+		let logo = LOGOS[0];
 
 		/* Contraste WCAG 2 entre deux couleurs hexadécimales. */
 		function luminance(hex) {
@@ -266,7 +684,55 @@
 			];
 		}
 
-		/* Pose les variables dans la page affichée ; le jaune, lui, ne remplace rien. */
+		function variablesEncre(e) {
+			return [
+				`--color-ink: ${e.encre};`,
+				`--color-ink-soft: ${e.douce};`,
+				`--color-ink-hover: ${e.survol};`
+			];
+		}
+
+		/* L'accent affiché : celui qu'on a choisi, ou celui de la section quand l'option est active. */
+		function accentAffiche() {
+			if (!parSection) return courante;
+			let chemin = choixPage.value;
+			try {
+				const dansLeCadre = cadre.contentWindow.location.pathname;
+				if (dansLeCadre.startsWith("/")) chemin = dansLeCadre;
+			} catch (erreur) { /* page d'un autre site : on garde la page choisie */ }
+			const section = SECTIONS.find((s) => chemin.startsWith(s.debut));
+			return VARIANTES.find((v) => v.id === (section ? section.id : "jaune"));
+		}
+
+		/* Le dessin d'un essai, en SVG. Ses couleurs sont les variables de la page où il est posé : il suit l'accent et l'encre. */
+		function dessin(l) {
+			const peinture = (couleur) => (couleur === "degrade" ? `url(#degrade-${l.id})` : PEINTURES[couleur]);
+			const formes = l.formes.map(([couleur, graisse, ...suite]) => (graisse === "point"
+				? `<circle cx="${suite[0]}" cy="${suite[1]}" r="${suite[2]}" style="fill:${peinture(couleur)}"/>`
+				: `<path d="${suite[0]}" fill="none" stroke-width="${graisse}"${suite[1] ? "" : ' stroke-linecap="round" stroke-linejoin="round"'} style="stroke:${peinture(couleur)}"/>`
+			)).join("");
+			const degrade = l.degrade
+				? `<linearGradient id="degrade-${l.id}" gradientUnits="userSpaceOnUse" x1="${l.degrade[0]}" x2="${l.degrade[1]}"><stop offset="0" style="stop-color:var(--color-accent-deep)"/><stop offset="0.55" style="stop-color:var(--color-accent)"/><stop offset="1" style="stop-color:var(--color-accent-light)"/></linearGradient>`
+				: "";
+			const lettres = l.lettres
+				? `<text x="${LETTRES}" y="${l.lettres}" style="fill:var(--color-ink);font:500 30px 'Hanken Grotesk',system-ui,sans-serif">INNÉAIR</text>`
+				: "";
+			return `<svg class="variante-logo" viewBox="${l.cadre}" aria-hidden="true">${degrade}${l.repere ? `<g transform="${l.repere}">${formes}</g>` : formes}${lettres}</svg>`;
+		}
+
+		/* Les règles que le logo choisi pose dans la page affichée ; aucune pour celui que dessine le site. */
+		function reglesLogo() {
+			if (logo.id === "mot") return LOGO_MOT;
+			if (!logo.formes) return [];
+			const [, , largeur, hauteur] = logo.cadre.split(" ");
+			return [
+				`.logo { position: relative; display: block; flex: none; width: ${logo.largeur}rem; aspect-ratio: ${largeur} / ${hauteur}; }`,
+				`@media (max-width: 40rem) { .logo { width: ${logo.largeur * 0.875}rem; } }`,
+				...LOGO_DESSINE
+			];
+		}
+
+		/* Pose les variables et le logo dans la page affichée ; le jaune et le logo du site, eux, ne remplacent rien. */
 		function appliquer() {
 			let doc;
 			try { doc = cadre.contentDocument; } catch (erreur) { doc = null; }
@@ -277,29 +743,53 @@
 				style.id = "variante-couleur";
 				doc.head.appendChild(style);
 			}
-			style.textContent = courante.id === "jaune" ? "" : `:root { ${variables(courante).join(" ")} }`;
+			const accent = accentAffiche();
+			const regles = [];
+			if (accent.id !== "jaune") regles.push(`:root { ${variables(accent).join(" ")} }`);
+			if (encre.id !== "encre") regles.push(`:root { ${variablesEncre(encre).join(" ")} }`);
+			if (point) regles.push(...POINT);
+			regles.push(...reglesLogo());
+			doc.querySelectorAll(".variante-logo").forEach((ancien) => ancien.remove());
+			if (logo.formes) doc.querySelectorAll(".logo").forEach((lien) => lien.insertAdjacentHTML("beforeend", dessin(logo)));
+			style.textContent = regles.join("\n");
 			cadre.removeAttribute("data-attente");
 		}
 
 		function decrire() {
-			const tons = [["accent", courante.accent], ["clair", courante.clair], ["profond", courante.profond], ["pâle", courante.pale]];
+			const v = accentAffiche();
+			const tons = [["accent", v.accent], ["clair", v.clair], ["profond", v.profond], ["pâle", v.pale], ["encre", encre.encre]];
 			document.getElementById("fiche-tons").innerHTML = tons
 				.map(([nom, hex]) => `<li><i style="background:${hex}"></i>${nom} <code>${hex}</code></li>`)
 				.join("");
 			document.getElementById("fiche-mesures").textContent =
-				`Texte sur la carte : ${contraste(ENCRE, courante.accent)}:1 · trait sur le fond : ${contraste(courante.accent, FOND)}:1 · flèche sur le fond : ${contraste(courante.profond, FOND)}:1`;
-			document.getElementById("fiche-note").textContent = courante.note;
-			document.querySelectorAll(".variante").forEach((bouton) => {
-				bouton.setAttribute("aria-pressed", String(bouton.dataset.id === courante.id));
+				`Texte sur la carte : ${contraste(encre.encre, v.accent)}:1 · trait sur le fond : ${contraste(v.accent, FOND)}:1 · flèche sur le fond : ${contraste(v.profond, FOND)}:1 · encre sur le fond : ${contraste(encre.encre, FOND)}:1`;
+			document.getElementById("fiche-note").textContent = parSection
+				? `Une couleur par section : l'accueil en jaune, ${SECTIONS.map((s) => `${s.nom} en ${VARIANTES.find((x) => x.id === s.id).nom.toLowerCase()}`).join(", ")}. Naviguez dans la page : la couleur suit. Ici : ${v.nom.toLowerCase()}.`
+				: v.note;
+			document.querySelectorAll(".variante[data-id]").forEach((bouton) => {
+				bouton.setAttribute("aria-pressed", String(bouton.dataset.id === v.id));
 			});
+			document.querySelectorAll(".variante[data-encre]").forEach((bouton) => {
+				bouton.setAttribute("aria-pressed", String(bouton.dataset.encre === encre.id));
+			});
+			document.getElementById("option-point").setAttribute("aria-pressed", String(point));
+			document.getElementById("option-sections").setAttribute("aria-pressed", String(parSection));
+			document.getElementById("fiche-logo").textContent = logo.nom;
+			document.querySelectorAll("[data-logo]").forEach((bouton) => {
+				bouton.setAttribute("aria-pressed", String(bouton.dataset.logo === logo.id));
+			});
+			/* Les vignettes des logos prennent l'accent et l'encre affichés. */
+			document.documentElement.style.cssText = [...variables(v), ...variablesEncre(encre)].join(" ");
 		}
 
 		function memoriser() {
-			history.replaceState(null, "", `#${courante.id}:${choixPage.value}`);
+			const options = [point && "point", parSection && "sections"].filter(Boolean).join("+");
+			history.replaceState(null, "", `#${courante.id}:${choixPage.value}:${encre.id}:${options}:${logo.id}`);
 		}
 
 		function choisir(id) {
 			courante = VARIANTES.find((v) => v.id === id) || VARIANTES[0];
+			parSection = false;
 			decrire();
 			appliquer();
 			memoriser();
@@ -315,6 +805,44 @@
 			document.getElementById(`groupe-${v.groupe}`).appendChild(bouton);
 		});
 
+		function rafraichir() {
+			decrire();
+			appliquer();
+			memoriser();
+		}
+
+		ENCRES.forEach((e) => {
+			const bouton = document.createElement("button");
+			bouton.type = "button";
+			bouton.className = "variante";
+			bouton.dataset.encre = e.id;
+			bouton.innerHTML = `<span class="variante__pastille" style="background:${e.encre}"></span>${e.nom}`;
+			bouton.addEventListener("click", () => { encre = e; rafraichir(); });
+			document.getElementById("groupe-encres").appendChild(bouton);
+		});
+
+		/* Un essai dessiné a sa vignette ; les deux logos du site, un bouton. */
+		LOGOS.forEach((l) => {
+			const bouton = document.createElement("button");
+			bouton.type = "button";
+			bouton.dataset.logo = l.id;
+			if (l.formes) {
+				const [, , largeur, hauteur] = l.cadre.split(" ");
+				bouton.className = largeur > 2 * hauteur ? "vignette vignette--large" : "vignette";
+				bouton.title = l.nom;
+				bouton.setAttribute("aria-label", l.nom);
+				bouton.innerHTML = dessin(l);
+			} else {
+				bouton.className = "variante variante--option";
+				bouton.textContent = l.bouton;
+			}
+			bouton.addEventListener("click", () => { logo = l; rafraichir(); });
+			document.getElementById(`logos-${l.groupe}`).appendChild(bouton);
+		});
+
+		document.getElementById("option-point").addEventListener("click", () => { point = !point; rafraichir(); });
+		document.getElementById("option-sections").addEventListener("click", () => { parSection = !parSection; rafraichir(); });
+
 		choixPage.addEventListener("change", () => {
 			cadre.setAttribute("data-attente", "");
 			cadre.src = choixPage.value;
@@ -323,6 +851,7 @@
 
 		/* À chaque page chargée dans le cadre, y compris en suivant un lien du site. */
 		cadre.addEventListener("load", () => {
+			decrire();
 			appliquer();
 			try {
 				cadre.contentWindow.addEventListener("pagehide", () => cadre.setAttribute("data-attente", ""));
@@ -332,7 +861,7 @@
 		document.getElementById("copier").addEventListener("click", async (evenement) => {
 			const bouton = evenement.currentTarget;
 			try {
-				await navigator.clipboard.writeText(variables(courante).join("\n"));
+				await navigator.clipboard.writeText(variables(accentAffiche()).join("\n"));
 				bouton.textContent = "Copié";
 			} catch (erreur) {
 				bouton.textContent = "Copie refusée par le navigateur";
@@ -340,12 +869,16 @@
 			setTimeout(() => { bouton.textContent = "Copier les quatre variables"; }, 1600);
 		});
 
-		/* Reprend la variante et la page notées dans l'adresse (#rose:/services/). */
-		const [idInitial, pageInitiale] = decodeURIComponent(location.hash.slice(1)).split(":");
+		/* Reprend la variante, la page, l'encre, les options et le logo notés dans l'adresse (#rose:/services/:aubergine:point:v-jaune-gris). */
+		const [idInitial, pageInitiale, encreInitiale, optionsInitiales = "", logoInitial] = decodeURIComponent(location.hash.slice(1)).split(":");
 		if (pageInitiale && [...choixPage.options].some((o) => o.value === pageInitiale)) {
 			choixPage.value = pageInitiale;
 		}
 		courante = VARIANTES.find((v) => v.id === idInitial) || VARIANTES[0];
+		encre = ENCRES.find((e) => e.id === encreInitiale) || ENCRES[0];
+		point = optionsInitiales.split("+").includes("point");
+		parSection = optionsInitiales.split("+").includes("sections");
+		logo = LOGOS.find((l) => l.id === logoInitial) || LOGOS[0];
 		decrire();
 		memoriser();
 		cadre.setAttribute("data-attente", "");
