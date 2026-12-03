@@ -690,6 +690,36 @@ h3 {
 	min-height: 5.5rem;
 }
 
+/* Réseaux dont Innéair est membre : trois logos fixes, plus grands que ceux du bandeau pour rester lisibles.
+   Un logo est un lien quand le réseau a un site ; le lien occupe alors toute la case. */
+.wall--networks {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.wall--networks li {
+	align-content: stretch;
+	min-height: 7.5rem;
+}
+
+.wall--networks a {
+	display: grid;
+	place-items: center;
+	place-self: stretch;
+}
+
+.wall--networks img {
+	max-height: 3rem;
+}
+
+.wall--networks img.is-tall {
+	max-height: 5.5rem;
+}
+
+.wall--networks a:hover img,
+.wall--networks a:focus-visible img {
+	opacity: 0.7;
+}
+
 /* Services */
 
 /* La reprise : trois étapes, une vraie séquence, donc numérotée.
@@ -2374,6 +2404,10 @@ h3 {
 	.wall {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
+
+	.wall--networks {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
 }
 
 @media (max-width: 56rem) and (prefers-reduced-motion: reduce) {
@@ -2405,6 +2439,15 @@ h3 {
 
 	.wall--users li {
 		min-height: 5rem;
+	}
+
+	/* Réseaux : un logo large prend toute la ligne, les logos hauts vont deux par deux. */
+	.wall--networks {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.wall--networks li:not(:has(.is-tall)) {
+		grid-column: 1 / -1;
 	}
 
 	.card {

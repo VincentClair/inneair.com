@@ -888,7 +888,22 @@
 						</div>
 						<p class="ds-legende"><code>marquee, wall, wall--marquee, wall--users, pill pill--mist, is-tall</code> · realisations/index.html</p>
 					</div>
-					<p class="ds-legende">Éléments facultatifs : le bandeau défilant, le mur des grands groupes, la note, les chiffres de portée</p>
+					<div class="ds-exemple">
+						<div class="ds-rendu">
+							<section class="band" id="ex39-reseaux">
+								<div class="wrap">
+									<h2>Innéair est membre de trois réseaux du Périgord</h2>
+									<ul class="wall wall--networks">
+										<li><img src="/images/logos/medef.svg" alt="MEDEF Périgord" width="215" height="60" loading="lazy"></li>
+										<li><a href="https://frenchtechperigord.fr/"><img src="/images/logos/french-tech-perigord.webp" alt="La French Tech Périgord" width="138" height="176" class="is-tall" loading="lazy"></a></li>
+										<li><a href="https://digital-valley.fr/"><img src="/images/logos/digital-valley.webp" alt="Digital Valley" width="149" height="176" class="is-tall" loading="lazy"></a></li>
+									</ul>
+								</div>
+							</section>
+						</div>
+						<p class="ds-legende"><code>wall, wall--networks, is-tall</code> · perigueux-dordogne.html</p>
+					</div>
+					<p class="ds-legende">Éléments facultatifs : le bandeau défilant, le mur des grands groupes, le mur fixe des réseaux, le lien sur un logo, la note, les chiffres de portée</p>
 				</div>
 			</div>
 			<div class="wrap">
@@ -1507,6 +1522,10 @@
 								<tr>
 									<td><code>.wall</code></td>
 									<td><code>repeat(5, minmax(0, 1fr))</code></td>
+								</tr>
+								<tr>
+									<td><code>.wall--networks</code></td>
+									<td><code>repeat(3, minmax(0, 1fr))</code></td>
 								</tr>
 								<tr>
 									<td><code>.steps</code></td>
