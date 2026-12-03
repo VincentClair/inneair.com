@@ -2,8 +2,8 @@
 //
 //   node build.js [--seulement motif] [--sortie dossier]
 //
-// Les textes sont dans images.json, la mise en page dans og.css. Les polices, le dessin du
-// déroulé, le portrait et les couleurs (variables --color-* du :root) sont lus dans le site
+// Les textes sont dans images.json, la mise en page dans og.css. Les polices, le logo, le dessin
+// du déroulé, le portrait et les couleurs (variables --color-* du :root) sont lus dans le site
 // lui-même : rien n'est copié ici.
 
 const fs = require('fs');
@@ -55,7 +55,7 @@ function deroule() {
 }
 
 const entete = (image) =>
-	`<div class="entete"><span class="logo">Innéair</span>${
+	`<div class="entete"><span class="logo"></span>${
 		image.rubrique ? `<span class="rubrique">${texte(image.rubrique)}</span>` : ''
 	}</div>`;
 

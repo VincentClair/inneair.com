@@ -84,10 +84,30 @@ body {
 	line-height: 1;
 }
 
+/* Le logo du site : ses deux masques (images/inneair-logo-*.svg), posés comme dans main.css sur le dégradé
+   de l'accent et sur l'encre. Les proportions et les repères du dégradé sont ceux de « .logo » dans main.css. */
 .logo {
-	font-family: "Playfair Display", Georgia, serif;
-	font-size: 46px;
-	font-style: italic;
+	position: relative;
+	flex: none;
+	width: 164px;
+	aspect-ratio: 561.5 / 130.5;
+}
+
+.logo::before,
+.logo::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.logo::before {
+	background: linear-gradient(to right, var(--color-accent-deep) 1.85%, var(--color-accent) 27.72%, var(--color-accent-light) 48.89%);
+	mask: url("/images/inneair-logo-inne.svg") center / contain no-repeat;
+}
+
+.logo::after {
+	background: var(--color-ink);
+	mask: url("/images/inneair-logo-air.svg") center / contain no-repeat;
 }
 
 .rubrique {

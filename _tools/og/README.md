@@ -17,8 +17,8 @@ La relecture se fait ensuite avec `git diff --stat` et en ouvrant les fichiers.
 - `images.json` : les textes. ` ` est une espace insécable, `\n` un retour à la ligne voulu.
 - `og.css` : la mise en page. Trois gabarits : `accueil`, `page` (titre et carte de couleur), `personne`.
 - `build.js` : compose chaque image et la photographie. Il lit dans le site les polices
-  (`assets/fonts`), les variables `--color-*` du `:root` (`assets/css/main.css`), le dessin du
-  déroulé et le portrait. Il ajuste chaque chiffre à sa carte et s'arrête si un texte déborde.
+  (`assets/fonts`), les variables `--color-*` du `:root` (`assets/css/main.css`), le logo
+  (`images/inneair-logo-*.svg`), le dessin du déroulé et le portrait. Il ajuste chaque chiffre à sa carte et s'arrête si un texte déborde.
 - `optimise.py` : ramène chaque image à 256 couleurs, environ 60 Ko.
 - `nettoie.py` : retire d'un PNG tout ce qui n'est pas l'image (métadonnées, signature de provenance).
 
