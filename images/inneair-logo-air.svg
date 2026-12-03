@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="146.5 60.5 561.5 130.5">
+	<!-- Logo Innéair, « air » : masque de l'en-tête (assets/css/main.css), qui lui donne l'encre. -->
+	<g fill="none" stroke="#000" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+		<circle cx="489.9" cy="144" r="41"/>
+		<path d="M530.9 103V185"/>
+		<path d="M558.7 103V185"/>
+		<path d="M586.6 185V132.5A29.5 29.5 0 0 1 616.1 103H703.1"/>
+	</g>
+	<circle cx="558.7" cy="71.8" r="7.6"/>
+</svg>

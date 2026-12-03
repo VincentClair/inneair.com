@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="146.5 60.5 561.5 130.5">
+	<!-- Logo Innéair, « inné » : masque de l'en-tête (assets/css/main.css), qui lui donne le dégradé de l'accent. -->
+	<g fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M156.9 103V185"/>
+		<path d="M184.8 103V185M184.8 127.6A24.6 24.6 0 0 1 234 127.6V185"/>
+		<path d="M261.9 103V185M261.9 127.6A24.6 24.6 0 0 1 311.1 127.6V185"/>
+		<path d="M339 144H421A41 41 0 1 0 414 166.9"/>
+		<path d="M380 83.3L393.9 66.9"/>
+	</g>
+	<circle cx="156.9" cy="71.8" r="10.2"/>
+</svg>
