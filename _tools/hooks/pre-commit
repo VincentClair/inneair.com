@@ -14,17 +14,17 @@ fi
 python3 _tools/verifie.py --corrige || exit 1
 
 # Si les dates du sitemap viennent de changer, le sitemap doit partir avec ce commit.
-if ! git diff --quiet -- sitemap.xml; then
+if ! git diff --quiet -- src/sitemap.xml; then
 	case "${GIT_INDEX_FILE:-}" in
 		*next-index-*)
 			# Commit limité à certains fichiers (git commit <fichiers>, ou un éditeur où l'on coche
 			# les fichiers) : son index est provisoire, rien n'y est ajouté à la place de l'auteur.
-			echo "pre-commit : sitemap.xml a été mis à jour. L'ajouter à ce commit, puis recommencer." >&2
+			echo "pre-commit : src/sitemap.xml a été mis à jour. L'ajouter à ce commit, puis recommencer." >&2
 			exit 1
 			;;
 		*)
-			git add sitemap.xml
-			echo "pre-commit : sitemap.xml mis à jour et ajouté au commit."
+			git add src/sitemap.xml
+			echo "pre-commit : src/sitemap.xml mis à jour et ajouté au commit."
 			;;
 	esac
 fi

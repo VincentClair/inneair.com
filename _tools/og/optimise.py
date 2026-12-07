@@ -21,7 +21,7 @@ def option(nom, defaut):
     return args[args.index("--" + nom) + 1] if "--" + nom in args else defaut
 
 
-sortie = pathlib.Path(option("sortie", ici.parents[1] / "images"))
+sortie = pathlib.Path(option("sortie", ici.parents[1] / "src" / "images"))
 seulement = option("seulement", "")
 
 for image in json.loads((ici / "images.json").read_text(encoding="utf-8")):

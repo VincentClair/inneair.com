@@ -13,8 +13,11 @@ Avertissements (à ranger, sans urgence) :
   - un fichier que rien ne référence ;
   - une classe, une variable, une police ou une animation déclarée dans le CSS et jamais utilisée.
 
-Bibliothèque standard seulement. Les dossiers dont le nom commence par « _ » ou « . » ne font
-pas partie du site et ne sont pas examinés.
+Le site est le dossier src/ : c'est lui qui est publié, sans ses fichiers et dossiers cachés
+(nom en « . »). Les pages de travail de _tools/pages-de-travail/ ne sont pas publiées ; elles
+sont vérifiées comme si elles étaient à la racine du site, où _tools/sert.py les sert en local.
+
+Bibliothèque standard seulement.
 """
 import datetime
 import html.parser
@@ -28,7 +31,9 @@ import urllib.parse
 import xml.etree.ElementTree as ET
 
 RACINE = pathlib.Path(__file__).resolve().parents[1]
-DOMAINE = "https://" + (RACINE / "CNAME").read_text(encoding="utf-8").strip()
+SITE = RACINE / "src"
+TRAVAIL = RACINE / "_tools" / "pages-de-travail"
+DOMAINE = "https://" + (SITE / "CNAME").read_text(encoding="utf-8").strip()
 ESPACE = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 
 # Fichiers attendus par l'hébergeur, les navigateurs ou les robots, sans lien depuis une page.
@@ -41,23 +46,28 @@ ADRESSES_META = {"og:image", "og:url", "twitter:image"}
 erreurs, avertissements = [], []
 
 
-def fichiers_du_site():
-    for chemin in sorted(RACINE.rglob("*")):
-        relatif = chemin.relative_to(RACINE)
-        if chemin.is_file() and not any(partie[0] in "._" for partie in relatif.parts[:-1]) and relatif.name[0] != ".":
+def fichiers(dossier):
+    for chemin in sorted(dossier.rglob("*")):
+        relatif = chemin.relative_to(dossier)
+        if chemin.is_file() and not any(partie[0] == "." for partie in relatif.parts):
             yield relatif
+
+
+def reel(relatif):
+    """Le fichier servi à cette adresse : celui du site, à défaut une page de travail."""
+    return SITE / relatif if (SITE / relatif).exists() else TRAVAIL / relatif
 
 
 class Page(html.parser.HTMLParser):
     """Ce qu'une page utilise : adresses, classes, identifiants, styles, données structurées."""
 
-    def __init__(self, relatif):
+    def __init__(self, relatif, travail=False):
         super().__init__(convert_charrefs=True)
-        self.relatif = relatif
+        self.relatif, self.travail = relatif, travail
         self.adresses, self.renvois, self.classes, self.ids = [], [], set(), set()
         self.robots, self.canonique, self.metas = "", None, {}
         self.styles, self.donnees, self._bloc = [], [], None
-        self.feed((RACINE / relatif).read_text(encoding="utf-8"))
+        self.feed(reel(relatif).read_text(encoding="utf-8"))
 
     def handle_starttag(self, balise, attributs):
         a = {nom: valeur or "" for nom, valeur in attributs}
@@ -96,7 +106,7 @@ class Page(html.parser.HTMLParser):
 
     @property
     def indexable(self):
-        return "noindex" not in self.robots and self.relatif.name != "404.html"
+        return not self.travail and "noindex" not in self.robots and self.relatif.name != "404.html"
 
     @property
     def adresse(self):
@@ -147,7 +157,7 @@ def cible(adresse, depuis):
         elif partie != ".":
             parties.append(partie)
     fichier = pathlib.Path(*parties) if parties else pathlib.Path()
-    if chemin.endswith("/") or (RACINE / fichier).is_dir():
+    if chemin.endswith("/") or reel(fichier).is_dir():
         fichier = fichier / "index.html"
     return fichier, morceaux.fragment
 
@@ -165,21 +175,30 @@ def blocs_png(chemin):
 
 
 def date_git(relatif):
-    """Date du dernier changement d'un fichier : aujourd'hui s'il est modifié, sinon son dernier commit."""
+    """Date du dernier changement du contenu d'une page : celle du commit qui a apporté son contenu
+    actuel, aujourd'hui si ce contenu n'est dans aucun commit. Déplacer ou renommer le fichier sans
+    le modifier ne change pas la date."""
+
+    def git(*arguments):
+        return subprocess.run(["git", *arguments], cwd=RACINE, capture_output=True, text=True, check=True).stdout.strip()
+
     try:
-        etat = subprocess.run(["git", "status", "--porcelain", "--", str(relatif)], cwd=RACINE, capture_output=True, text=True, check=True).stdout
-        if etat.strip():
-            return datetime.date.today().isoformat()
-        return subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(relatif)], cwd=RACINE, capture_output=True, text=True, check=True).stdout.strip() or None
+        contenu = git("hash-object", "--", str(SITE / relatif))
+        return git("log", "-1", "-M100%", "--diff-filter=AM", "--format=%cs", "--find-object=" + contenu) or datetime.date.today().isoformat()
     except (OSError, subprocess.CalledProcessError):
         return None
 
 
 def verifie(corrige):
-    tous = list(fichiers_du_site())
-    pages = {f: Page(f) for f in tous if f.suffix == ".html"}
-    feuilles = {f: Styles((RACINE / f).read_text(encoding="utf-8")) for f in tous if f.suffix == ".css"}
-    ancres_svg = {f: set(re.findall(r'\bid="([^"]+)"', (RACINE / f).read_text(encoding="utf-8"))) for f in tous if f.suffix == ".svg"}
+    du_site = list(fichiers(SITE))
+    de_travail = set(fichiers(TRAVAIL)) if TRAVAIL.is_dir() else set()
+    for f in sorted(de_travail & set(du_site)):
+        erreurs.append(f"_tools/pages-de-travail/{f} : le site a déjà un fichier à cette adresse")
+    de_travail -= set(du_site)
+    tous = du_site + sorted(de_travail)
+    pages = {f: Page(f, travail=f in de_travail) for f in tous if f.suffix == ".html"}
+    feuilles = {f: Styles(reel(f).read_text(encoding="utf-8")) for f in tous if f.suffix == ".css"}
+    ancres_svg = {f: set(re.findall(r'\bid="([^"]+)"', reel(f).read_text(encoding="utf-8"))) for f in tous if f.suffix == ".svg"}
     references, appels = set(), {}
 
     def suit(adresse, depuis, origine):
@@ -189,7 +208,7 @@ def verifie(corrige):
         fichier, ancre = vise
         references.add(fichier)
         appels.setdefault(fichier, set()).add(ancre)
-        if not (RACINE / fichier).is_file():
+        if not reel(fichier).is_file():
             erreurs.append(f"{origine} : « {adresse} » ne mène à aucun fichier")
         elif ancre and fichier in pages and ancre not in pages[fichier].ids and ancre.lower() != "top":
             erreurs.append(f"{origine} : l'ancre « #{ancre} » n'existe pas dans {fichier}")
@@ -234,7 +253,7 @@ def verifie(corrige):
 
     # 3. Variables, polices, animations et identifiants du CSS.
     styles_des_pages = Styles("\n".join("\n".join(p.styles) for p in pages.values()))
-    en_ligne = " ".join((RACINE / f).read_text(encoding="utf-8") for f in pages)
+    en_ligne = " ".join(reel(f).read_text(encoding="utf-8") for f in pages)
     for relatif, feuille in feuilles.items():
         lues = set().union(*(f.variables_lues for f in feuilles.values())) | styles_des_pages.variables_lues | set(re.findall(r"var\(\s*(--[\w-]+)", en_ligne))
         for variable in sorted(feuille.variables - lues):
@@ -262,12 +281,12 @@ def verifie(corrige):
         avertissements.append(f"{relatif} : fichier référencé nulle part")
 
     for relatif in sorted(ancres_svg):
-        symboles = set(re.findall(r'<symbol[^>]*\bid="([^"]+)"', (RACINE / relatif).read_text(encoding="utf-8")))
+        symboles = set(re.findall(r'<symbol[^>]*\bid="([^"]+)"', reel(relatif).read_text(encoding="utf-8")))
         for symbole in sorted(symboles - appels.get(relatif, set())):
             avertissements.append(f"{relatif} : le symbole « #{symbole} » n'est appelé par aucune page")
 
     # 5. Sitemap.
-    plan = RACINE / "sitemap.xml"
+    plan = SITE / "sitemap.xml"
     arbre = ET.parse(plan)
     entrees = {url.find(ESPACE + "loc").text.strip(): url.find(ESPACE + "lastmod") for url in arbre.getroot()}
     attendues = {pages[f].adresse: f for f in sorted(indexables)}
@@ -295,9 +314,9 @@ def verifie(corrige):
     for relatif, page in pages.items():
         image = page.metas.get("og:image")
         vise = cible(image, relatif) if image else None
-        if not vise or not (RACINE / vise[0]).is_file() or vise[0].suffix != ".png":
+        if not vise or not reel(vise[0]).is_file() or vise[0].suffix != ".png":
             continue
-        noms, dimensions, reste = blocs_png(RACINE / vise[0])
+        noms, dimensions, reste = blocs_png(reel(vise[0]))
         voulues = (int(page.metas.get("og:image:width", 0)), int(page.metas.get("og:image:height", 0)))
         if dimensions != voulues:
             erreurs.append(f"{relatif} : {vise[0]} mesure {dimensions[0]} × {dimensions[1]}, la page annonce {voulues[0]} × {voulues[1]}")
@@ -305,16 +324,16 @@ def verifie(corrige):
         if en_trop or reste:
             erreurs.append(f"{vise[0]} contient autre chose que l'image ({', '.join(en_trop) or 'octets après la fin'}) : python3 _tools/og/nettoie.py")
 
-    return len(pages), len(tous)
+    return sum(not p.travail for p in pages.values()), len(du_site), sum(p.travail for p in pages.values())
 
 
 if __name__ == "__main__":
-    nombre_pages, nombre_fichiers = verifie("--corrige" in sys.argv)
+    nombre_pages, nombre_fichiers, nombre_travail = verifie("--corrige" in sys.argv)
     for titre, lignes in (("Erreurs", erreurs), ("Avertissements", avertissements)):
         uniques = sorted(set(lignes))
         if uniques:
             print(f"\n{titre} ({len(uniques)})")
             for ligne in uniques:
                 print("  - " + ligne)
-    print(f"\n{nombre_pages} pages, {nombre_fichiers} fichiers : {len(set(erreurs))} erreur(s), {len(set(avertissements))} avertissement(s)")
+    print(f"\n{nombre_pages} pages, {nombre_fichiers} fichiers, {nombre_travail} page(s) de travail : {len(set(erreurs))} erreur(s), {len(set(avertissements))} avertissement(s)")
     sys.exit(1 if erreurs else 0)

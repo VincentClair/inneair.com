@@ -47,7 +47,7 @@ def nettoie(chemin):
 if __name__ == "__main__":
     ici = pathlib.Path(__file__).resolve().parent
     fichiers = [pathlib.Path(f) for f in sys.argv[1:]] or [
-        ici.parents[1] / "images" / image["fichier"] for image in json.loads((ici / "images.json").read_text(encoding="utf-8"))
+        ici.parents[1] / "src" / "images" / image["fichier"] for image in json.loads((ici / "images.json").read_text(encoding="utf-8"))
     ]
     for fichier in fichiers:
         retires = nettoie(fichier)

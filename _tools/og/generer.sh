@@ -1,5 +1,5 @@
 #!/bin/sh
-# Régénère les images de partage dans images/, puis les allège.
+# Régénère les images de partage dans src/images/, puis les allège.
 #   ./generer.sh [--seulement somfy] [--sortie dossier]
 set -e
 cd "$(dirname "$0")"

@@ -1,10 +1,10 @@
-// Génère les images de partage (Open Graph, 1200 × 630) du site, dans images/.
+// Génère les images de partage (Open Graph, 1200 × 630) du site, dans src/images/.
 //
 //   node build.js [--seulement motif] [--sortie dossier]
 //
 // Les textes sont dans images.json, la mise en page dans og.css. Les polices, le logo, le dessin
 // du déroulé, le portrait et les couleurs (variables --color-* du :root) sont lus dans le site
-// lui-même : rien n'est copié ici.
+// lui-même (src/) : rien n'est copié ici.
 
 const fs = require('fs');
 const http = require('http');
@@ -24,14 +24,14 @@ function charge(nom) {
 const { chromium } = charge('playwright');
 
 const ici = __dirname;
-const racine = path.resolve(ici, '../..');
+const site = path.resolve(ici, '../../src');
 const args = process.argv.slice(2);
 const option = (nom, defaut) => {
 	const i = args.indexOf('--' + nom);
 	return i >= 0 ? args[i + 1] : defaut;
 };
 
-const sortie = path.resolve(option('sortie', path.join(racine, 'images')));
+const sortie = path.resolve(option('sortie', path.join(site, 'images')));
 const seulement = option('seulement', '');
 
 const echappe = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -40,7 +40,7 @@ const chiffre = (t) => texte(t).replace(/→/g, '<span class="fleche">→</span>
 
 // Les variables de couleur du site, reprises telles quelles.
 function couleursDuSite() {
-	const chemin = path.join(racine, 'assets/css/main.css');
+	const chemin = path.join(site, 'assets/css/main.css');
 	const bloc = fs.readFileSync(chemin, 'utf8').match(/:root\s*{([^}]*)}/);
 	const couleurs = (bloc ? bloc[1] : '').match(/--color-[a-z-]+:\s*[^;]+;/g) || [];
 	if (!couleurs.length) throw new Error(`Pas de variable --color-* dans le :root de ${chemin}`);
@@ -48,7 +48,7 @@ function couleursDuSite() {
 }
 
 function deroule() {
-	const svg = fs.readFileSync(path.join(racine, 'images/visuels/deroule.svg'), 'utf8');
+	const svg = fs.readFileSync(path.join(site, 'images/visuels/deroule.svg'), 'utf8');
 	const symbole = svg.match(/<symbol id="deroule">([\s\S]*?)<\/symbol>/);
 	if (!symbole) throw new Error('Symbole #deroule introuvable dans images/visuels/deroule.svg');
 	return `<svg viewBox="0 0 1440 280" preserveAspectRatio="none" aria-hidden="true">${symbole[1]}</svg>`;
@@ -96,11 +96,11 @@ ${cle(image)}
 
 const gabarit = (image, couleurs) => `<!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><title>${echappe(image.fichier)}</title>
-<style>${couleurs}</style><link rel="stylesheet" href="/_tools/og/og.css"></head>
+<style>${couleurs}</style><link rel="stylesheet" href="/image-en-cours.css"></head>
 ${corps[image.gabarit](image)}</html>`;
 
-// Un serveur local, le temps de la génération : il sert le site tel quel (polices, portrait,
-// og.css) et la page de l'image en cours, sans écrire de fichier temporaire.
+// Un serveur local, le temps de la génération : il sert le site tel quel (polices, portrait),
+// la page de l'image en cours et sa feuille de styles (og.css), sans écrire de fichier temporaire.
 const types = { '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 let pageCourante = '';
 const serveur = http.createServer((requete, reponse) => {
@@ -109,8 +109,12 @@ const serveur = http.createServer((requete, reponse) => {
 		reponse.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
 		return reponse.end(pageCourante);
 	}
-	const fichier = path.join(racine, chemin);
-	if (!fichier.startsWith(racine + path.sep) || !fs.existsSync(fichier) || !fs.statSync(fichier).isFile()) {
+	if (chemin === '/image-en-cours.css') {
+		reponse.writeHead(200, { 'Content-Type': 'text/css' });
+		return reponse.end(fs.readFileSync(path.join(ici, 'og.css')));
+	}
+	const fichier = path.join(site, chemin);
+	if (!fichier.startsWith(site + path.sep) || !fs.existsSync(fichier) || !fs.statSync(fichier).isFile()) {
 		reponse.writeHead(404);
 		return reponse.end();
 	}

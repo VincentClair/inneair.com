@@ -1,0 +1,40 @@
+# Publie le dossier src/ sur GitHub Pages à chaque push sur master.
+# Le reste du dépôt (_tools/, etc.) n'est pas publié, pas plus que les fichiers cachés de src/.
+#
+# Réglage requis, une fois : Settings > Pages > Build and deployment > Source : « GitHub Actions ».
+# Le nom de domaine est celui de ces réglages : GitHub ne lit plus src/CNAME.
+name: Publication du site
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Une seule publication à la fois ; celle qui est en cours va jusqu'au bout.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publication:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v6
+      - name: Préparer GitHub Pages
+        uses: actions/configure-pages@v6
+      - name: Envoyer src/
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: src
+      - name: Publier
+        id: deploiement
+        uses: actions/deploy-pages@v5
