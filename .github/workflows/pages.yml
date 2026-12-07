@@ -1,4 +1,4 @@
-# Publie le dossier src/ sur GitHub Pages à chaque push sur master.
+# Publie le dossier src/ sur GitHub Pages à chaque push sur main.
 # Le reste du dépôt (_tools/, etc.) n'est pas publié, pas plus que les fichiers cachés de src/.
 #
 # Réglage requis, une fois : Settings > Pages > Build and deployment > Source : « GitHub Actions ».
@@ -7,7 +7,7 @@ name: Publication du site
 
 on:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
