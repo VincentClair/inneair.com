@@ -1,0 +1,19 @@
+name: Usine du site inneair.com
+description: Une issue étiquetée ready-for-agent devient une pull request relue par un agent ; Vincent fusionne, GitHub Pages publie.
+repository: VincentClair/inneair.com
+maintainers: [VincentClair] # only their actions start the factory
+model: sonnet # the implementer's model; the reviewer runs on opus
+
+# Static site: nothing to install, no setup.
+commands:
+  site: python3 _tools/verifie.py # links, anchors, classes, sitemap, Open Graph images
+checks: [site] # run by the engine before any pull request leaves the machine
+
+network: none # the agents only read and change the files of the repository
+
+limits:
+  usd_per_run: 5
+  usd_per_day: 20
+  minutes_per_run: 45
+  review_rounds: 3
+answer_mentions: true # the implementer answers a maintainer's @openfabriq on its own pull requests
